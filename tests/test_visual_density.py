@@ -73,6 +73,30 @@ class TableTest(unittest.TestCase):
             self.assertEqual(vd.audit({"slides": [page(t, FLOW)]}), [])
 
 
+    def test_numbered_lists_are_not(self):
+        rows = [[str(i), "これは説明の文章として十分に長い一文です"] for i in range(1, 5)]
+        table = {"type": "table", "headers": ["#", "気をつけること"], "rows": rows}
+        self.assertEqual(vd.audit({"slides": [page(table, FLOW)]}), [])
+
+
+class SummaryTest(unittest.TestCase):
+    def test_many_wordy_pages_are_summed_up_on_one_line(self):
+        deck = {"slides": [page(lead("あ" * 300), FLOW) for _ in range(8)]}
+        found = vd.audit(deck)
+        self.assertEqual(len(found), 1)
+        self.assertIn("1, 2, 3", found[0])
+
+    def test_many_runs_are_summed_up_on_one_line(self):
+        stretch = [page(lead()), page(lead()), page(lead()), page(lead(), FLOW)]
+        found = vd.audit({"slides": stretch * 6})
+        self.assertEqual(len(found), 1)
+        self.assertIn("1–3", found[0])
+
+    def test_a_few_are_listed_one_by_one(self):
+        deck = {"slides": [page(lead("あ" * 300), FLOW) for _ in range(3)]}
+        self.assertEqual(len(vd.audit(deck)), 3)
+
+
 class KickerTest(unittest.TestCase):
     def test_kickers_on_most_pages_are_reported(self):
         kick = {"type": "so_what", "text": "示唆"}
