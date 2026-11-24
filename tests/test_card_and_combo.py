@@ -29,6 +29,20 @@ class WrapPhrasesTest(unittest.TestCase):
         self.assertEqual(out.replace("\n", ""), "利用ルールと入力データの基準を定める")
         self.assertFalse(out.split("\n")[1].startswith(("ル", "タ")))
 
+    def test_last_line_is_not_a_lone_word(self):
+        self.assertEqual(_text.wrap_phrases("利用ルールと入力データの基準を定める", 1.6, 12),
+                         "利用ルールと\n入力データの\n基準を定める")
+        self.assertEqual(_text.wrap_phrases("全社員研修と部門ごとの推進役を置く", 2.0, 12),
+                         "全社員研修と部門ごとの\n推進役を置く")
+
+    def test_breaks_after_two_character_particle(self):
+        out = _text.wrap_phrases("問い合わせ対応と文書検索から始める", 1.2, 12)
+        self.assertIn("文書検索から\n始める", out)
+
+    def test_particle_stays_with_closing_bracket(self):
+        out = _text.wrap_phrases("月 400 時間（年 4,800 時間）を削減する", 1.6, 12)
+        self.assertFalse(any(ln.startswith("を") for ln in out.split("\n")))
+
     def test_unchanged_when_fitting_latin_or_manual(self):
         self.assertEqual(_text.wrap_phrases("短い文", 3.0, 12), "短い文")
         self.assertEqual(_text.wrap_phrases("a long latin text " * 5, 1.0, 12),

@@ -117,6 +117,8 @@ def wrapped_lines(text: str, width_in: float, size: float) -> int:
 # or punctuation, and before an opening bracket. A space next to a digit
 # separates a number from its unit ("年 4,800 時間") and is not a break.
 _PARTICLES = "をにはがでとのへも"
+# Two-character particles: a break may follow them too ("文書検索から｜始める")
+_PARTICLES2 = ("から", "まで", "より")
 _CLOSERS = "、。，．）」』】"
 _OPENERS = "（「『【"
 
@@ -139,7 +141,11 @@ def _phrases(text: str) -> list[str]:
         cur += ch
         if not nxt or nxt in _CLOSERS:
             continue
-        if ch in _CLOSERS or (ch in _PARTICLES and _is_cjk_content(nxt)):
+        particle = ch in _PARTICLES or prev + ch in _PARTICLES2
+        # A particle after a closing bracket stays with it: "）を" never
+        # starts a line with "を"
+        if (ch in _CLOSERS and nxt not in _PARTICLES) or (
+                particle and _is_cjk_content(nxt)):
             out.append(cur)
             cur = ""
         elif ch == " " and not (prev.isdigit() or nxt.isdigit()):
@@ -163,16 +169,37 @@ def wrap_phrases(text: str, width_in: float, size: float) -> str:
     per = max(width_in, 0.01) * FIT_WIDTH * 72.0 / size
     if em(text) <= per:
         return text
-    lines, cur = [], ""
-    for phrase in _phrases(text):
-        if cur and em((cur + phrase).rstrip()) > per:
-            lines.append(cur.rstrip())
-            cur = phrase.lstrip()
-        else:
-            cur += phrase
-    if cur:
-        lines.append(cur.rstrip())
-    return "\n".join(lines)
+    return "\n".join(_balanced(_phrases(text), per))
+
+
+def _balanced(phrases: list[str], per: float) -> list[str]:
+    """Lines joining *phrases*: as few as fit *per* em, then as even as
+    possible, so the last line is never a lone word ("基準を｜定める")."""
+    n = len(phrases)
+
+    def width(i: int, j: int) -> float:
+        return em("".join(phrases[i:j]).strip())
+
+    # best[i] = (lines, widest line, break) for phrases[i:]; a phrase wider
+    # than the column takes a line of its own and is left for Slides to break
+    best: list[tuple[int, float, int]] = [(0, 0.0, n)] * (n + 1)
+    for i in range(n - 1, -1, -1):
+        cand = []
+        for j in range(i + 1, n + 1):
+            w = width(i, j)
+            if w > per and j > i + 1:
+                break
+            lines, widest, _ = best[j]
+            # on a tie, the longer first line reads more naturally
+            cand.append((lines + 1, max(w, widest), -j))
+        lines, widest, neg = min(cand)
+        best[i] = (lines, widest, -neg)
+    out, i = [], 0
+    while i < n:
+        j = best[i][2]
+        out.append("".join(phrases[i:j]).strip())
+        i = j
+    return out
 
 
 def text_height(text: str, w: float, size: float, *, line_spacing: float = 100,
