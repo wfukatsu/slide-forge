@@ -50,6 +50,32 @@ class WrapPhrasesTest(unittest.TestCase):
         self.assertEqual(_text.wrap_phrases("手動の\n改行", 0.3, 12), "手動の\n改行")
 
 
+class PhraseWrapEverywhereTest(unittest.TestCase):
+    def test_too_long_phrase_splits_where_kanji_follows_hiragana(self):
+        self.assertEqual(_text._split_long("公開し影響コンシューマを"), ["公開し", "影響コンシューマを"])
+        self.assertEqual(_text._split_long("お客様の声を"), ["お客様の", "声を"])
+
+    def test_label_breaks_between_phrases(self):
+        d = canvas()
+        oid = d.label(0.5, 1.0, 1.6, 0.8, "利用ルールと入力データの基準を定める", size=12)
+        self.assertEqual(d.texts[oid]["text"], "利用ルールと\n入力データの\n基準を定める")
+
+    def test_left_to_slides_when_the_box_has_no_room(self):
+        d = canvas()
+        oid = d.label(0.5, 1.0, 2.2, 0.25, "利用ルールと入力データの基準を定める", size=12,
+                      text_fit="none")
+        self.assertNotIn("\n", d.texts[oid]["text"])
+
+    def test_lists_and_switch_off_are_untouched(self):
+        d = canvas()
+        oid = d.label(0.5, 1.0, 1.6, 1.5, "利用ルールと入力データの基準を定める\n短い項目",
+                      size=12, bullets=0)
+        self.assertEqual(d.texts[oid]["text"].count("\n"), 1)
+        d.PHRASE_WRAP = False
+        oid = d.label(0.5, 1.0, 1.6, 0.8, "利用ルールと入力データの基準を定める", size=12)
+        self.assertNotIn("\n", d.texts[oid]["text"])
+
+
 class CardsFitHeightTest(unittest.TestCase):
     def test_shrinks_only_when_asked(self):
         items = [("見出し", "短い本文")] * 3

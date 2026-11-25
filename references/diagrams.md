@@ -21,6 +21,12 @@ d.box(...) / d.solid(...) / d.label(...) / d.band(...) / d.arrow(...)     # basi
 d.label(x, y, w, h, "\n".join(items), bullets=0)  # native list; wrapped lines align under the text
 ```
 
+Japanese text that would wrap is broken between phrases ("基準を｜定める",
+not mid-word), with lines kept even so the last one is never a lone word.
+Text is left for Slides to wrap when the box has no height for the extra
+line or a single phrase is wider than the column; lists are left alone.
+`Canvas.PHRASE_WRAP = False` turns it off.
+
 There are 9 approaches (structural diagrams, tables/charts, illustration
 diagrams, framework diagrams, event announcements, icons, cloud icons, images,
 code blocks), and all of them are just methods on the same `Canvas`, so they can

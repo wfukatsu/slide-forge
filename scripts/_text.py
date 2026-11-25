@@ -172,9 +172,29 @@ def wrap_phrases(text: str, width_in: float, size: float) -> str:
     return "\n".join(_balanced(_phrases(text), per))
 
 
+def _is_hiragana(ch: str) -> bool:
+    return "\u3041" <= ch <= "\u309f"
+
+
+def _split_long(phrase: str) -> list[str]:
+    """Split a phrase too wide for its line where hiragana gives way to kanji
+    or katakana ("公開し｜影響コンシューマを"), but not after an honorific
+    prefix ("お客様")."""
+    out, cur = [], ""
+    for i, ch in enumerate(phrase):
+        if (cur and i and _is_hiragana(phrase[i - 1]) and phrase[i - 1] not in "おご"
+                and not _is_hiragana(ch) and _is_cjk_content(ch) and not ch.isascii()):
+            out.append(cur)
+            cur = ""
+        cur += ch
+    return out + ([cur] if cur else [])
+
+
 def _balanced(phrases: list[str], per: float) -> list[str]:
     """Lines joining *phrases*: as few as fit *per* em, then as even as
     possible, so the last line is never a lone word ("基準を｜定める")."""
+    phrases = [q for p in phrases
+               for q in (_split_long(p) if em(p.strip()) > per else [p])]
     n = len(phrases)
 
     def width(i: int, j: int) -> float:

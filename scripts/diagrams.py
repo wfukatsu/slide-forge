@@ -56,7 +56,7 @@ import _auth  # noqa: E402
 from _i18n import t, register  # noqa: E402
 from _text import (  # noqa: E402
     DEFAULT_FIT, FIT_INSET_Y, FIT_MODES, LINE_EM as _LINE_EM, describe_fit, em,
-    TEXT_INSET_X, fit_box, grow_box, text_height, wrap_phrases)
+    TEXT_INSET_X, fit_box, grow_box, text_height, wrap_phrases, wrapped_lines)
 # Color utilities were moved to colors.py. Re-exported from here so existing
 # imports like `from diagrams import lighten` keep working.
 from colors import (  # noqa: E402,F401
@@ -202,6 +202,17 @@ def _ends(anchored) -> tuple[bool, bool]:
     if isinstance(anchored, (tuple, list)):
         return bool(anchored[0]), bool(anchored[1])
     return bool(anchored), bool(anchored)
+
+
+# A line exactly as wide as its column fits; floating-point error in the
+# width sum must not count it as wrapping onto an empty second line
+_EM_EPS = 0.01
+
+
+def _line_count(e: float, per: float) -> int:
+    """Lines a line *e* em wide takes in a column of *per* em."""
+    full, tail = divmod(e, per)
+    return max(1, int(full) + (1 if tail > _EM_EPS else 0))
 
 class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
              ChartMixin, PatternMixin, PageMixin, EventMixin, CalendarMixin,
@@ -396,6 +407,8 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
         if text:
             text, spans = self._bullet_spans(str(text), bullets, align)
         hang = self._bullet_hang(size) if spans else 0.0
+        if text and not spans and rotation % 360 == 0:
+            text = self._phrase_wrap(text, w, h, size, inset, line_spacing)
         if hang:
             # Fitting must also leave room for the glyph's minimum inset
             hang += max(0.0, self.BULLET_MIN_INSET - self._text_inset(text_margin))
@@ -519,6 +532,34 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
                                "inset": (inset_start + inset_end + hang) / 2,
                                "seq": self._seq}
         return oid
+
+    def _phrase_wrap(self, text, w, h, size, inset, line_spacing) -> str:
+        """Break each Japanese line between phrases (_text.wrap_phrases).
+
+        Slides breaks Japanese at any character, which splits words and can
+        leave one on a line by itself. A phrase break can cost a line; when
+        the box has no height for it, the text is left for Slides to wrap.
+        A list is left alone: a break there would start a new item.
+        """
+        if not self.PHRASE_WRAP:
+            return text
+        col = w - inset * 2
+        if col <= 0:
+            return text
+        per = col * 72.0 / size
+        out = "\n".join(wrap_phrases(ln, col, size) if self._em(ln) > per else ln
+                        for ln in text.split("\n"))
+        if out == text:
+            return text
+        # Only a break that settles every line is kept: a phrase still too
+        # wide for the column would be broken by Slides anyway, and text the
+        # box has no height for would make fitting shrink and re-wrap it
+        if wrapped_lines(out, col, size) != out.count("\n") + 1:
+            return text
+        if text_height(out, w, size, line_spacing=line_spacing or 100,
+                       inset=inset, line_em=self.LINE_EM) > h:
+            return text
+        return out
 
     def box(self, x, y, w, h, text=None, **kw) -> str:
         """Rounded box. Defaults to a pale fill with a primary-colored outline.
@@ -926,6 +967,8 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
     # tip to graze the edge of a character, so only catch lines that "run through"
     # more than this
     LINE_CROSS_MIN = 0.06
+    # Break Japanese text between phrases rather than at any character
+    PHRASE_WRAP = True
     TEXT_SLACK = 0.04       # allowance (in) against the text's required height
     LINE_EM = _LINE_EM      # measured line height at lineSpacing 100 (see _text.LINE_EM)
     # Sizing a value to a short box leaves room for the frame's top/bottom inset,
@@ -1134,7 +1177,7 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
             return 1, per
         n = 0
         for e in self._line_widths(m):
-            n += max(1, int(e / per) + (1 if e % per else 0))
+            n += _line_count(e, per)
         return n, per
 
     def _ink_rect(self, m):
@@ -1344,10 +1387,10 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
                 continue
             for ln in m["text"].split("\n"):
                 e = self._em(ln)
-                if e <= per:
+                if e <= per + _EM_EPS:
                     continue
                 tail = e % per
-                if 0 < tail <= self.ORPHAN_EM:
+                if _EM_EPS < tail <= self.ORPHAN_EM:
                     out.append(t("The wrapped last line keeps only {tail:.1f} "
                                  "characters ({per:.1f} per line): \"{text}\"",
                                  tail=tail, per=per, text=ln[:22]))
