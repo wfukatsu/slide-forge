@@ -181,31 +181,41 @@ def _is_hiragana(ch: str) -> bool:
     return "\u3041" <= ch <= "\u309f"
 
 
-def _split_long(phrase: str) -> list[str]:
-    """Split a phrase too wide for its line where hiragana gives way to kanji
-    or katakana ("公開し｜影響コンシューマを"), but not after an honorific
-    prefix ("お客様"); also after a particle, a middle dot or an arrow."""
+# How much a break inside a too-wide phrase costs, as a share of a fully
+# empty line's raggedness: after a particle, middle dot or arrow it barely
+# matters; between okurigana and the next kanji it can split a compound
+# ("売り｜手"), so it is the last resort
+_WEAK_BREAK = 0.1
+_KANA_BREAK = 1.0
+
+
+def _split_long(phrase: str) -> list[tuple[str, float]]:
+    """Split a phrase too wide for its line, as (piece, cost of breaking
+    after it). Pieces end after a particle, a middle dot or an arrow
+    ("ペインポイントが｜あるかを", "政治・｜経済・"), or, at a higher cost, where
+    hiragana gives way to kanji or katakana ("公開し｜影響コンシューマを") —
+    never after an honorific prefix ("お客様")."""
     out, cur = [], ""
     for i, ch in enumerate(phrase):
         prev = phrase[i - 1] if i else ""
+        after_mark = (prev in _PARTICLES or prev in "・→") and ch not in _CLOSERS
         kana_to_kanji = (_is_hiragana(prev) and prev not in "おご"
                          and not _is_hiragana(ch) and _is_cjk_content(ch)
                          and not ch.isascii())
-        # a particle, a middle dot or an arrow also ends a piece ("ペインポイントが｜
-        # あるかを", "政治・経済・｜社会・技術の"), as long as one follows
-        after_mark = (prev in _PARTICLES or prev in "・→") and ch not in _CLOSERS
-        if cur and i and (kana_to_kanji or after_mark):
-            out.append(cur)
+        if cur and i and (after_mark or kana_to_kanji):
+            out.append((cur, _WEAK_BREAK if after_mark else _KANA_BREAK))
             cur = ""
         cur += ch
-    return out + ([cur] if cur else [])
+    return out + ([(cur, 0.0)] if cur else [])
 
 
 def _balanced(phrases: list[str], per: float) -> list[str]:
     """Lines joining *phrases*: as few as fit *per* em, then as even as
     possible, so no line is a lone word ("基準を｜定める", "この｜問題は…")."""
-    phrases = [q for p in phrases
-               for q in (_split_long(p) if em(p.strip()) > per else [p])]
+    pieces = [q for p in phrases
+              for q in (_split_long(p) if em(p.strip()) > per else [(p, 0.0)])]
+    phrases = [p for p, _ in pieces]
+    cost = [c * per * per for _, c in pieces]
     n = len(phrases)
 
     def width(i: int, j: int) -> float:
@@ -213,8 +223,9 @@ def _balanced(phrases: list[str], per: float) -> list[str]:
 
     # best[i] = (lines, raggedness, break) for phrases[i:]. Raggedness is the
     # sum of each line's squared shortfall from the column, so a short line
-    # anywhere — first or last — costs more than two half-full ones. A phrase
-    # wider than the column takes a line of its own and is left for Slides
+    # anywhere — first or last — costs more than two half-full ones, plus
+    # the cost of a weak break inside a too-wide phrase. A phrase wider than
+    # the column takes a line of its own and is left for Slides
     best: list[tuple[int, float, int]] = [(0, 0.0, n)] * (n + 1)
     for i in range(n - 1, -1, -1):
         cand = []
@@ -223,8 +234,9 @@ def _balanced(phrases: list[str], per: float) -> list[str]:
             if w > per and j > i + 1:
                 break
             lines, ragged, _ = best[j]
+            ragged += max(per - w, 0.0) ** 2 + (cost[j - 1] if j < n else 0.0)
             # on a tie, the longer first line reads more naturally
-            cand.append((lines + 1, ragged + max(per - w, 0.0) ** 2, -j))
+            cand.append((lines + 1, ragged, -j))
         lines, ragged, neg = min(cand)
         best[i] = (lines, ragged, -neg)
     out, i = [], 0

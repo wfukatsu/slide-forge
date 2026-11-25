@@ -52,10 +52,18 @@ class WrapPhrasesTest(unittest.TestCase):
 
 class PhraseWrapEverywhereTest(unittest.TestCase):
     def test_too_long_phrase_splits_where_kanji_follows_hiragana(self):
-        self.assertEqual(_text._split_long("公開し影響コンシューマを"), ["公開し", "影響コンシューマを"])
-        self.assertEqual(_text._split_long("お客様の声を"), ["お客様の", "声を"])
-        self.assertEqual(_text._split_long("ペインポイントがあるかを"), ["ペインポイントが", "あるかを"])
-        self.assertEqual(_text._split_long("定価→値引"), ["定価→", "値引"])
+        def pieces(s):
+            return [p for p, _ in _text._split_long(s)]
+        self.assertEqual(pieces("公開し影響コンシューマを"), ["公開し", "影響コンシューマを"])
+        self.assertEqual(pieces("お客様の声を"), ["お客様の", "声を"])
+        self.assertEqual(pieces("ペインポイントがあるかを"), ["ペインポイントが", "あるかを"])
+        self.assertEqual(pieces("定価→値引"), ["定価→", "値引"])
+
+    def test_a_compound_is_split_only_as_a_last_resort(self):
+        out = _text.wrap_phrases(
+            "業界の競争構造を 5 つの力（業界内競争・新規参入・代替品・買い手・売り手）で評価する",
+            1.66, 10.5)
+        self.assertNotIn("売り\n手", out)
 
     def test_label_breaks_between_phrases(self):
         d = canvas()
