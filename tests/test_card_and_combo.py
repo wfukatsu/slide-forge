@@ -54,6 +54,8 @@ class PhraseWrapEverywhereTest(unittest.TestCase):
     def test_too_long_phrase_splits_where_kanji_follows_hiragana(self):
         self.assertEqual(_text._split_long("公開し影響コンシューマを"), ["公開し", "影響コンシューマを"])
         self.assertEqual(_text._split_long("お客様の声を"), ["お客様の", "声を"])
+        self.assertEqual(_text._split_long("ペインポイントがあるかを"), ["ペインポイントが", "あるかを"])
+        self.assertEqual(_text._split_long("定価→値引"), ["定価→", "値引"])
 
     def test_label_breaks_between_phrases(self):
         d = canvas()

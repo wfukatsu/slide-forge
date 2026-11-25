@@ -204,9 +204,10 @@ def _ends(anchored) -> tuple[bool, bool]:
     return bool(anchored), bool(anchored)
 
 
-# A line exactly as wide as its column fits; floating-point error in the
-# width sum must not count it as wrapping onto an empty second line
-_EM_EPS = 0.01
+# A line exactly as wide as its column fits: floating-point error and the
+# em model's own rounding (well under a point) must not count it as wrapping
+# onto an all-but-empty second line
+_EM_EPS = 0.05
 
 
 def _line_count(e: float, per: float) -> int:
