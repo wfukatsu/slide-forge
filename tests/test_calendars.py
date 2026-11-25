@@ -362,5 +362,35 @@ class CalendarPagesTest(unittest.TestCase):
         self.assertEqual(second["rows"][0][:2], ["group", "（続き）開発"])
 
 
+class NarrowMonthGridTest(unittest.TestCase):
+    """Months side by side leave no room right of the date number."""
+
+    EVENTS = [["2026-11-09", "2026-11-11", "研修", "", ""],
+              ["2026-11-10", "", "面談", "", ""]]
+
+    def corner_texts(self, w: float) -> list[tuple[float, str]]:
+        from unittest.mock import MagicMock
+        from diagrams import Canvas
+        deck = MagicMock()
+        deck.requests = []
+        d = Canvas(deck, "s1", BLANK)
+        seen = []
+        draw = d._cal_text
+        d._cal_text = lambda x, y, cw, h, text, **kw: (
+            seen.append((round(x - 0.5, 2), cw, str(text))), draw(x, y, cw, h, text, **kw))[1]
+        d.month_calendar(0.5, 1.0, w, 3.0, "2026-11", self.EVENTS, week_numbers=False)
+        return seen
+
+    def test_wide_grid_names_the_holiday(self) -> None:
+        texts = [t for _, _, t in self.corner_texts(9.0)]
+        self.assertTrue(any("文化の日" in t for t in texts))
+
+    def test_two_months_side_by_side_drop_the_holiday_name_keep_more(self) -> None:
+        found = self.corner_texts(4.4)
+        texts = [t for _, _, t in found]
+        self.assertFalse(any("文化の日" in t or "勤労感謝" in t for t in texts))
+        self.assertIn("+1件", texts)
+
+
 if __name__ == "__main__":
     unittest.main()
