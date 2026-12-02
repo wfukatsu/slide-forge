@@ -3,7 +3,9 @@
 
 credentials.json / token.json are discovered in this order:
 
-1. `$GSLIDES_CONFIG_DIR` environment variable
+1. `$GSLIDES_CONFIG_DIR` environment variable — one directory, or several
+   joined with `:` like PATH, so each service's secrets can live in a
+   directory of their own (e.g. `~/.config/google-workspace:~/.config/gemini`)
 2. `<repo>/config/` — the canonical location
 """
 from __future__ import annotations
@@ -48,7 +50,7 @@ def config_dirs() -> list[str]:
     dirs = []
     env = os.environ.get("GSLIDES_CONFIG_DIR")
     if env:
-        dirs.append(os.path.expanduser(env))
+        dirs += [os.path.expanduser(d) for d in env.split(os.pathsep) if d]
     dirs.append(os.path.join(SKILL_DIR, "config"))
     return dirs
 

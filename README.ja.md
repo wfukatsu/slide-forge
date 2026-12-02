@@ -424,7 +424,10 @@ Slides + Drive API を呼び出す（スコープ: `auth/presentations`、
 4. **APIs & Services → Credentials → Create credentials → OAuth client ID →
    Desktop app** — JSON をダウンロードして `config/credentials.json` として
    保存する（`chmod 600`）。認証情報を別の場所に置く場合は
-   `$GSLIDES_CONFIG_DIR` でディレクトリを上書きできる。
+   `$GSLIDES_CONFIG_DIR` でディレクトリを上書きできる。PATH と同じく `:` で
+   区切って複数指定でき、サービスごとに分けて置ける（例:
+   `~/.config/google-workspace:~/.config/gemini` に OAuth のファイルと
+   `gemini_api_key` を置く）。
 
 ### 3. 初回実行と確認
 

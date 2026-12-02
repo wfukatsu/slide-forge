@@ -428,7 +428,9 @@ client (scopes: `auth/presentations`, `auth/drive`). In
 4. **APIs & Services → Credentials → Create credentials → OAuth client ID →
    Desktop app** — download the JSON and save it as `config/credentials.json`
    (`chmod 600`). Override the directory with `$GSLIDES_CONFIG_DIR` if you
-   keep credentials elsewhere.
+   keep credentials elsewhere; it takes several directories joined with `:`
+   (one per service, e.g. `~/.config/google-workspace:~/.config/gemini` for
+   the OAuth files and `gemini_api_key`).
 
 ### 3. First run / verify
 

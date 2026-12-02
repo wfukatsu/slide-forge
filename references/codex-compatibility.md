@@ -49,7 +49,7 @@ existing shared environment, not a Codex requirement.
 
 OAuth resolution is host-independent:
 
-1. `$GSLIDES_CONFIG_DIR`
+1. `$GSLIDES_CONFIG_DIR` (one directory, or several joined with `:`)
 2. `config/` in the repository root
 3. the legacy Claude skill configuration path
 
