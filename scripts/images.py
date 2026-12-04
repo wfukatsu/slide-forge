@@ -93,6 +93,10 @@ register({
         "export GEMINI_API_KEY=… するか、config/gemini_api_key に保存してください。\n"
         "  画像モデルは無料枠のクォータが 0 のため、課金を有効にした"
         "プロジェクトのキーが必要です。",
+    "Could not read the Gemini API key from 1Password "
+    "(GEMINI_API_KEY_OP_REF): {reason}":
+        "1Password から Gemini API キーを読めませんでした"
+        "（GEMINI_API_KEY_OP_REF）: {reason}",
     "Image generation quota exceeded (HTTP 429 / model={model}).\n"
     "  {message}\n"
     "  The image model has zero free-tier quota; use an API key from a "
@@ -280,14 +284,45 @@ class ImageGenerationError(RuntimeError):
     pass
 
 
+def _read_op_reference(ref: str) -> str:
+    """Read the key from a 1Password secret reference (`op://vault/item/field`).
+
+    The command is `op`, or `$GEMINI_API_KEY_OP_CMD` (for example a wrapper
+    that runs `op` with a service account, so no desktop prompt is needed).
+    """
+    import subprocess
+    cmd = os.environ.get("GEMINI_API_KEY_OP_CMD", "").strip() or "op"
+    try:
+        result = subprocess.run([cmd, "read", ref], capture_output=True,
+                                text=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise ImageGenerationError(
+            t("Could not read the Gemini API key from 1Password "
+              "(GEMINI_API_KEY_OP_REF): {reason}", reason=str(e))) from e
+    key = result.stdout.strip()
+    if result.returncode != 0 or not key:
+        reason = (result.stderr.strip().splitlines() or ["empty value"])[-1]
+        raise ImageGenerationError(
+            t("Could not read the Gemini API key from 1Password "
+              "(GEMINI_API_KEY_OP_REF): {reason}", reason=reason))
+    return key
+
+
 def _api_key() -> str:
     """Resolve the Gemini API key.
 
-    Order: $GEMINI_API_KEY / $GOOGLE_API_KEY env vars, then the
-    `gemini_api_key` file in the auth config directories (repo `config/` is
-    gitignored, same policy as the OAuth credentials).
+    Order: $GEMINI_API_KEY / $GOOGLE_API_KEY env vars, then the 1Password
+    reference in $GEMINI_API_KEY_OP_REF (read with `op read`; a failure stops
+    here and the key file is not tried), then the `gemini_api_key` file in
+    the auth config directories (repo `config/` is gitignored, same policy as
+    the OAuth credentials).
     """
     key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+    ref = os.environ.get("GEMINI_API_KEY_OP_REF", "").strip()
+    if not key and ref:
+        # A secret reference was asked for: read it or stop. Falling back to
+        # the key file here would hide a broken reference.
+        return _read_op_reference(ref)
     if not key:
         import _auth
         for d in _auth.config_dirs():

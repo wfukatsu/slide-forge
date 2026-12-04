@@ -567,6 +567,13 @@ For `scripts/images.py`, set `GEMINI_API_KEY` or save the key to
 `config/gemini_api_key` (gitignored, like the OAuth files). The key must
 belong to a **billed** project — the image model has zero free-tier quota.
 
+To keep the key in 1Password instead of a file, set
+`GEMINI_API_KEY_OP_REF` to a secret reference such as
+`op://API Key/Gemini API Key/credential`. It is read with `op read` each
+time; if that fails, generation stops and the key file is not tried. Set
+`GEMINI_API_KEY_OP_CMD` to run a different command than `op`, for example
+a wrapper that uses a service account.
+
 ### 8. Settings — image generation and where the deliverable goes
 
 Two switches, set once in `config/settings.json` (gitignored; copy

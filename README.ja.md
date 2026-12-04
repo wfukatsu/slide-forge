@@ -571,6 +571,12 @@ Docs-editors ファイルのエクスポートを拒否する（`exportSizeLimit
 キーは**課金設定済み**プロジェクトのものであること — 画像モデルには
 無料枠のクォータがない。
 
+キーをファイルではなく 1Password に置く場合は、`GEMINI_API_KEY_OP_REF` に
+`op://API Key/Gemini API Key/credential` のような参照を設定する。実行のたびに
+`op read` で読み、読めなければ生成を止める（鍵ファイルには戻らない）。
+`op` 以外のコマンド（サービスアカウントで `op` を動かすラッパーなど）を
+使うときは `GEMINI_API_KEY_OP_CMD` に指定する。
+
 ### 8. 設定 — 画像生成と成果物の出力先
 
 `config/settings.json`（gitignored。雛形は `config/settings.example.json`）で
