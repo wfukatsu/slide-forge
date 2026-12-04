@@ -51,7 +51,7 @@ Codex も他のホストと同じ、リポジトリローカルの入口を使�
 
 OAuth の解決順序はホスト非依存である。
 
-1. `$GSLIDES_CONFIG_DIR`
+1. `$GSLIDES_CONFIG_DIR`（1 つ、または `:` 区切りで複数）
 2. リポジトリルートの `config/`
 3. 旧来の Claude スキル設定パス
 
