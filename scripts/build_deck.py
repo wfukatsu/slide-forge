@@ -31,12 +31,27 @@ import _auth  # noqa: E402
 import reading_level  # noqa: E402
 import visual_density  # noqa: E402
 import settings  # noqa: E402
+import list_templates  # noqa: E402
 from _i18n import t, register  # noqa: E402
 from _text import (  # noqa: E402
     DEFAULT_FIT, DENSITIES, FIT_MODES, LINE_EM, PRINT_MIN_FONT_PT, TEXT_INSET_X,
     Fit, describe_fit, fit_box, wrapped_lines)
 
 register({
+    "path to template.json; a new deck without one uses the default template "
+    "({id})": "template.json のパス。省略した新規デッキは既定のテンプレート（{id}）を使う",
+    "--into needs --template: name the template the deck was built from":
+        "--into には --template が必要です。そのデッキを作ったテンプレートを指定してください",
+    "no --template: using the default template {path}":
+        "--template の指定がないため、既定のテンプレート {path} を使います",
+    "layout '{key}' ({name}) takes 'subtitle' in {slot}, which 'bodies' also "
+    "fills; give one or the other":
+        "レイアウト '{key}'（{name}）では 'subtitle' が {slot} に入りますが、"
+        "'bodies' も同じ枠を埋めています。どちらか一方にしてください",
+    "{where}: layout '{key}' ({name}) takes 'subtitle' in {slot}, which "
+    "'bodies' also fills; give one or the other":
+        "{where}: レイアウト '{key}'（{name}）では 'subtitle' が {slot} に入り"
+        "ますが、'bodies' も同じ枠を埋めています。どちらか一方にしてください",
     "Drive folder URL or ID to create the deck in":
         "デッキを作成する Drive フォルダの URL または ID",
     "check coordinates and text volume without calling the API":
@@ -509,6 +524,20 @@ def declared_slots(layout: dict) -> list[str]:
         if name not in declared:
             declared.append(name)
     return declared
+
+
+def subtitle_slot(layout: dict, declared: list[str] | None = None) -> str:
+    """The slot a spec's `subtitle` fills.
+
+    SUBTITLE when the layout has one. A layout without one (a cover whose
+    subtitle line is a BODY box) may name that box in `subtitleSlot`, so a
+    spec written for another template still fills it.
+    """
+    declared = declared_slots(layout) if declared is None else declared
+    if "SUBTITLE" in declared:
+        return "SUBTITLE"
+    alt = layout.get("subtitleSlot")
+    return alt if alt in declared else "SUBTITLE"
 
 
 def _drawn_text_styles(oid: str, spec: dict) -> list[dict]:
@@ -1183,8 +1212,9 @@ class TemplateDeck:
         title_slot = ("TITLE" if "TITLE" in declared
                       else "CENTERED_TITLE" if "CENTERED_TITLE" in declared
                       else None)
+        sub_slot = subtitle_slot(layout, declared)
         for ph_type, value in ((title_slot or "TITLE", title),
-                               ("SUBTITLE", subtitle)):
+                               (sub_slot, subtitle)):
             if value is not None and ph_type not in declared:
                 raise ValueError(
                     t("layout '{key}' ({name}) has no {ph} placeholder; "
@@ -1200,6 +1230,13 @@ class TemplateDeck:
                   name=layout["displayName"], slots=len(body_slots),
                   given=len(bodies), declared=declared)
             )
+        if (subtitle is not None and sub_slot != "SUBTITLE"
+                and sub_slot in [n for n, v in zip(body_slots, bodies or [])
+                                 if v is not None]):
+            raise ValueError(t(
+                "layout '{key}' ({name}) takes 'subtitle' in {slot}, which "
+                "'bodies' also fills; give one or the other", key=layout_key,
+                name=layout["displayName"], slot=sub_slot))
 
         slide_id = self._next_id("slide")
         ph_ids: dict[str, str] = {}
@@ -1242,7 +1279,7 @@ class TemplateDeck:
         # A real placeholder always wins, so nothing is drawn twice.
         drawn: set[str] = set()
         for name, value in ([(title_slot or "TITLE", title),
-                             ("SUBTITLE", subtitle)] + filled_bodies):
+                             (sub_slot, subtitle)] + filled_bodies):
             if value is None or name in ph_ids or name not in draw_specs:
                 continue
             ph_ids[name] = self._draw_slot(slide_id, draw_specs[name])
@@ -1254,7 +1291,7 @@ class TemplateDeck:
         fit_warnings: list[str] = []
         for name, value, explicit, is_body in (
                 [(title_slot or "TITLE", title, title_font_size, False),
-                 ("SUBTITLE", subtitle, None, False)]
+                 (sub_slot, subtitle, None, False)]
                 + [(n, v, body_font_size, True) for n, v in filled_bodies]):
             if value is None or name not in ph_ids:
                 continue
@@ -1280,7 +1317,7 @@ class TemplateDeck:
                 fit_notes.append(t("{slot}: text fitted to the slot ({detail})",
                                    slot=name, detail=detail))
 
-        for name, value in ((title_slot or "TITLE", title), ("SUBTITLE", subtitle)):
+        for name, value in ((title_slot or "TITLE", title), (sub_slot, subtitle)):
             if value is None:
                 continue
             text = "\n".join(value) if isinstance(value, list) else value
@@ -2394,7 +2431,8 @@ def audit_body_fit(template: dict, spec: dict,
         }
         entries = [(title_slot, s.get("title"),
                     s.get("titleFontSize", defaults.get("titleFontSize")), False),
-                   ("SUBTITLE", s.get("subtitle"), None, False)]
+                   (subtitle_slot(layout, declared), s.get("subtitle"), None,
+                    False)]
         entries += [(name, value,
                      s.get("bodyFontSize", defaults.get("bodyFontSize")), True)
                     for name, value in zip(body_slots, bodies or [])]
@@ -2581,7 +2619,8 @@ def validate_spec(template: dict, spec: dict) -> list[str]:
         declared = declared_slots(layout)
         title_ph = "CENTERED_TITLE" if ("CENTERED_TITLE" in declared
                                         and "TITLE" not in declared) else "TITLE"
-        for field, ph in (("title", title_ph), ("subtitle", "SUBTITLE")):
+        sub_ph = subtitle_slot(layout, declared)
+        for field, ph in (("title", title_ph), ("subtitle", sub_ph)):
             if s.get(field) is not None and ph not in declared:
                 problems.append(
                     t("{where}: layout '{key}' ({name}) has no {ph} but "
@@ -2602,6 +2641,8 @@ def validate_spec(template: dict, spec: dict) -> list[str]:
                                   where=where))
                 continue
             for col in bodies:
+                if col is None:     # null leaves that slot empty
+                    continue
                 for n, line in enumerate(col if isinstance(col, list) else [col], 1):
                     if isinstance(line, str):
                         continue
@@ -2623,6 +2664,15 @@ def validate_spec(template: dict, spec: dict) -> list[str]:
                       "slots but {given} were given (declares: {declared})",
                       where=where, key=key, name=layout["displayName"],
                       slots=len(slots), given=len(bodies), declared=declared)
+                )
+            if (s.get("subtitle") is not None and sub_ph != "SUBTITLE"
+                    and sub_ph in [n for n, v in zip(slots, bodies)
+                                   if v is not None]):
+                problems.append(
+                    t("{where}: layout '{key}' ({name}) takes 'subtitle' in "
+                      "{slot}, which 'bodies' also fills; give one or the "
+                      "other", where=where, key=key,
+                      name=layout["displayName"], slot=sub_ph)
                 )
     return problems
 
@@ -2725,8 +2775,10 @@ def deliver_local(deck: "TemplateDeck", title: str | None) -> str | None:
 def main() -> int:
     p = argparse.ArgumentParser(
         description=t("generate a presentation from a template"))
-    p.add_argument("--template", required=True,
-                   help=t("path to template.json"))
+    p.add_argument("--template",
+                   help=t("path to template.json; a new deck without one uses "
+                          "the default template ({id})",
+                          id=list_templates.DEFAULT_TEMPLATE))
     p.add_argument("--spec", required=True,
                    help=t("path to the deck-spec JSON"))
     p.add_argument("--title",
@@ -2763,6 +2815,16 @@ def main() -> int:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
 
+    if args.template is None:
+        # An existing deck's layouts belong to its own master, so the default
+        # is only for a new deck
+        if args.into:
+            print("ERROR: " + t("--into needs --template: name the template "
+                                "the deck was built from"), file=sys.stderr)
+            return 1
+        args.template = list_templates.default_template_path()
+        print(t("no --template: using the default template {path}",
+                path=os.path.relpath(args.template, list_templates.SKILL_DIR)))
     template = load_template(args.template)
     with open(args.spec, encoding="utf-8") as f:
         spec = json.load(f)

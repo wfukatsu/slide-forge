@@ -109,11 +109,10 @@ Write the chosen density into the deck spec as well (`"density": "print"`, or
 overflowing text down to 8pt — 8, 9 and 10pt read fine on paper — while a
 presentation deck stops at 70% of each size.
 
-List registered templates when needed:
-
-```bash
-.venv/bin/python scripts/list_templates.py --json
-```
+No template named: a new deck uses the default, `scalar-fy27` (listed first
+by `list_templates.py --json`; read its `__layoutUse_note` — content layouts
+take `bodies` as `[lead, body, source]`). An existing deck keeps its own
+template, so `--into` always needs `--template`.
 
 Present the page count and every page's layout, action title and figure (by
 shape: "Show Before You Tell" in `slide-patterns.md`). Stop for approval.

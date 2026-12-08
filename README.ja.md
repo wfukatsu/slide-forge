@@ -454,8 +454,8 @@ AWS / Google Cloud / Azure のアイコンセットはベンダーの資産で�
 
 ### 5. スライドマスター（`copy` モードのテンプレート用）
 
-`scalar-2026`、`scalar-2026-boilerplate`、`corporate`、`aixdevops` は
-`generationMode: copy` のテンプレートで、生成は実在する Google Slides
+`scalar-fy27`（新規デッキの既定）、`scalar-2026`、`scalar-2026-boilerplate`、`corporate`、
+`aixdevops` は `generationMode: copy` のテンプレートで、生成は実在する Google Slides
 プレゼンテーションの複製として行われる。`templates/<id>.json` はそれを
 *指している*だけなので、フレッシュなクローンでは、マスターが自分の
 Drive に存在するまでこれらのテンプレートは動かない。
@@ -690,7 +690,7 @@ scripts/      共有エンジン — 1 つのインポート可能なパッケ�
   deckkit.py render_deck.py validate_layout.py      コードファーストパス (オフライン検証)
   drawio_export.py drive_folder.py snapshot_version.py   draw.io 書き出し、Drive フォルダ、バージョンスナップショット
   scalar/         Scalar デッキビルダー
-templates/    登録済みマスター (scalar-2026*, aixdevops, corporate) + blank-16x9 + themes/ + presets/ (template-forge のデザインプリセット)
+templates/    登録済みマスター (scalar-fy27 = 新規デッキの既定, scalar-2026*, aixdevops, corporate) + blank-16x9 + themes/ + presets/ (template-forge のデザインプリセット)
   masters/        マスター .pptx をここに置いてインポートする (gitignored。同ディレクトリの README 参照)
   sales/ nurture/ marketing/   Markdown 様式: 段階記録とヒアリングシート、ナーチャリングトラックとセグメント、コンテンツブリーフとイベント計画 (各ディレクトリに README あり。スライドテンプレートではなく記入様式)
 slide-templates/ 再利用可能な 1 枚ものコンテンツテンプレート + レジストリ (15 パック 116 種、manifest.json)

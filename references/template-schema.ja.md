@@ -110,6 +110,7 @@
 | フィールド | 使いどころ |
 |-----------|-----------|
 | `placeholders` | デッキ仕様で `title` / `subtitle` / `body` を指定してよいかの判定に使う。ここに無いものを指定するとエラー（`generationMode: create` のテンプレートは代わりに `drawText` で枠を宣言する） |
+| `subtitleSlot` | 任意。SUBTITLE を持たないレイアウトで、spec の `subtitle` を入れる BODY 枠（例: `"BODY#2"`）。サブタイトル行が本文枠の表紙でも `subtitle` が使える。同じ枠を `bodies` でも埋めるとエラー |
 | `elements.body` | 追加の図形を描くときの上端・左右マージンの基準 |
 | `elements.slideNumber` | ページ番号の描画位置。幅が狭いレイアウトが多いので、ビルダーは右端を保ったまま最小 0.5in に広げる |
 | `textStyles` | テンプレートが想定する文字サイズ。ここより大幅に大きい文字を入れると溢れる |
@@ -222,7 +223,8 @@
       "layout": "THREE_COLUMN",
       "title": "3つの観点",
       // 複数カラムのレイアウトは bodies で BODY index 0,1,2… に順に流し込む。
-      // body と bodies は排他。body は bodies=[body] と等価
+      // body と bodies は排他。body は bodies=[body] と等価。
+      // null はその枠を空のまま飛ばす（表紙の日付など後ろの枠に届かせる）
       "bodies": [["観点A", "説明"], ["観点B", "説明"], ["観点C", "説明"]]
     },
     {

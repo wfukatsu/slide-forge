@@ -153,8 +153,11 @@ def check(template: dict, slides: list[dict],
                 name = dk.upper().replace("X", "#") if dk[-1].isdigit() else dk.upper()
                 if name not in declared:
                     declared.append(name)
-            for ph in ("TITLE", "SUBTITLE"):
-                if s.get(ph.lower()) is not None and ph not in declared:
+            sub_ph = ("SUBTITLE" if "SUBTITLE" in declared
+                      else layout.get("subtitleSlot")
+                      if layout.get("subtitleSlot") in declared else "SUBTITLE")
+            for field, ph in (("title", "TITLE"), ("subtitle", sub_ph)):
+                if s.get(field) is not None and ph not in declared:
                     problems.append(t(
                         "{i:2d} layout '{key}' has no {ph} "
                         "(declares: {declared})", i=i, key=key, ph=ph,
