@@ -195,7 +195,9 @@ description" table, or a page whose words fill more than half the area is
 a defect even when nothing overflows. Fix it by redrawing the content in
 its shape ("Show Before You Tell" in `slide-patterns.md`) and moving
 explanation to the speaker notes. The dry-run's visual-density advice names
-the likely pages before you look.
+the likely pages before you look: one line per page, or, when more than five
+pages share a finding, one line listing them all. A table whose first column
+is only numbers is an ordered list and is not reported.
 
 ---
 

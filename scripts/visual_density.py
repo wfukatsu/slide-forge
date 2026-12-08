@@ -33,6 +33,8 @@ RUN_LIMIT = 3
 KICKER_SHARE = 0.2
 DESC_TABLE_MIN_ROWS = 3
 DESC_CELL_EM = 12
+# Above this many pages, one kind of finding is summed up on one line
+MAX_LISTED = 5
 
 # Figures that are words in a box, not a picture. A `cards` figure with
 # pictograms (`icons`) counts as a picture.
@@ -53,6 +55,18 @@ register({
     "{density}); move detail to the notes, or let a figure carry it":
         "{where}: 1 ページに全角 {width:g} 文字分の文字があります（{density} の"
         "目安は {limit}）。詳細はノートへ移すか、図に語らせてください",
+    "{n} stretches of {limit} or more content pages with no picture (pages "
+    "{spans}); turn at least one page in each into a figure":
+        "図のないページが {limit} 枚以上続く箇所が {n} か所あります（{spans} "
+        "ページ）。それぞれ少なくとも 1 枚は図にしてください",
+    "{n} pages carry more than {limit} characters of text ({density}): pages "
+    "{pages}; move detail to the notes, or let a figure carry it":
+        "{n} ページで文字が {density} の目安（全角 {limit} 文字）を超えています"
+        "（{pages} ページ）。詳細はノートへ移すか、図に語らせてください",
+    "two-column 'item / description' tables on {n} pages (pages {pages}); "
+    "parallel items read better as cards with icons, icon_grid or icon_row":
+        "「項目・説明」の 2 列の表が {n} ページにあります（{pages} ページ）。"
+        "並列の項目は icons 付きの cards・icon_grid・icon_row のほうが伝わります",
     "{where}: {n} content pages in a row with no picture (pages {first}–"
     "{last}); turn at least one into a figure — flow, funnel, chart, "
     "pictogram cards":
@@ -124,8 +138,16 @@ def _desc_table_rows(fig: dict) -> int:
         return 0
     if any(len(r) != 2 for r in rows) or (headers and len(headers) != 2):
         return 0
+    # A numbered first column is an ordered list, not parallel items
+    if all(str(r[0]).strip().rstrip(".").isdigit() for r in rows):
+        return 0
     desc = [em(_plain(str(r[1]))) for r in rows]
     return len(rows) if sum(desc) / len(desc) >= DESC_CELL_EM else 0
+
+
+def _pages(nums: list[int], show: int = 12) -> str:
+    out = ", ".join(str(n) for n in nums[:show])
+    return out + (", …" if len(nums) > show else "")
 
 
 def audit(spec: dict) -> list[str]:
@@ -136,15 +158,19 @@ def audit(spec: dict) -> list[str]:
     content = 0
     kickers = 0
     run: list[int] = []
+    wordy: list[tuple[int, str]] = []
+    tables: list[tuple[int, str]] = []
+
+    runs: list[tuple[list[int], str]] = []
 
     def close_run() -> None:
         if len(run) >= RUN_LIMIT:
-            out.append(t(
+            runs.append((list(run), t(
                 "{where}: {n} content pages in a row with no picture (pages "
                 "{first}–{last}); turn at least one into a figure — flow, "
                 "funnel, chart, pictogram cards",
                 where=f"slides[{run[0] - 1}]", n=len(run), first=run[0],
-                last=run[-1]))
+                last=run[-1])))
         run.clear()
 
     for i, s in enumerate(spec.get("slides", [])):
@@ -161,23 +187,47 @@ def audit(spec: dict) -> list[str]:
             kickers += 1
         width = page_width(s)
         if width > limit:
-            out.append(t(
+            wordy.append((i + 1, t(
                 "{where}: {width:g} characters of text on one page (limit "
                 "{limit} for {density}); move detail to the notes, or let a "
                 "figure carry it", where=where, width=round(width),
-                limit=limit, density=_density_name(density)))
+                limit=limit, density=_density_name(density))))
         for f in figs:
             n = _desc_table_rows(f)
             if n:
-                out.append(t(
+                tables.append((i + 1, t(
                     "{where}: a two-column 'item / description' table with "
                     "{n} rows; parallel items read better as cards with "
-                    "icons, icon_grid or icon_row", where=where, n=n))
+                    "icons, icon_grid or icon_row", where=where, n=n)))
         if any(is_picture(f) for f in figs):
             close_run()
         else:
             run.append(i + 1)
     close_run()
+    if len(runs) > MAX_LISTED:
+        spans = ", ".join(f"{r[0]}–{r[-1]}" for r, _ in runs)
+        out.append(t(
+            "{n} stretches of {limit} or more content pages with no picture "
+            "(pages {spans}); turn at least one page in each into a figure",
+            n=len(runs), limit=RUN_LIMIT, spans=spans))
+    else:
+        out += [m for _, m in runs]
+    if len(wordy) > MAX_LISTED:
+        out.append(t(
+            "{n} pages carry more than {limit} characters of text ({density}): "
+            "pages {pages}; move detail to the notes, or let a figure carry it",
+            n=len(wordy), limit=limit, density=_density_name(density),
+            pages=_pages([p for p, _ in wordy])))
+    else:
+        out += [m for _, m in wordy]
+    pages = sorted({p for p, _ in tables})
+    if len(tables) > MAX_LISTED:
+        out.append(t(
+            "two-column 'item / description' tables on {n} pages (pages "
+            "{pages}); parallel items read better as cards with icons, "
+            "icon_grid or icon_row", n=len(pages), pages=_pages(pages)))
+    else:
+        out += [m for _, m in tables]
     if content >= 5 and kickers / content > KICKER_SHARE:
         out.append(t(
             "implication boxes (so_what) on {n} of {total} content pages "

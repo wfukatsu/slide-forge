@@ -117,6 +117,8 @@ def wrapped_lines(text: str, width_in: float, size: float) -> int:
 # or punctuation, and before an opening bracket. A space next to a digit
 # separates a number from its unit ("年 4,800 時間") and is not a break.
 _PARTICLES = "をにはがでとのへも"
+# Two-character particles: a break may follow them too ("文書検索から｜始める")
+_PARTICLES2 = ("から", "まで", "より")
 _CLOSERS = "、。，．）」』】"
 _OPENERS = "（「『【"
 
@@ -139,10 +141,19 @@ def _phrases(text: str) -> list[str]:
         cur += ch
         if not nxt or nxt in _CLOSERS:
             continue
-        if ch in _CLOSERS or (ch in _PARTICLES and _is_cjk_content(nxt)):
+        particle = ch in _PARTICLES or prev + ch in _PARTICLES2
+        # "この" / "その" are not a phrase on their own: they stay with the
+        # noun after them rather than end a line ("この｜問題は")
+        if particle and len(cur) <= 2 and all(_is_hiragana(c) for c in cur):
+            particle = False
+        # A particle after a closing bracket stays with it: "）を" never
+        # starts a line with "を"
+        if (ch in _CLOSERS and nxt not in _PARTICLES) or (
+                particle and _is_cjk_content(nxt)):
             out.append(cur)
             cur = ""
-        elif ch == " " and not (prev.isdigit() or nxt.isdigit()):
+        elif ch == " " and not (prev.isdigit() or nxt.isdigit()) \
+                and nxt not in _PARTICLES:
             out.append(cur)
             cur = ""
     if cur:
@@ -163,16 +174,77 @@ def wrap_phrases(text: str, width_in: float, size: float) -> str:
     per = max(width_in, 0.01) * FIT_WIDTH * 72.0 / size
     if em(text) <= per:
         return text
-    lines, cur = [], ""
-    for phrase in _phrases(text):
-        if cur and em((cur + phrase).rstrip()) > per:
-            lines.append(cur.rstrip())
-            cur = phrase.lstrip()
-        else:
-            cur += phrase
-    if cur:
-        lines.append(cur.rstrip())
-    return "\n".join(lines)
+    return "\n".join(_balanced(_phrases(text), per))
+
+
+def _is_hiragana(ch: str) -> bool:
+    return "\u3041" <= ch <= "\u309f"
+
+
+# How much a break inside a too-wide phrase costs, as a share of a fully
+# empty line's raggedness: after a particle, middle dot or arrow it barely
+# matters; between okurigana and the next kanji it can split a compound
+# ("売り｜手"), so it is the last resort
+_WEAK_BREAK = 0.1
+_KANA_BREAK = 1.0
+
+
+def _split_long(phrase: str) -> list[tuple[str, float]]:
+    """Split a phrase too wide for its line, as (piece, cost of breaking
+    after it). Pieces end after a particle, a middle dot or an arrow
+    ("ペインポイントが｜あるかを", "政治・｜経済・"), or, at a higher cost, where
+    hiragana gives way to kanji or katakana ("公開し｜影響コンシューマを") —
+    never after an honorific prefix ("お客様")."""
+    out, cur = [], ""
+    for i, ch in enumerate(phrase):
+        prev = phrase[i - 1] if i else ""
+        after_mark = (prev in _PARTICLES or prev in "・→") and ch not in _CLOSERS
+        kana_to_kanji = (_is_hiragana(prev) and prev not in "おご"
+                         and not _is_hiragana(ch) and _is_cjk_content(ch)
+                         and not ch.isascii())
+        if cur and i and (after_mark or kana_to_kanji):
+            out.append((cur, _WEAK_BREAK if after_mark else _KANA_BREAK))
+            cur = ""
+        cur += ch
+    return out + ([(cur, 0.0)] if cur else [])
+
+
+def _balanced(phrases: list[str], per: float) -> list[str]:
+    """Lines joining *phrases*: as few as fit *per* em, then as even as
+    possible, so no line is a lone word ("基準を｜定める", "この｜問題は…")."""
+    pieces = [q for p in phrases
+              for q in (_split_long(p) if em(p.strip()) > per else [(p, 0.0)])]
+    phrases = [p for p, _ in pieces]
+    cost = [c * per * per for _, c in pieces]
+    n = len(phrases)
+
+    def width(i: int, j: int) -> float:
+        return em("".join(phrases[i:j]).strip())
+
+    # best[i] = (lines, raggedness, break) for phrases[i:]. Raggedness is the
+    # sum of each line's squared shortfall from the column, so a short line
+    # anywhere — first or last — costs more than two half-full ones, plus
+    # the cost of a weak break inside a too-wide phrase. A phrase wider than
+    # the column takes a line of its own and is left for Slides
+    best: list[tuple[int, float, int]] = [(0, 0.0, n)] * (n + 1)
+    for i in range(n - 1, -1, -1):
+        cand = []
+        for j in range(i + 1, n + 1):
+            w = width(i, j)
+            if w > per and j > i + 1:
+                break
+            lines, ragged, _ = best[j]
+            ragged += max(per - w, 0.0) ** 2 + (cost[j - 1] if j < n else 0.0)
+            # on a tie, the longer first line reads more naturally
+            cand.append((lines + 1, ragged, -j))
+        lines, ragged, neg = min(cand)
+        best[i] = (lines, ragged, -neg)
+    out, i = [], 0
+    while i < n:
+        j = best[i][2]
+        out.append("".join(phrases[i:j]).strip())
+        i = j
+    return out
 
 
 def text_height(text: str, w: float, size: float, *, line_spacing: float = 100,

@@ -2,7 +2,8 @@
 """Build a catalog deck for one slide-template pack.
 
 Six pages per template: the rendered sample, its slot map, the request that
-produces it, the input JSON, what the template answers, and its guardrails.
+produces it, the input JSON, what the template answers (pictogram cards), and
+its guardrails.
 Every page carries a real TITLE placeholder, so the deck must be generated
 against a master with real layouts (scalar-2026, corporate, aixdevops) —
 `blank-16x9` has none and would draw titles as plain text boxes.
@@ -37,12 +38,11 @@ TOP = 0.62
 # than a computed fit.
 SLOT_ROWS_PER_PAGE = 8
 
-# Column ratios for the two prose tables. The auditor flags a cell when its
+# Column ratio for the guardrail table. The auditor flags a cell when its
 # width modulo the per-line width lands in (0, 1.0] em — a sliver on the last
 # wrapped line. That remainder moves with the column width, so these are
 # chosen by sweeping them against the auditor, not derived.
 GUARD_LABEL_W = float(os.environ.get("CATALOG_GUARD_W", "0.55"))
-USAGE_LABEL_W = float(os.environ.get("CATALOG_USAGE_W", "2.2"))
 SRC_Y = 4.85
 NO_LINE_START = "。、）」』】：；？！,.)]}"
 LEVEL = {"descriptive": "descriptive（事実の記述）",
@@ -359,9 +359,6 @@ def build(pack: str, density: str | None = None) -> dict:
                        "title": f"{lab} — こう頼めば出てきます", "figures": [
             lead("実際に入力する日本語の依頼文の例です。"),
             cb,
-            {"type": "so_what", "x": 0.5, "y": round(cb["y"] + cb["h"] + 0.35, 2),
-             "w": 9.0, "h": 1.0, "text": f"答える問い —「{q}」",
-             "label": "このテンプレートを選ぶ判断"},
             src("依頼文は例。実際には顧客名・課題・数値を差し替える" if hand else
                 "依頼文はテンプレート定義（description / answers / slots）から生成した例"),
         ]})
@@ -375,22 +372,23 @@ def build(pack: str, density: str | None = None) -> dict:
                 + ("（長いため一部を省略）" if "行省略" in jcode["code"] else "")),
         ]})
 
-        # 5. what it is for
+        # 5. what it is for — four pictogram cards rather than an
+        # item / description table (slide-patterns.md "Show Before You Tell")
+        layouts = "、".join(t.get("compatibleLayouts") or ["BLANK"])
         slides.append({"layout": "TITLE_ONLY",
                        "title": f"{lab} — 答える問いと向く場面", "figures": [
             lead("何を示す 1 枚なのか、どの段階で使うのかを整理しています。"),
-            table(["観点", "内容"], [
-                ["答える問い", q],
-                ["何を示す図か", t.get("description", "—")],
-                ["推論レベル", LEVEL.get(t.get("inferenceLevel", ""),
-                                     t.get("inferenceLevel", "—"))],
-                ["対応レイアウト",
-                 "、".join(t.get("compatibleLayouts") or ["BLANK"])
-                 + "（背景のみのページに描画する）"],
-                ["テンプレート ID", f"{pack} / {tid}"],
-            ], TOP + 0.38, [USAGE_LABEL_W, 9.0 - USAGE_LABEL_W],
-                  ["START", "START"]),
-            src(f"slide-templates/{pack}/{tid}/template.json"),
+            {"type": "cards", "x": 0.5, "y": TOP + 0.45, "w": 9.0, "h": 3.4,
+             "fitHeight": True, "bodySize": 10.5,
+             "icons": ["search", "chart", "bulb", "browser"],
+             "items": [
+                 ["答える問い", q],
+                 ["何を示す図か", t.get("description", "—")],
+                 ["推論レベル", LEVEL.get(t.get("inferenceLevel", ""),
+                                      t.get("inferenceLevel", "—"))],
+                 ["対応レイアウト", f"{layouts}（背景のみのページに描画する）"],
+             ]},
+            src(f"slide-templates/{pack}/{tid}/template.json（{pack} / {tid}）"),
         ]})
 
         # 6. how it breaks
@@ -399,15 +397,17 @@ def build(pack: str, density: str | None = None) -> dict:
                 or [["—", "このテンプレートにはガードレールが定義されていない"]])
         slides.append({"layout": "TITLE_ONLY",
                        "title": f"{lab} — 壊れる典型的な使い方", "figures": [
-            lead("テンプレートに埋め込まれたガードレールです。作成時に必ず確認します。"),
+            # No lead-in: the same sentence on every guardrail page is words
+            # the reader skips, and the list is the content
             table(["#", "気をつけること"], rows,
-                  TOP + 0.38, [GUARD_LABEL_W, 9.0 - GUARD_LABEL_W],
+                  TOP + 0.1, [GUARD_LABEL_W, 9.0 - GUARD_LABEL_W],
                   ["CENTER", "START"]),
             src(f"slide-templates/{pack}/{tid}/template.json の guardrails"),
         ]})
 
+    # A catalog is read on its own, not presented: hold it to print density
     return {"title": f"スライドテンプレート カタログ — {pack} パック",
-            "slides": slides}
+            "density": density or "print", "slides": slides}
 
 
 def main() -> int:

@@ -751,9 +751,18 @@ class CalendarMixin:
                                        size=size, bold=True, color=P.primaryDark)
                     else:
                         corner = self._label("calendars.more_count").format(n=extra)
+                corner_x, corner_w = cx + 0.42, cw - 0.46
+                if corner and corner_w < 0.25:
+                    # Narrow grid (several months side by side): no room right of
+                    # the date number. Drop the holiday name — the red number
+                    # still marks the day — and tuck a "+N" note in closer.
+                    if corner.startswith("+"):
+                        corner_x, corner_w = cx + 0.24, max(cw - 0.26, 0.15)
+                    else:
+                        corner = None
                 if corner:
-                    self._cal_text(cx + 0.42, ry + 0.01, cw - 0.46, date_h,
-                                   self._cal_fit(corner, cw - 0.46, 8, 0.02), size=8,
+                    self._cal_text(corner_x, ry + 0.01, corner_w, date_h,
+                                   self._cal_fit(corner, corner_w, 8, 0.02), size=8,
                                    align="END",
                                    color=(P.primaryDark if corner.startswith("+")
                                           else darken(P.danger, 0.12)))
