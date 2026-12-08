@@ -194,10 +194,12 @@ words in boxes?** A run of text-only pages, a two-column "item /
 description" table, or a page whose words fill more than half the area is
 a defect even when nothing overflows. Fix it by redrawing the content in
 its shape ("Show Before You Tell" in `slide-patterns.md`) and moving
-explanation to the speaker notes. The dry-run's visual-density advice names
-the likely pages before you look: one line per page, or, when more than five
-pages share a finding, one line listing them all. A table whose first column
-is only numbers is an ordered list and is not reported.
+explanation to the speaker notes. For a new deck, `--dry-run --strict`
+already fails on a content page with no picture, so a text page that reaches
+the thumbnails carries a `"textOnly"` reason — check that the reason holds.
+The findings list one line per page, or, when more than five pages share a
+finding, one line listing them all. A table whose first column is only
+numbers is an ordered list and is not reported.
 
 ---
 

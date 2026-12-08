@@ -456,7 +456,8 @@ committed**; fetch them once:
 
 ### 5. Slide masters (for the `copy`-mode templates)
 
-`scalar-2026`, `scalar-2026-boilerplate`, `corporate` and `aixdevops` are
+`scalar-fy27` (the default for a new deck), `scalar-2026`,
+`scalar-2026-boilerplate`, `corporate` and `aixdevops` are
 `generationMode: copy` templates: generating duplicates a real Google Slides
 presentation. `templates/<id>.json` only *points* at one, so on a fresh clone
 those templates cannot work until the master exists in your own Drive.
@@ -688,7 +689,7 @@ scripts/      shared engine — one importable package
   deckkit.py render_deck.py validate_layout.py      code-first path (offline checks)
   drawio_export.py drive_folder.py snapshot_version.py   draw.io export, Drive folders, version snapshots
   scalar/         Scalar deck builders
-templates/    registered masters (scalar-2026*, aixdevops, corporate) + blank-16x9 + themes/ + presets/ (template-forge design presets)
+templates/    registered masters (scalar-fy27 = default for a new deck, scalar-2026*, aixdevops, corporate) + blank-16x9 + themes/ + presets/ (template-forge design presets)
   masters/        drop a master .pptx here and import it (gitignored; see its README)
   sales/ nurture/ marketing/   Markdown forms: stage records and hearing sheet, nurture tracks and segments, content brief and event plan (each has its own README; these are forms, not slide templates)
 slide-templates/ reusable single-slide content templates + registry (116 in 15 packs; manifest.json)

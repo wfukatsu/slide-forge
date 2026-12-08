@@ -118,6 +118,7 @@ file**.
 | Field | Where it's used |
 |-----------|-----------|
 | `placeholders` | Determines whether the deck spec is allowed to set `title` / `subtitle` / `body`. Specifying something not listed here is an error (a `generationMode: create` template declares its slots in `drawText` instead) |
+| `subtitleSlot` | Optional, on a layout without a SUBTITLE placeholder: the BODY slot (e.g. `"BODY#2"`) that the spec's `subtitle` fills, so a cover whose subtitle line is a body box still takes `subtitle`. Filling that slot through `bodies` as well is an error |
 | `elements.body` | The reference point (top edge, left/right margins) when drawing additional shapes |
 | `elements.slideNumber` | Where the page number is drawn. Many layouts have a narrow width, so the builder widens it to a minimum of 0.5in while keeping the right edge fixed |
 | `textStyles` | The text size the template expects. Text much larger than this will overflow |
@@ -203,6 +204,11 @@ pasted there).
         "Adding is easy and removing is hard. That **asymmetry** is the real constraint."
       ],
       "notes": "Speaker notes",  // optional
+      // Optional. Why this content page is text, for an approved exception
+      // (a definition, a sample of a text part). Without it a content page
+      // with no picture fails --strict. A spec-level "visualFirst": false
+      // turns all visual-first findings into advice (a text deck on request)
+      "textOnly": "Defines the two terms the deck uses",
       // How the body looks. Per slide, or for all slides in the spec's
       // "defaults". spaceAbove / spaceBelow override the placeholder's own
       // paragraph spacing — left at the template default, many templates fit
@@ -236,7 +242,8 @@ pasted there).
       "layout": "THREE_COLUMN",
       "title": "Three angles",
       // A multi-column layout fills BODY index 0,1,2… in order through bodies.
-      // body and bodies are mutually exclusive; body equals bodies=[body]
+      // body and bodies are mutually exclusive; body equals bodies=[body].
+      // null leaves that slot empty, to reach a later one (a cover's date)
       "bodies": [["Angle A", "detail"], ["Angle B", "detail"], ["Angle C", "detail"]]
     },
     {

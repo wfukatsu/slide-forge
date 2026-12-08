@@ -109,14 +109,14 @@ Write the chosen density into the deck spec as well (`"density": "print"`, or
 overflowing text down to 8pt — 8, 9 and 10pt read fine on paper — while a
 presentation deck stops at 70% of each size.
 
-List registered templates when needed:
+No template named: a new deck uses the default, `scalar-fy27` (listed first
+by `list_templates.py --json`; read its `__layoutUse_note` — content layouts
+take `bodies` as `[lead, body, source]`). An existing deck keeps its own
+template, so `--into` always needs `--template`.
 
-```bash
-.venv/bin/python scripts/list_templates.py --json
-```
-
-Present the page count and every page's layout, action title and figure (by
-shape: "Show Before You Tell" in `slide-patterns.md`). Stop for approval.
+Present the page count and every page's layout, action title and picture
+(by shape: "Show Before You Tell" in `slide-patterns.md`; text-only pages as
+named exceptions with a reason). Stop for approval.
 After approval, continue through delivery without another routine gate.
 
 ## Phase 2: Register only when necessary
@@ -136,7 +136,7 @@ verified; do not guess role mappings from names alone.
 ## Phase 3: Author and validate
 
 Write one spec against the selected `templates/<id>.json`: an action title on
-every content page, and a figure rather than words in boxes wherever one fits.
+every content page, and a picture on it (diagram, chart, illustration, `aiImage`).
 Load only the routed reference for each figure family.
 
 Validate before any API call:

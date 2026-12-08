@@ -36,11 +36,19 @@ register({
     "(unassigned)": "（未割当）",
     "... (see --json for the full text)": "。…（全文は --json）",
     "note: {note}": "メモ: {note}",
+    "(default for a new deck)": "（新規デッキの既定）",
 })
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL_DIR = os.path.dirname(HERE)
 TEMPLATES = os.path.join(SKILL_DIR, "templates")
+# The template a new deck uses when the user names none. A deck that already
+# exists keeps its own template: its layouts belong to its master
+DEFAULT_TEMPLATE = "scalar-fy27"
+
+
+def default_template_path() -> str:
+    return os.path.join(TEMPLATES, f"{DEFAULT_TEMPLATE}.json")
 
 
 def summarize(path: str) -> dict:
@@ -65,6 +73,7 @@ def summarize(path: str) -> dict:
         "rolesNote": t.get("__roles_note", ""),
         "derivedFrom": derived,
         "sourceUrl": t.get("sourceUrl", ""),
+        "default": (t.get("name") or "") == DEFAULT_TEMPLATE,
     }
 
 
@@ -74,6 +83,8 @@ def main() -> int:
     args = ap.parse_args()
 
     items = [summarize(p) for p in sorted(glob.glob(os.path.join(TEMPLATES, "*.json")))]
+    # The default first, so a list of choices leads with it
+    items.sort(key=lambda it: not it["default"])
     if args.json:
         print(json.dumps(items, ensure_ascii=False, indent=2))
         return 0
@@ -87,6 +98,8 @@ def main() -> int:
     print(t("{n} templates\n", n=len(items)))
     for it in items:
         head = f"{it['id']}  —  {it['displayName']}" if it["displayName"] else it["id"]
+        if it["default"]:
+            head += "  " + t("(default for a new deck)")
         print(head)
         bits = [t("{n} layouts", n=it["layouts"]),
                 t("aspect ratio {ratio}", ratio=it["aspectRatio"])]

@@ -25,9 +25,12 @@ class ConfigDirsTest(unittest.TestCase):
         Path(self.google.name, "credentials.json").write_text("{}")
         Path(self.gemini.name, "gemini_api_key").write_text("test-key\n")
         joined = os.pathsep.join([self.google.name, self.gemini.name])
+        # Neutralize every other key source, so the developer's real key
+        # (env var or 1Password reference) never decides this test
         env = patch.dict("os.environ", {"GSLIDES_CONFIG_DIR": joined,
                                         "GEMINI_API_KEY": "",
-                                        "GOOGLE_API_KEY": ""})
+                                        "GOOGLE_API_KEY": "",
+                                        "GEMINI_API_KEY_OP_REF": ""})
         env.start()
         self.addCleanup(env.stop)
 
@@ -39,7 +42,9 @@ class ConfigDirsTest(unittest.TestCase):
     def test_files_are_found_in_their_own_service_directory(self):
         self.assertEqual(_auth._find("credentials.json"),
                          os.path.join(self.google.name, "credentials.json"))
-        self.assertEqual(images._api_key(), "test-key")
+        # Compare without echoing: a failure must not print a real key
+        self.assertTrue(images._api_key() == "test-key",
+                        "the key did not come from the service directory")
 
     def test_a_single_directory_still_works(self):
         with patch.dict("os.environ", {"GSLIDES_CONFIG_DIR": self.google.name}):

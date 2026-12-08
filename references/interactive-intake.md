@@ -66,7 +66,7 @@ options from live data** (so they don't go stale as registrations change):
 
 | # | header | Question | How to build the options |
 |---|---|---|---|
-| 1 | Template | Which template should we use? | Up to 3 entries from `list_templates.py`'s output, plus "Parse and register a new URL." Put "N layouts / N boilerplate slides included" in `description`. If the user has no existing template and wants a brand-new design matched to their brand, point them to the `template-forge` skill instead |
+| 1 | Template | Which template should we use? | Up to 3 entries from `list_templates.py`'s output (it lists the default, `scalar-fy27`, first), plus "Parse and register a new URL." When the user names no template, a new deck uses `scalar-fy27` without asking; an existing deck keeps the template it was built from. Put "N layouts / N boilerplate slides included" in `description`. If the user has no existing template and wants a brand-new design matched to their brand, point them to the `template-forge` skill instead |
 | 2 | Purpose | What is this deck for? | Proposal / sales material (Proposal category + template density `print`) / conference talk or study session (Presentation category + density `presentation`) / internal sharing or reporting (Proposal category + density `print`). The answer fixes **both** the layout family and the density variant of every registered slide template used in the deck. If the template has no notion of category, don't skip — ask the reduced two-option form instead: 「このデッキはプレゼン投影用ですか、印刷・配布用ですか？」 (投影用 → `presentation` / 印刷・配布用 → `print`), whenever templated slides will be used |
 | 3 | Structure | Which structure should we build it with? | 3 types from `references/deck-outlines.md`, plus "Build it to match the content." **Put section headings into `preview`** so they're easy to compare |
 | 4 | Length | About how many slides? | ~10 slides (15 min) / ~20 slides (30 min) / 40+ slides (detailed version, with appendix) |
@@ -81,9 +81,9 @@ The actual call (substitute values to match `list_templates.py`'s output):
       "question": "どのテンプレートで作りますか？",
       "multiSelect": false,
       "options": [
-        {"label": "scalar-2026 (推奨)", "description": "Scalar Slide Master 2026。8 レイアウト・Proposal / Presentation の 2 系統。まっさらな状態から作る"},
+        {"label": "scalar-fy27 (推奨・既定)", "description": "Scalar FY27（Scalar_Theme_v1.4）。27 レイアウト・配布 / 投影 / 詳細の 3 系統。指定がなければ新規デッキはこれで作る"},
+        {"label": "scalar-2026", "description": "Scalar Slide Master 2026。8 レイアウト・Proposal / Presentation の 2 系統。scalar-2026 で作った既存デッキの更新もこちら"},
         {"label": "scalar-2026-boilerplate", "description": "同じマスターに会社概要・製品概要など定型スライド 12 枚が同梱。会社紹介を含むデッキ向け"},
-        {"label": "aixdevops", "description": "AIxDevOps 共同ブランド。22 レイアウト・2/3 カラムあり"},
         {"label": "新しい URL を解析して登録", "description": "手元の Google Slides をテンプレートとして解析する。ロール確認の手間が 1 回だけ増える"}
       ]
     },

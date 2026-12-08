@@ -405,9 +405,12 @@ def build(pack: str, density: str | None = None) -> dict:
             src(f"slide-templates/{pack}/{tid}/template.json の guardrails"),
         ]})
 
-    # A catalog is read on its own, not presented: hold it to print density
+    # A catalog is read on its own, not presented: hold it to print density.
+    # Its input mappings, JSON and guardrails are text by nature, so the
+    # visual-first audit only advises on it
     return {"title": f"スライドテンプレート カタログ — {pack} パック",
-            "density": density or "print", "slides": slides}
+            "density": density or "print", "visualFirst": False,
+            "slides": slides}
 
 
 def main() -> int:

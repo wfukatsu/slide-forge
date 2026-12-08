@@ -24,19 +24,49 @@ def lead(text="導入"):
 FLOW = {"type": "flow", "x": 0.5, "y": 1.5, "w": 9, "steps": ["A", "B"]}
 
 
-class RunTest(unittest.TestCase):
-    def test_three_text_pages_in_a_row_are_reported_once(self):
-        found = vd.audit({"slides": [page(lead()), page(lead()), page(lead())]})
-        self.assertEqual(len(found), 1)
-        self.assertIn("1", found[0])
+class PicturePerPageTest(unittest.TestCase):
+    def test_each_page_without_a_picture_is_blocking(self):
+        blocking, advice = vd.audit_split(
+            {"slides": [page(lead()), page(lead(), FLOW), page(lead())]})
+        self.assertEqual(len(blocking), 2)
+        self.assertIn("slides[0]", blocking[0])
+        self.assertIn("slides[2]", blocking[1])
+        self.assertEqual(advice, [])
 
-    def test_a_picture_or_a_section_breaks_the_run(self):
+    def test_structural_pages_and_deck_maps_need_no_picture(self):
         storyline = page({"type": "storyline", "titles": ["a", "b"]})
-        for middle in (page(lead(), FLOW), page(layout="SECTION"), storyline):
-            with self.subTest(middle=middle["figures"] or middle["layout"]):
-                deck = {"slides": [page(lead()), page(lead()), middle,
-                                   page(lead()), page(lead())]}
-                self.assertEqual(vd.audit(deck), [])
+        deck = {"slides": [page(layout="SECTION"), storyline,
+                           page(lead(), FLOW)]}
+        self.assertEqual(vd.audit(deck), [])
+
+    def test_a_comparison_table_counts_as_a_picture(self):
+        table = {"type": "table", "x": 0.5, "y": 1, "w": 9,
+                 "headers": ["", "今", "導入後"],
+                 "rows": [["速度", "遅い", "速い"], ["費用", "高い", "低い"]]}
+        self.assertEqual(vd.audit({"slides": [page(table)]}), [])
+
+    def test_text_only_with_a_reason_is_spared(self):
+        text = dict(page(lead()), textOnly="用語の定義")
+        self.assertEqual(vd.audit({"slides": [text]}), [])
+
+    def test_text_only_without_a_reason_is_blocking(self):
+        for reason in ("", "  ", True):
+            with self.subTest(reason=reason):
+                blocking, _ = vd.audit_split(
+                    {"slides": [dict(page(lead()), textOnly=reason)]})
+                self.assertEqual(len(blocking), 1)
+                self.assertIn("textOnly", blocking[0])
+
+    def test_text_only_keeps_the_word_limit(self):
+        text = dict(page(lead("あ" * 300)), textOnly="定義")
+        blocking, _ = vd.audit_split({"slides": [text]})
+        self.assertEqual(len(blocking), 1)
+
+    def test_visual_first_false_turns_findings_into_advice(self):
+        deck = {"visualFirst": False, "slides": [page(lead())]}
+        blocking, advice = vd.audit_split(deck)
+        self.assertEqual(blocking, [])
+        self.assertEqual(len(advice), 1)
 
     def test_cards_with_icons_count_as_a_picture(self):
         cards = {"type": "cards", "items": [["a", "b"]], "icons": ["lock"]}
@@ -86,11 +116,10 @@ class SummaryTest(unittest.TestCase):
         self.assertEqual(len(found), 1)
         self.assertIn("1, 2, 3", found[0])
 
-    def test_many_runs_are_summed_up_on_one_line(self):
-        stretch = [page(lead()), page(lead()), page(lead()), page(lead(), FLOW)]
-        found = vd.audit({"slides": stretch * 6})
+    def test_many_bare_pages_are_summed_up_on_one_line(self):
+        found = vd.audit({"slides": [page(lead()) for _ in range(8)]})
         self.assertEqual(len(found), 1)
-        self.assertIn("1–3", found[0])
+        self.assertIn("1, 2, 3", found[0])
 
     def test_a_few_are_listed_one_by_one(self):
         deck = {"slides": [page(lead("あ" * 300), FLOW) for _ in range(3)]}
@@ -131,6 +160,43 @@ class CardIconTest(unittest.TestCase):
     def test_icon_count_must_match(self):
         with self.assertRaises(ValueError):
             canvas().cards(0.5, 1.0, 9, 2.0, [("a", "b")], icons=["lock", "gear"])
+
+
+class StrictBuildTest(unittest.TestCase):
+    """build_deck --strict fails a new deck on a page with no picture."""
+
+    def run_build(self, spec: dict, *extra: str) -> int:
+        import contextlib, io, json, tempfile
+        import build_deck as bd
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False,
+                                         encoding="utf-8") as f:
+            json.dump(spec, f, ensure_ascii=False)
+        argv = sys.argv
+        sys.argv = ["build_deck.py", "--spec", f.name, "--dry-run",
+                    "--strict", *extra]
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                return bd.main()
+        finally:
+            sys.argv = argv
+            Path(f.name).unlink()
+
+    def spec(self, **extra) -> dict:
+        return {"title": "t", **extra, "slides": [
+            {"layout": "TITLE_ONLY", "title": "結論を一文で言う",
+             "figures": [lead("文字だけのページ")]}]}
+
+    def test_a_new_deck_fails(self):
+        self.assertEqual(self.run_build(self.spec()), 1)
+
+    def test_a_text_deck_on_request_passes(self):
+        self.assertEqual(self.run_build(self.spec(visualFirst=False)), 0)
+
+    def test_replacing_pages_in_an_existing_deck_only_advises(self):
+        tpl = str(ROOT / "templates" / "scalar-fy27.json")
+        self.assertEqual(self.run_build(self.spec(), "--template", tpl,
+                                        "--into", "deck-id"), 0)
 
 
 if __name__ == "__main__":
