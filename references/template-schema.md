@@ -204,6 +204,11 @@ pasted there).
         "Adding is easy and removing is hard. That **asymmetry** is the real constraint."
       ],
       "notes": "Speaker notes",  // optional
+      // Optional. Why this content page is text, for an approved exception
+      // (a definition, a sample of a text part). Without it a content page
+      // with no picture fails --strict. A spec-level "visualFirst": false
+      // turns all visual-first findings into advice (a text deck on request)
+      "textOnly": "Defines the two terms the deck uses",
       // How the body looks. Per slide, or for all slides in the spec's
       // "defaults". spaceAbove / spaceBelow override the placeholder's own
       // paragraph spacing — left at the template default, many templates fit

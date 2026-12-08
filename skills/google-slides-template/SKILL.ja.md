@@ -61,12 +61,12 @@ Antigravity も同じ `skills/` と Python エンジンを利用する。
    `[リード, 本文, 出典]` で埋める。既存デッキはそのデッキを作ったテンプレートのまま
    （`--into` には常に `--template` が要る）。
 3. 枚数、レイアウト、全アクションタイトル、各ページを担う図を提示して承認を得る。
-   図は中身の形から選び（`slide-patterns.md` の「語る前に見せる」）、表と文字だけの
-   ページは理由のある例外として示す。
+   本文のページには必ず図を置く。図は中身の形から選び（`slide-patterns.md` の
+   「語る前に見せる」）、文字だけのページは理由のある例外として示す。
 4. 未登録URLのときだけ `inspect_template.py --emit ... --thumbnails ...` を実行し、画像を目視する。
 5. Specを作り、次のオフライン検証を通す。箱に入った文字（`icons` なしの `cards`・
-   `table`・`lead_in`・`so_what`）は図にできないときの代わり。dry-run の
-   「見た目の密度についての助言」は、意図した定義ページでない限り直す。
+   `table`・`lead_in`・`so_what`）は図にできないときの代わり。`--strict` は
+   図のない本文ページで失敗する。承認済みの例外だけ `"textOnly"` に理由を書く。
 
 ```bash
 .venv/bin/python scripts/build_deck.py \

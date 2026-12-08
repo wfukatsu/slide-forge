@@ -2,17 +2,25 @@
 """Visual-density audit for a deck spec: does the deck show, or only tell?
 
 A deck can pass every geometry check and still be a document in slide form:
-a lead-in line, a table and an implication box on page after page. Whether a
-page *should* be a picture is a judgement no script makes, so this audit only
-warns, and never changes the exit code. It reports what can be counted from
-the spec (``references/slide-patterns.md`` "Show before you tell"):
+a lead-in line, a table and an implication box on page after page. A new deck
+is **visual-first by default**: every content page carries a picture, and
+`build_deck.py --strict` fails on these findings
+(``references/slide-patterns.md`` "Show before you tell"):
 
+- a content page with no picture — no diagram, chart, illustration, image or
+  pictogram cards. A comparison table (COMPARISON_TABLE_COLS or more columns)
+  counts: comparing values across attributes is what a table is for. A
+  deliberate text page says why in ``"textOnly": "<reason>"``, which also
+  spares it the table rule below, never the word limit;
 - a page carrying more words than its density allows (CHAR_LIMIT, measured
   with ``_text.em``: a CJK character is 1, an ASCII character 0.5);
-- RUN_LIMIT or more content pages in a row with no picture at all;
 - a two-column "item / description" table — parallel items that read better
-  as pictogram cards (``cards`` + ``icons``), ``icon_grid`` or ``icon_row``;
-- implication boxes (``so_what``) on more than KICKER_SHARE of content pages.
+  as pictogram cards (``cards`` + ``icons``), ``icon_grid`` or ``icon_row``.
+
+Advice only, never failing: implication boxes (``so_what``) on more than
+KICKER_SHARE of content pages. A spec with ``"visualFirst": false`` (a deck
+the user asked to be text) gets all of it as advice, and so does a page
+replaced in an existing deck (``--into``), whose layout was already approved.
 
 Speaker notes are not counted: they are where the detail is meant to go.
 """
@@ -29,10 +37,13 @@ from reading_level import _figure_strings, _lines, _plain  # noqa: E402
 # Visible words per content page, by spec "density". A deck without one is
 # held to the middle: most decks without a stated density are talks.
 CHAR_LIMIT = {"presentation": 150, "print": 320, None: 220}
-RUN_LIMIT = 3
 KICKER_SHARE = 0.2
 DESC_TABLE_MIN_ROWS = 3
 DESC_CELL_EM = 12
+# Above this many pages, one kind of finding is summed up on one line
+MAX_LISTED = 5
+# A table this wide compares values across attributes: it carries the page
+COMPARISON_TABLE_COLS = 3
 
 # Figures that are words in a box, not a picture. A `cards` figure with
 # pictograms (`icons`) counts as a picture.
@@ -48,17 +59,31 @@ DECK_MAP_FIGURES = frozenset({"exec_summary", "storyline", "ghost"})
 _STRUCTURAL = ("COVER", "SECTION", "CLOSING", "TITLE_SLIDE", "AGENDA")
 
 register({
+    "{where}: no picture on this content page; draw its content's shape — "
+    "flow, chart, diagram, illustration, pictogram cards — or say why it is "
+    "text in \"textOnly\"":
+        "{where}: この本文ページに図がありません。中身の形を図にしてください"
+        "（フロー・グラフ・図解・イラスト・アイコン付きカードなど）。文字だけに"
+        "する理由があれば \"textOnly\" に書いてください",
+    "{n} content pages have no picture (pages {pages}); draw each page's "
+    "shape, or say why it is text in \"textOnly\"":
+        "本文 {n} ページに図がありません（{pages} ページ）。各ページの中身の形を"
+        "図にするか、文字だけにする理由を \"textOnly\" に書いてください",
+    "{where}: \"textOnly\" needs the reason this page is text":
+        "{where}: \"textOnly\" には、このページを文字だけにする理由を書いてください",
     "unset": "density 未指定",
     "{where}: {width:g} characters of text on one page (limit {limit} for "
     "{density}); move detail to the notes, or let a figure carry it":
         "{where}: 1 ページに全角 {width:g} 文字分の文字があります（{density} の"
         "目安は {limit}）。詳細はノートへ移すか、図に語らせてください",
-    "{where}: {n} content pages in a row with no picture (pages {first}–"
-    "{last}); turn at least one into a figure — flow, funnel, chart, "
-    "pictogram cards":
-        "{where}: 図のないページが {n} 枚続いています（{first}〜{last} ページ）。"
-        "少なくとも 1 枚はフロー・ファネル・グラフ・アイコン付きカードなどの"
-        "図にしてください",
+    "{n} pages carry more than {limit} characters of text ({density}): pages "
+    "{pages}; move detail to the notes, or let a figure carry it":
+        "{n} ページで文字が {density} の目安（全角 {limit} 文字）を超えています"
+        "（{pages} ページ）。詳細はノートへ移すか、図に語らせてください",
+    "two-column 'item / description' tables on {n} pages (pages {pages}); "
+    "parallel items read better as cards with icons, icon_grid or icon_row":
+        "「項目・説明」の 2 列の表が {n} ページにあります（{pages} ページ）。"
+        "並列の項目は icons 付きの cards・icon_grid・icon_row のほうが伝わります",
     "{where}: a two-column 'item / description' table with {n} rows; "
     "parallel items read better as cards with icons, icon_grid or icon_row":
         "{where}: 「項目・説明」の 2 列の表が {n} 行あります。並列の項目は "
@@ -124,64 +149,124 @@ def _desc_table_rows(fig: dict) -> int:
         return 0
     if any(len(r) != 2 for r in rows) or (headers and len(headers) != 2):
         return 0
+    # A numbered first column is an ordered list, not parallel items
+    if all(str(r[0]).strip().rstrip(".").isdigit() for r in rows):
+        return 0
     desc = [em(_plain(str(r[1]))) for r in rows]
     return len(rows) if sum(desc) / len(desc) >= DESC_CELL_EM else 0
 
 
-def audit(spec: dict) -> list[str]:
-    """Advisory findings; an empty list when the deck shows as well as tells."""
-    out: list[str] = []
+def _pages(nums: list[int], show: int = 12) -> str:
+    out = ", ".join(str(n) for n in nums[:show])
+    return out + (", …" if len(nums) > show else "")
+
+
+def is_comparison_table(fig: dict) -> bool:
+    """A table that compares values across attributes (3+ columns)."""
+    if _kind(fig) != "table":
+        return False
+    rows = [r for r in (fig.get("rows") or []) if isinstance(r, (list, tuple))]
+    width = len(fig.get("headers") or (rows[0] if rows else []))
+    return width >= COMPARISON_TABLE_COLS and len(rows) >= 2
+
+
+def carries_picture(figs: list[dict]) -> bool:
+    return any(is_picture(f) or is_comparison_table(f) for f in figs)
+
+
+def visual_first(spec: dict) -> bool:
+    """Whether the findings that make a deck text-heavy fail the build."""
+    return spec.get("visualFirst", True) is not False
+
+
+def audit_split(spec: dict) -> tuple[list[str], list[str]]:
+    """(blocking, advice): what makes the deck text-heavy, and what is only
+    advice. Both lists are empty when the deck shows as well as tells."""
+    blocking: list[str] = []
+    advice: list[str] = []
     density = spec.get("density")
     limit = CHAR_LIMIT.get(density, CHAR_LIMIT[None])
     content = 0
     kickers = 0
-    run: list[int] = []
-
-    def close_run() -> None:
-        if len(run) >= RUN_LIMIT:
-            out.append(t(
-                "{where}: {n} content pages in a row with no picture (pages "
-                "{first}–{last}); turn at least one into a figure — flow, "
-                "funnel, chart, pictogram cards",
-                where=f"slides[{run[0] - 1}]", n=len(run), first=run[0],
-                last=run[-1]))
-        run.clear()
+    bare: list[tuple[int, str]] = []
+    wordy: list[tuple[int, str]] = []
+    tables: list[tuple[int, str]] = []
 
     for i, s in enumerate(spec.get("slides", [])):
         if not isinstance(s, dict) or is_structural(s) or s.get("$template"):
-            close_run()
             continue
         where = f"slides[{i}] ({s.get('title') or s.get('layout')})"
         figs = [f for f in (s.get("figures") or []) if isinstance(f, dict)]
         if not figs and not s.get("body") and not s.get("bodies"):
-            close_run()
             continue
         content += 1
         if any(_kind(f) == "so_what" for f in figs):
             kickers += 1
         width = page_width(s)
         if width > limit:
-            out.append(t(
+            wordy.append((i + 1, t(
                 "{where}: {width:g} characters of text on one page (limit "
                 "{limit} for {density}); move detail to the notes, or let a "
                 "figure carry it", where=where, width=round(width),
-                limit=limit, density=_density_name(density)))
-        for f in figs:
+                limit=limit, density=_density_name(density))))
+        reason = s.get("textOnly")
+        # A deliberate text page (a definition, a sample of a text part) is
+        # spared the picture and table rules, never the word limit
+        for f in (figs if reason is None else []):
             n = _desc_table_rows(f)
             if n:
-                out.append(t(
+                tables.append((i + 1, t(
                     "{where}: a two-column 'item / description' table with "
                     "{n} rows; parallel items read better as cards with "
-                    "icons, icon_grid or icon_row", where=where, n=n))
-        if any(is_picture(f) for f in figs):
-            close_run()
-        else:
-            run.append(i + 1)
-    close_run()
+                    "icons, icon_grid or icon_row", where=where, n=n)))
+        if reason is not None:
+            if not (isinstance(reason, str) and reason.strip()):
+                blocking.append(t(
+                    "{where}: \"textOnly\" needs the reason this page is "
+                    "text", where=where))
+        elif not carries_picture(figs):
+            bare.append((i + 1, t(
+                "{where}: no picture on this content page; draw its "
+                "content's shape — flow, chart, diagram, illustration, "
+                "pictogram cards — or say why it is text in \"textOnly\"",
+                where=where)))
+
+    if len(bare) > MAX_LISTED:
+        blocking.append(t(
+            "{n} content pages have no picture (pages {pages}); draw each "
+            "page's shape, or say why it is text in \"textOnly\"",
+            n=len(bare), pages=_pages([p for p, _ in bare])))
+    else:
+        blocking += [m for _, m in bare]
+    if len(wordy) > MAX_LISTED:
+        blocking.append(t(
+            "{n} pages carry more than {limit} characters of text ({density}): "
+            "pages {pages}; move detail to the notes, or let a figure carry it",
+            n=len(wordy), limit=limit, density=_density_name(density),
+            pages=_pages([p for p, _ in wordy])))
+    else:
+        blocking += [m for _, m in wordy]
+    pages = sorted({p for p, _ in tables})
+    if len(tables) > MAX_LISTED:
+        blocking.append(t(
+            "two-column 'item / description' tables on {n} pages (pages "
+            "{pages}); parallel items read better as cards with icons, "
+            "icon_grid or icon_row", n=len(pages), pages=_pages(pages)))
+    else:
+        blocking += [m for _, m in tables]
     if content >= 5 and kickers / content > KICKER_SHARE:
-        out.append(t(
+        advice.append(t(
             "implication boxes (so_what) on {n} of {total} content pages "
             "(guideline ≤ {share:.0%}); keep them for implications the "
             "figure does not show", n=kickers, total=content,
             share=KICKER_SHARE))
-    return out
+    if not visual_first(spec):
+        return [], blocking + advice
+    return blocking, advice
+
+
+def audit(spec: dict) -> list[str]:
+    """Every finding, blocking first; an empty list when the deck shows as
+    well as tells."""
+    blocking, advice = audit_split(spec)
+    return blocking + advice

@@ -38,6 +38,12 @@ from _text import (  # noqa: E402
     Fit, describe_fit, fit_box, wrapped_lines)
 
 register({
+    "Visual-first audit found {n} findings — the deck tells where it should "
+    "show (fails --strict; \"textOnly\" on a page, or \"visualFirst\": false "
+    "for a text deck the user asked for):":
+        "図中心の監査で {n} 件見つかりました。見せるべきところを文字で語っています"
+        "（--strict では失敗。文字だけのページは \"textOnly\" に理由を、利用者が"
+        "文字中心のデッキを望んだときは \"visualFirst\": false）:",
     "path to template.json; a new deck without one uses the default template "
     "({id})": "template.json のパス。省略した新規デッキは既定のテンプレート（{id}）を使う",
     "--into needs --template: name the template the deck was built from":
@@ -2936,14 +2942,27 @@ def main() -> int:
             else:
                 print(t("Text fitted to its box ({n}); --verbose to list them",
                         n=len(fit_notes)))
-        # Advisory only: a page of words where a picture would do. Never
-        # changes the exit code (visual_density.py, slide-patterns.md)
-        visual_notes = visual_density.audit(spec)
+        # A new deck is visual-first: a page of words where a picture would
+        # do fails --strict. A page replaced in an existing deck (--into) or
+        # a spec with "visualFirst": false gets it as advice only
+        # (visual_density.py, slide-patterns.md)
+        visual_blocking, visual_notes = visual_density.audit_split(spec)
+        if args.into:
+            visual_notes = visual_blocking + visual_notes
+            visual_blocking = []
         if visual_notes:
             print("\n" + t("Visual-density advice ({n}; does not fail the "
                            "build):", n=len(visual_notes)))
             for msg in visual_notes:
                 print(f"  - {msg}")
+        if visual_blocking:
+            print("\n" + t("Visual-first audit found {n} findings — the deck "
+                           "tells where it should show (fails --strict; "
+                           "\"textOnly\" on a page, or \"visualFirst\": false "
+                           "for a text deck the user asked for):",
+                           n=len(visual_blocking)), file=sys.stderr)
+            for msg in visual_blocking:
+                print(f"  - {msg}", file=sys.stderr)
         if findings:
             print("\n" + t("Figure audit found {n} findings (images excluded; "
                            "they need the real file):", n=len(findings)),
@@ -2961,6 +2980,8 @@ def main() -> int:
             for msg in plain_findings:
                 print(f"  - {msg}", file=sys.stderr)
             return 1 if args.strict else 0
+        if visual_blocking and args.strict:
+            return 1
         if reading_level.is_eli5(spec):
             print(t("reading-level audit (ELI5): no problems"))
         if any(s.get("figures") for s in spec["slides"]):

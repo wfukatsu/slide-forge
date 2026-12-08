@@ -406,7 +406,10 @@ def build(pack: str, density: str | None = None) -> dict:
             src(f"slide-templates/{pack}/{tid}/template.json の guardrails"),
         ]})
 
+    # A reference catalog: its input mappings, JSON and guardrails are text
+    # by nature, so the visual-first audit only advises on it
     return {"title": f"スライドテンプレート カタログ — {pack} パック",
+            "visualFirst": False,
             "slides": slides}
 
 

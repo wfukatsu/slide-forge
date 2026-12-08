@@ -74,13 +74,23 @@ the starting point.
 - **Detail goes to the speaker notes**, not onto the page. A talk page
   carries one message; a handout page closes conclusion, evidence and source
   — and both still lead with a figure.
-- `build_deck.py --dry-run` prints **visual-density advice**
-  (`scripts/visual_density.py`): pages with more words than the deck's
-  density allows (presentation 150 / print 320 / unset 220 full-width
-  characters), three or more content pages in a row with no picture,
-  item/description tables, and `so_what` on more than 20% of pages. It
-  never fails the build; act on it unless the page is a deliberate
-  definition page.
+- **Every content page carries a picture** — a diagram, chart,
+  illustration, image or pictogram cards. A comparison table (3+ columns)
+  counts. When a page's content has no obvious shape (a concept, a value,
+  a situation), draw it as an illustration (`iceberg`, `balance`, `hub`,
+  `layers`, `journey`, `icon_row`, …; see `examples/illustration-gallery.json`)
+  or an `aiImage` (when image generation is on) rather than writing it out.
+- **The build enforces this for a new deck.** `build_deck.py --dry-run
+  --strict` fails (`scripts/visual_density.py`) on: a content page with no
+  picture; a page with more words than the deck's density allows
+  (presentation 150 / print 320 / unset 220 full-width characters); a
+  two-column item/description table. `so_what` on more than 20% of pages is
+  advice only. A deliberate text page — a definition, a sample of a text
+  part — says why in `"textOnly": "<reason>"`, listed as an exception in the
+  approved outline; it is spared the picture and table rules, never the
+  word limit. A deck the user asked to be text sets `"visualFirst": false`
+  (findings become advice). Pages replaced in an existing deck (`--into`)
+  get the findings as advice only.
 
 ## Standard Coordinates by Skeleton (10 × 5.625in — use as-is)
 
