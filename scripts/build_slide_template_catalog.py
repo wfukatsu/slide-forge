@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-from slide_templates import (DENSITIES, SlideTemplateError, load_example,
+from slide_templates import (ALL_DENSITIES, DENSITIES, SlideTemplateError, load_example,
                              load_template, render_template, template_entries)
 
 
@@ -13,7 +13,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Build a deck spec catalog from slide templates")
     ap.add_argument("--pack", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--density", choices=DENSITIES,
+    ap.add_argument("--density", choices=ALL_DENSITIES,
                     help="density variant to render (default: each template's "
                          "defaultDensity; ignored by templates without $density)")
     args = ap.parse_args()

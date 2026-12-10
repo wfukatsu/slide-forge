@@ -20,7 +20,8 @@
       "maxLength": {
         "$density": {
           "print": 38,
-          "presentation": 30
+          "presentation": 30,
+          "consulting": 64
         }
       }
     },
@@ -30,7 +31,8 @@
       "maxLength": {
         "$density": {
           "print": 140,
-          "presentation": 100
+          "presentation": 100,
+          "consulting": 224
         }
       }
     },
@@ -40,7 +42,8 @@
       "maxLength": {
         "$density": {
           "print": 54,
-          "presentation": 38
+          "presentation": 38,
+          "consulting": 86
         }
       }
     },
@@ -50,7 +53,8 @@
       "maxLength": {
         "$density": {
           "print": 54,
-          "presentation": 38
+          "presentation": 38,
+          "consulting": 86
         }
       }
     },
@@ -60,7 +64,8 @@
       "maxLength": {
         "$density": {
           "print": 54,
-          "presentation": 38
+          "presentation": 38,
+          "consulting": 86
         }
       }
     },
@@ -70,7 +75,8 @@
       "maxLength": {
         "$density": {
           "print": 54,
-          "presentation": 38
+          "presentation": 38,
+          "consulting": 86
         }
       }
     },
@@ -80,7 +86,8 @@
       "maxLength": {
         "$density": {
           "print": 54,
-          "presentation": 38
+          "presentation": 38,
+          "consulting": 86
         }
       }
     },
@@ -90,7 +97,8 @@
       "maxLength": {
         "$density": {
           "print": 54,
-          "presentation": 38
+          "presentation": 38,
+          "consulting": 86
         }
       }
     },
@@ -100,7 +108,8 @@
       "maxLength": {
         "$density": {
           "print": 54,
-          "presentation": 38
+          "presentation": 38,
+          "consulting": 86
         }
       }
     },
@@ -110,7 +119,8 @@
       "maxLength": {
         "$density": {
           "print": 54,
-          "presentation": 38
+          "presentation": 38,
+          "consulting": 86
         }
       }
     },
@@ -120,7 +130,8 @@
       "maxLength": {
         "$density": {
           "print": 54,
-          "presentation": 38
+          "presentation": 38,
+          "consulting": 86
         }
       }
     },
@@ -160,9 +171,21 @@
       {
         "type": "cards",
         "x": 0.5,
-        "y": 1.6,
+        "y": {
+          "$density": {
+            "print": 1.6,
+            "presentation": 1.6,
+            "consulting": 1.5
+          }
+        },
         "w": 9.0,
-        "h": 0.98,
+        "h": {
+          "$density": {
+            "print": 0.98,
+            "presentation": 0.98,
+            "consulting": 1.08
+          }
+        },
         "items": [
           [
             "目的",
@@ -186,22 +209,36 @@
         "title_size": {
           "$density": {
             "print": 10,
-            "presentation": 11
+            "presentation": 11,
+            "consulting": 9
           }
         },
         "body_size": {
           "$density": {
             "print": 8.5,
-            "presentation": 9.5
+            "presentation": 9.5,
+            "consulting": 8
           }
         }
       },
       {
         "type": "cards",
         "x": 0.5,
-        "y": 2.68,
+        "y": {
+          "$density": {
+            "print": 2.68,
+            "presentation": 2.68,
+            "consulting": 2.64
+          }
+        },
         "w": 9.0,
-        "h": 0.98,
+        "h": {
+          "$density": {
+            "print": 0.98,
+            "presentation": 0.98,
+            "consulting": 1.08
+          }
+        },
         "items": [
           [
             "ドメインロール",
@@ -225,22 +262,36 @@
         "title_size": {
           "$density": {
             "print": 10,
-            "presentation": 11
+            "presentation": 11,
+            "consulting": 9
           }
         },
         "body_size": {
           "$density": {
             "print": 8.5,
-            "presentation": 9.5
+            "presentation": 9.5,
+            "consulting": 8
           }
         }
       },
       {
         "type": "cards",
         "x": 0.5,
-        "y": 3.74,
+        "y": {
+          "$density": {
+            "print": 3.74,
+            "presentation": 3.74,
+            "consulting": 3.78
+          }
+        },
         "w": 9.0,
-        "h": 0.98,
+        "h": {
+          "$density": {
+            "print": 0.98,
+            "presentation": 0.98,
+            "consulting": 1.08
+          }
+        },
         "items": [
           [
             "ユビキタス言語",
@@ -264,13 +315,15 @@
         "title_size": {
           "$density": {
             "print": 10,
-            "presentation": 11
+            "presentation": 11,
+            "consulting": 9
           }
         },
         "body_size": {
           "$density": {
             "print": 8.5,
-            "presentation": 9.5
+            "presentation": 9.5,
+            "consulting": 8
           }
         }
       },
@@ -288,6 +341,7 @@
   "defaultDensity": "print",
   "examples": {
     "print": "example.json",
-    "presentation": "example.presentation.json"
+    "presentation": "example.presentation.json",
+    "consulting": "example-consulting.json"
   }
 }

@@ -20,14 +20,21 @@
       "maxLength": {
         "$density": {
           "print": 38,
-          "presentation": 30
+          "presentation": 30,
+          "consulting": 64
         }
       }
     },
     "phase": {
       "type": "string",
       "required": true,
-      "maxLength": 60
+      "maxLength": {
+        "$density": {
+          "print": 60,
+          "presentation": 60,
+          "consulting": 96
+        }
+      }
     },
     "finding": {
       "type": "string",
@@ -35,7 +42,8 @@
       "maxLength": {
         "$density": {
           "print": 200,
-          "presentation": 150
+          "presentation": 150,
+          "consulting": 320
         }
       }
     },
@@ -60,7 +68,8 @@
             "maxLength": {
               "$density": {
                 "print": 46,
-                "presentation": 34
+                "presentation": 34,
+                "consulting": 73
               }
             }
           }
@@ -68,7 +77,13 @@
       },
       "required": true,
       "minItems": 1,
-      "maxItems": 3
+      "maxItems": {
+        "$density": {
+          "print": 3,
+          "presentation": 3,
+          "consulting": 4
+        }
+      }
     },
     "source": {
       "type": "string",
@@ -110,7 +125,8 @@
         "h": {
           "$density": {
             "print": 1.65,
-            "presentation": 1.45
+            "presentation": 1.45,
+            "consulting": 1.3
           }
         },
         "text": {
@@ -126,7 +142,8 @@
         "y": {
           "$density": {
             "print": 3.28,
-            "presentation": 3.08
+            "presentation": 3.08,
+            "consulting": 2.95
           }
         },
         "w": 9.0,
@@ -139,13 +156,15 @@
         "size": {
           "$density": {
             "print": 9,
-            "presentation": 10
+            "presentation": 10,
+            "consulting": 8
           }
         },
         "row_h": {
           "$density": {
             "print": 0.32,
-            "presentation": 0.38
+            "presentation": 0.38,
+            "consulting": 0.3
           }
         },
         "col_widths": [
@@ -177,6 +196,7 @@
   "defaultDensity": "print",
   "examples": {
     "print": "example.json",
-    "presentation": "example.presentation.json"
+    "presentation": "example.presentation.json",
+    "consulting": "example-consulting.json"
   }
 }

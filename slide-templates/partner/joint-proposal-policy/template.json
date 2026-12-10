@@ -13,6 +13,10 @@
     "BLANK"
   ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print",
   "slots": {
     "title": {
       "type": "string",
@@ -29,7 +33,13 @@
       "required": true,
       "minItems": 5,
       "maxItems": 7,
-      "maxLength": 50
+      "maxLength": {
+        "$density": {
+          "print": 50,
+          "presentation": 50,
+          "consulting": 70
+        }
+      }
     },
     "source": {
       "type": "string",
@@ -85,8 +95,20 @@
           2.4,
           6.6
         ],
-        "size": 9,
-        "rowH": 0.4
+        "size": {
+          "$density": {
+            "print": 9,
+            "presentation": 9,
+            "consulting": 8
+          }
+        },
+        "rowH": {
+          "$density": {
+            "print": 0.4,
+            "presentation": 0.4,
+            "consulting": 0.36
+          }
+        }
       },
       {
         "type": "source_note",

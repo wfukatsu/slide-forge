@@ -20,7 +20,8 @@
       "maxLength": {
         "$density": {
           "print": 38,
-          "presentation": 30
+          "presentation": 30,
+          "consulting": 64
         }
       }
     },
@@ -30,7 +31,8 @@
       "maxLength": {
         "$density": {
           "print": 140,
-          "presentation": 100
+          "presentation": 100,
+          "consulting": 224
         }
       }
     },
@@ -48,7 +50,8 @@
       "maxItems": {
         "$density": {
           "print": 5,
-          "presentation": 4
+          "presentation": 4,
+          "consulting": 7
         }
       },
       "maxLength": 12,
@@ -75,7 +78,8 @@
             "maxLength": {
               "$density": {
                 "print": 50,
-                "presentation": 38
+                "presentation": 38,
+                "consulting": 80
               }
             }
           }
@@ -118,7 +122,13 @@
       {
         "type": "table",
         "x": 0.5,
-        "y": 1.6,
+        "y": {
+          "$density": {
+            "print": 1.6,
+            "presentation": 1.6,
+            "consulting": 1.4
+          }
+        },
         "w": 9.0,
         "headers": {
           "$slot": "headers"
@@ -129,13 +139,15 @@
         "size": {
           "$density": {
             "print": 9,
-            "presentation": 10.5
+            "presentation": 10.5,
+            "consulting": 8
           }
         },
         "row_h": {
           "$density": {
             "print": 0.34,
-            "presentation": 0.4
+            "presentation": 0.4,
+            "consulting": 0.28
           }
         },
         "header_h": 0.36,
@@ -149,22 +161,36 @@
       {
         "type": "cards",
         "x": 0.5,
-        "y": 3.8,
+        "y": {
+          "$density": {
+            "print": 3.8,
+            "presentation": 3.8,
+            "consulting": 4.03
+          }
+        },
         "w": 9.0,
-        "h": 0.9,
+        "h": {
+          "$density": {
+            "print": 0.9,
+            "presentation": 0.9,
+            "consulting": 0.8
+          }
+        },
         "items": {
           "$slot": "notes"
         },
         "title_size": {
           "$density": {
             "print": 10,
-            "presentation": 11
+            "presentation": 11,
+            "consulting": 9
           }
         },
         "body_size": {
           "$density": {
             "print": 8.5,
-            "presentation": 9.5
+            "presentation": 9.5,
+            "consulting": 8.5
           }
         }
       },
@@ -182,6 +208,7 @@
   "defaultDensity": "print",
   "examples": {
     "print": "example.json",
-    "presentation": "example.presentation.json"
+    "presentation": "example.presentation.json",
+    "consulting": "example-consulting.json"
   }
 }

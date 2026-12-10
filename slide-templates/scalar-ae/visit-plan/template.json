@@ -23,12 +23,24 @@
       "required": true,
       "minItems": 3,
       "maxItems": 4,
-      "maxLength": 44
+      "maxLength": {
+        "$density": {
+          "print": 44,
+          "presentation": 44,
+          "consulting": 56
+        }
+      }
     },
     "ask": {
       "type": "string",
       "required": true,
-      "maxLength": 90
+      "maxLength": {
+        "$density": {
+          "print": 90,
+          "presentation": 90,
+          "consulting": 120
+        }
+      }
     },
     "objections": {
       "type": "array",
@@ -44,7 +56,13 @@
           },
           {
             "type": "string",
-            "maxLength": 52
+            "maxLength": {
+              "$density": {
+                "print": 52,
+                "presentation": 52,
+                "consulting": 70
+              }
+            }
           }
         ]
       }
@@ -107,9 +125,21 @@
       {
         "type": "cards",
         "x": 0.5,
-        "y": 3.28,
+        "y": {
+          "$density": {
+            "print": 3.28,
+            "presentation": 3.28,
+            "consulting": 3.4
+          }
+        },
         "w": 9.0,
-        "h": 1.35,
+        "h": {
+          "$density": {
+            "print": 1.35,
+            "presentation": 1.35,
+            "consulting": 1.3
+          }
+        },
         "items": {
           "$slot": "objections"
         },
@@ -132,5 +162,9 @@
   "compatibleLayouts": [
     "BLANK"
   ],
-  "example": "example.json"
+  "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print"
 }

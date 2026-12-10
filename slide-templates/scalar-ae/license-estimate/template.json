@@ -16,7 +16,8 @@
   "example": "example.json",
   "examples": {
     "print": "example.json",
-    "presentation": "example.presentation.json"
+    "presentation": "example.presentation.json",
+    "consulting": "example-consulting.json"
   },
   "slots": {
     "title": {
@@ -36,13 +37,15 @@
       "maxItems": {
         "$density": {
           "print": 7,
-          "presentation": 4
+          "presentation": 4,
+          "consulting": 8
         }
       },
       "maxLength": {
         "$density": {
           "print": 20,
-          "presentation": 14
+          "presentation": 14,
+          "consulting": 26
         }
       }
     },
@@ -112,7 +115,13 @@
       {
         "type": "table",
         "x": 0.5,
-        "y": 1.62,
+        "y": {
+          "$density": {
+            "print": 1.62,
+            "presentation": 1.62,
+            "consulting": 1.5
+          }
+        },
         "w": 5.9,
         "headers": [
           {
@@ -144,20 +153,28 @@
         "size": {
           "$density": {
             "print": 9,
-            "presentation": 11
+            "presentation": 11,
+            "consulting": 8
           }
         },
         "rowH": {
           "$density": {
             "print": 0.36,
-            "presentation": 0.46
+            "presentation": 0.46,
+            "consulting": 0.32
           }
         }
       },
       {
         "type": "metric",
         "x": 6.6,
-        "y": 1.62,
+        "y": {
+          "$density": {
+            "print": 1.62,
+            "presentation": 1.62,
+            "consulting": 1.5
+          }
+        },
         "w": 2.9,
         "h": 1.05,
         "value": {
@@ -170,7 +187,13 @@
       {
         "type": "table",
         "x": 6.6,
-        "y": 2.85,
+        "y": {
+          "$density": {
+            "print": 2.85,
+            "presentation": 2.85,
+            "consulting": 2.65
+          }
+        },
         "w": 2.9,
         "headers": [
           {
@@ -195,10 +218,17 @@
         "size": {
           "$density": {
             "print": 8.5,
-            "presentation": 9.5
+            "presentation": 9.5,
+            "consulting": 8
           }
         },
-        "rowH": 0.34
+        "rowH": {
+          "$density": {
+            "print": 0.34,
+            "presentation": 0.34,
+            "consulting": 0.3
+          }
+        }
       },
       {
         "type": "source_note",

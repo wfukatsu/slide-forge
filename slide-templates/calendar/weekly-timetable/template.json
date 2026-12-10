@@ -13,11 +13,21 @@
     "BLANK"
   ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print",
   "slots": {
     "title": {
       "type": "string",
       "required": true,
-      "maxLength": 36
+      "maxLength": {
+        "$density": {
+          "print": 36,
+          "presentation": 36,
+          "consulting": 64
+        }
+      }
     },
     "week": {
       "type": "string",
@@ -47,7 +57,13 @@
       "type": "array",
       "required": true,
       "minItems": 1,
-      "maxItems": 25,
+      "maxItems": {
+        "$density": {
+          "print": 25,
+          "presentation": 25,
+          "consulting": 35
+        }
+      },
       "items": {
         "type": "tuple",
         "fields": [
@@ -69,11 +85,23 @@
           {
             "type": "string",
             "minLength": 1,
-            "maxLength": 14
+            "maxLength": {
+              "$density": {
+                "print": 14,
+                "presentation": 14,
+                "consulting": 20
+              }
+            }
           },
           {
             "type": "string",
-            "maxLength": 10
+            "maxLength": {
+              "$density": {
+                "print": 10,
+                "presentation": 10,
+                "consulting": 12
+              }
+            }
           },
           {
             "type": "string",

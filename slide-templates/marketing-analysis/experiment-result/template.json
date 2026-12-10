@@ -13,6 +13,9 @@
     "BLANK"
   ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
   "slots": {
     "title": {
       "type": "string",
@@ -49,13 +52,25 @@
       "type": "string[][]",
       "required": true,
       "minItems": 3,
-      "maxItems": 5,
+      "maxItems": {
+        "$density": {
+          "print": 5,
+          "presentation": 5,
+          "consulting": 6
+        }
+      },
       "maxLength": 48
     },
     "insight": {
       "type": "string",
       "required": true,
-      "maxLength": 120
+      "maxLength": {
+        "$density": {
+          "print": 120,
+          "presentation": 120,
+          "consulting": 150
+        }
+      }
     },
     "source": {
       "type": "string",
@@ -84,14 +99,27 @@
         "x": 0.55,
         "y": 1.15,
         "w": 4.6,
-        "h": 2.55,
+        "h": {
+          "$density": {
+            "print": 2.55,
+            "presentation": 2.55,
+            "consulting": 2.85
+          }
+        },
         "categories": {
           "$slot": "categories"
         },
         "series": {
           "$slot": "series"
         },
-        "unit": "%"
+        "unit": "%",
+        "size": {
+          "$density": {
+            "print": 10,
+            "presentation": 10,
+            "consulting": 9
+          }
+        }
       },
       {
         "type": "table",
@@ -113,15 +141,39 @@
           1.35,
           2.65
         ],
-        "size": 8.7,
-        "rowH": 0.46
+        "size": {
+          "$density": {
+            "print": 8.7,
+            "presentation": 8.7,
+            "consulting": 8
+          }
+        },
+        "rowH": {
+          "$density": {
+            "print": 0.46,
+            "presentation": 0.46,
+            "consulting": 0.34
+          }
+        }
       },
       {
         "type": "so_what",
         "x": 0.55,
-        "y": 3.85,
+        "y": {
+          "$density": {
+            "print": 3.85,
+            "presentation": 3.85,
+            "consulting": 4.0
+          }
+        },
         "w": 8.85,
-        "h": 0.78,
+        "h": {
+          "$density": {
+            "print": 0.78,
+            "presentation": 0.78,
+            "consulting": 0.8
+          }
+        },
         "text": {
           "$slot": "insight"
         }
@@ -137,5 +189,6 @@
         "rule": false
       }
     ]
-  }
+  },
+  "defaultDensity": "print"
 }

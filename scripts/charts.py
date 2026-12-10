@@ -44,6 +44,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _auth  # noqa: E402
 from _i18n import t, register  # noqa: E402
 from colors import contrast_ratio, lighten, readable_on  # noqa: E402
+from _text import LINE_EM, min_table_row_h, wrapped_lines  # noqa: E402
 from icons import _try_cairosvg, _try_cli  # noqa: E402
 
 register({
@@ -279,6 +280,21 @@ class ChartMixin:
 
         self.deck.requests += reqs
         self._seq += 1
+        # What Slides actually draws: a row never gets shorter than its text
+        # line plus the cell's fixed top/bottom padding, whatever minRowHeight
+        # asks for, and every wrapped line adds a line height on top. Lay out
+        # (and audit) with that, or the next element lands on the table.
+        def real_h(asked, cells, fsize):
+            lines = max([wrapped_lines(str(v), max(cw - 2 * cell_inset, 0.05),
+                                       fsize)
+                         for v, cw in zip(cells, widths)
+                         if v is not None and str(v) != ""] or [1])
+            need = (min_table_row_h(fsize)
+                    + (lines - 1) * fsize * LINE_EM / 72.0)
+            return max(asked, need)
+        heights = [real_h(header_h, headers, hs)] + [
+            real_h(row_h, row, size) for row in rows]
+        h_total = sum(heights)
         self.rects[oid] = (x, y, w, h_total, "TABLE")
         self.elements.append((oid, "TABLE"))
         self.solids.append({"rect": (x, y, w, h_total), "seq": self._seq,
@@ -293,7 +309,7 @@ class ChartMixin:
         for c, cw in enumerate(widths):
             cy0 = y
             for r in range(nrows):
-                rh = header_h if r == 0 else row_h
+                rh = heights[r]
                 text = headers[c] if r == 0 else rows[r - 1][c]
                 if text is not None and str(text) != "":
                     self.texts[f"{oid}_r{r}c{c}"] = {

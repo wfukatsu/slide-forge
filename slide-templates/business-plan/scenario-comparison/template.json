@@ -23,14 +23,32 @@
     "lead": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 100,
+          "consulting": 140
+        }
+      }
     },
     "labels": {
       "type": "string[]",
       "required": true,
       "minItems": 3,
-      "maxItems": 6,
-      "maxLength": 6
+      "maxItems": {
+        "$density": {
+          "print": 6,
+          "presentation": 6,
+          "consulting": 8
+        }
+      },
+      "maxLength": {
+        "$density": {
+          "print": 6,
+          "presentation": 6,
+          "consulting": 8
+        }
+      }
     },
     "series": {
       "type": "array",
@@ -65,7 +83,8 @@
       "maxLength": {
         "$density": {
           "print": 12,
-          "presentation": 9
+          "presentation": 9,
+          "consulting": 16
         }
       },
       "items": {
@@ -77,7 +96,13 @@
     "source": {
       "type": "string",
       "required": true,
-      "maxLength": 80
+      "maxLength": {
+        "$density": {
+          "print": 80,
+          "presentation": 80,
+          "consulting": 160
+        }
+      }
     },
     "yMax": {
       "type": "number",
@@ -134,7 +159,8 @@
         "size": {
           "$density": {
             "print": 9.0,
-            "presentation": 10.0
+            "presentation": 10.0,
+            "consulting": 8.5
           }
         },
         "yMax": {
@@ -178,16 +204,24 @@
         "size": {
           "$density": {
             "print": 9.0,
-            "presentation": 10.5
+            "presentation": 10.5,
+            "consulting": 8
           }
         },
         "rowH": {
           "$density": {
             "print": 0.32,
-            "presentation": 0.38
+            "presentation": 0.38,
+            "consulting": 0.34
           }
         },
-        "headerH": 0.34
+        "headerH": {
+          "$density": {
+            "print": 0.34,
+            "presentation": 0.34,
+            "consulting": 0.34
+          }
+        }
       },
       {
         "type": "source_note",
@@ -199,5 +233,8 @@
         }
       }
     ]
+  },
+  "examples": {
+    "consulting": "example-consulting.json"
   }
 }

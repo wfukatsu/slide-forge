@@ -13,6 +13,10 @@
     "BLANK"
   ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print",
   "slots": {
     "title": {
       "type": "string",
@@ -22,7 +26,13 @@
     "lead": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 100,
+          "consulting": 140
+        }
+      }
     },
     "items": {
       "type": "array",
@@ -34,11 +44,23 @@
         "fields": [
           {
             "type": "string",
-            "maxLength": 8
+            "maxLength": {
+              "$density": {
+                "print": 8,
+                "presentation": 8,
+                "consulting": 10
+              }
+            }
           },
           {
             "type": "string",
-            "maxLength": 56
+            "maxLength": {
+              "$density": {
+                "print": 56,
+                "presentation": 56,
+                "consulting": 90
+              }
+            }
           }
         ]
       }
@@ -46,7 +68,13 @@
     "ask": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 100,
+          "consulting": 150
+        }
+      }
     },
     "source": {
       "type": "string",
@@ -79,6 +107,13 @@
         "w": 9.0,
         "text": {
           "$slot": "lead"
+        },
+        "size": {
+          "$density": {
+            "print": 10.5,
+            "presentation": 10.5,
+            "consulting": 9.5
+          }
         }
       },
       {
@@ -89,6 +124,20 @@
         "h": 1.7,
         "items": {
           "$slot": "items"
+        },
+        "title_size": {
+          "$density": {
+            "print": 12,
+            "presentation": 12,
+            "consulting": 10
+          }
+        },
+        "body_size": {
+          "$density": {
+            "print": 10,
+            "presentation": 10,
+            "consulting": 9
+          }
         }
       },
       {
@@ -102,6 +151,13 @@
         },
         "label": {
           "$t": "poll.which_applies"
+        },
+        "size": {
+          "$density": {
+            "print": 10.5,
+            "presentation": 10.5,
+            "consulting": 9.5
+          }
         }
       },
       {

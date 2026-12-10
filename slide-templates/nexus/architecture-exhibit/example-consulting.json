@@ -1,0 +1,15 @@
+{
+  "title": "目標構成は 5 サービスに分割し、分散トランザクションに入るのは 3 つ",
+  "exhibitNumber": "1",
+  "exhibitTitle": "目標アーキテクチャ（To-Be）と通信経路",
+  "image": "out/nexus/shots/target-architecture-01.png",
+  "lead": "注文確定の一連の処理だけが 3 サービスにまたがる。残りは非同期イベントで結び、同期経路は 2 本に限る。",
+  "readings": [
+    "境界は 5 つ。Identity だけが外部 IdP（OIDC）に依存",
+    "同期呼び出しは注文確定の 2 経路のみ。タイムアウト 800ms",
+    "在庫引当と決済は ScalarDB の 1 トランザクションで担保",
+    "Catalog は在庫を結果整合で受け、表示の遅延は 5 分以内",
+    "イベントは状態遷移ごとに 1 件。冪等キーで重複を排除"
+  ],
+  "source": "reports/03_design/target-architecture.md の mermaid を PNG 化（生成 2026-08-18）／サンプルデータ"
+}

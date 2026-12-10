@@ -207,6 +207,10 @@ def audit_split(spec: dict) -> tuple[list[str], list[str]]:
     advice: list[str] = []
     density = spec.get("density")
     limit = CHAR_LIMIT.get(density, CHAR_LIMIT[None])
+    # A format can set its own cap: the consulting page is set at 9pt, not
+    # print's ~11pt, so the same area reads (11/9)^2 ~ 1.5x the words
+    if isinstance(spec.get("charLimit"), (int, float)):
+        limit = spec["charLimit"]
     content = 0
     kickers = 0
     bare: list[tuple[int, str]] = []

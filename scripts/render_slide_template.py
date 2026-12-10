@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-from slide_templates import (DEFAULT_LANG, DENSITIES, SlideTemplateError,
+from slide_templates import (ALL_DENSITIES, DEFAULT_LANG, DENSITIES, SlideTemplateError,
                              declared_densities, load_template, render_template)
 
 
@@ -14,7 +14,7 @@ def main() -> int:
     ap.add_argument("--template", required=True, dest="template_id")
     ap.add_argument("--data", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--density", choices=DENSITIES,
+    ap.add_argument("--density", choices=ALL_DENSITIES,
                     help="density variant to resolve (default: the template's "
                          "defaultDensity; ignored by templates without $density)")
     ap.add_argument("--lang", default=None,

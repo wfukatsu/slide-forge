@@ -13,6 +13,10 @@
     "BLANK"
   ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print",
   "slots": {
     "title": {
       "type": "string",
@@ -22,19 +26,37 @@
     "lead": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 100,
+          "consulting": 140
+        }
+      }
     },
     "items": {
       "type": "string[][]",
       "required": true,
       "minItems": 3,
       "maxItems": 5,
-      "maxLength": 40
+      "maxLength": {
+        "$density": {
+          "print": 40,
+          "presentation": 40,
+          "consulting": 60
+        }
+      }
     },
     "ask": {
       "type": "string",
       "required": true,
-      "maxLength": 60
+      "maxLength": {
+        "$density": {
+          "print": 60,
+          "presentation": 60,
+          "consulting": 90
+        }
+      }
     },
     "source": {
       "type": "string",
@@ -67,6 +89,13 @@
         "w": 9.0,
         "text": {
           "$slot": "lead"
+        },
+        "size": {
+          "$density": {
+            "print": 10.5,
+            "presentation": 10.5,
+            "consulting": 9.5
+          }
         }
       },
       {
@@ -89,8 +118,20 @@
           4.3,
           4.7
         ],
-        "size": 9,
-        "rowH": 0.38
+        "size": {
+          "$density": {
+            "print": 9,
+            "presentation": 9,
+            "consulting": 8
+          }
+        },
+        "rowH": {
+          "$density": {
+            "print": 0.38,
+            "presentation": 0.38,
+            "consulting": 0.36
+          }
+        }
       },
       {
         "type": "so_what",
@@ -103,6 +144,13 @@
         },
         "label": {
           "$t": "hearing.request"
+        },
+        "size": {
+          "$density": {
+            "print": 10.5,
+            "presentation": 10.5,
+            "consulting": 9.5
+          }
         }
       },
       {

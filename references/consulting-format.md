@@ -23,6 +23,12 @@ away from the format. This page replaces those rules for this kind of deck.
   --template templates/consulting-16x9.json --dry-run --strict
 ```
 
+For Scalar's colours, use `templates/consulting-scalar-16x9.json` instead: the
+same format bound to `design-systems/scalar-consulting` (Scalar FY27 roles, a
+navy title, a Scalar-blue tracker, an orange highlight, M PLUS 1p). M PLUS 1p
+sets digits and spaces wider than Noto Sans JP, so a title that fits on one
+template can wrap on the other; `--strict` measures the title in its own face.
+
 `examples/consulting-format-demo.json` shows the seven page types below on
 invented data. Build it before changing a part, and compare the thumbnails.
 
@@ -56,7 +62,9 @@ Every content page has the same parts in the same places (10 × 5.625in):
 
 - **Action title.** One sentence with the conclusion and its number: "Demand
   reaches ~302 TWh by 2035 before policy, 26% above today". Not a topic
-  ("Demand outlook"). Two lines at most.
+  ("Demand outlook"). Two lines at most, and a second line that is a real
+  phrase: `--strict` fails a title that leaves one or two characters alone
+  on its last line.
 - **Tracker.** The section, in two to four words. It lets a reader who opens
   page 14 know where they are; it replaces section divider pages in a short
   deck.
@@ -123,6 +131,33 @@ presented decks only.
   bracket, a callout, a divider). They are measured by the same audits as
   every part, so a misplaced one fails `--strict`.
 
+## Pages from slide templates
+
+The page templates in `slide-templates/` work on this template too. Render
+them with `--density consulting` (`render_slide_template.py --density
+consulting`), which picks each template's consulting branch: smaller type,
+higher caps, and its `example-consulting.json`. A template without that
+branch falls back to its print values.
+
+The build then converts each page, from `"slideTemplates"` in
+`formats/consulting.json`:
+
+- The template's own title (`governing_message`) moves into the title slot,
+  so the tracker, the rule and the page number come as on any content page.
+  Put the section in the slide's `"tracker"` key.
+- Every figure moves from the template's band (y 1.0–4.8) into the exhibit
+  area (y 1.36–4.86), heights scaled to fit. The source line goes to y 4.96
+  without its rule.
+- Cards, the lead-in and the so-what box take this format's look: a thin rule
+  over each card instead of a tinted box, and the flat "Key insights" panel.
+
+Dry-run names any page rendered at another density.
+
+A content page on this template may carry 480 characters of prose
+(`"charLimit"` in the format), against print's 320: the body is set at 9pt,
+not ~11pt, so the same area reads about (11/9)² ≈ 1.5 times the words.
+Summary pages keep their 1,800.
+
 ## Anti-patterns
 
 | Don't | Do |
@@ -148,7 +183,7 @@ presented decks only.
 
 ## Japanese decks
 
-The same rules hold. Titles run to about 40 full-width characters per line;
+The same rules hold. Titles run to about 33 full-width characters per line;
 keep them to two lines. The template switches the face to Noto Sans JP when
 the spec is written in Japanese. The tracker is not upper-cased in effect
 (Japanese has no case); keep it to a short noun phrase.

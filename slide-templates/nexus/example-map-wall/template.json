@@ -20,7 +20,8 @@
       "maxLength": {
         "$density": {
           "print": 38,
-          "presentation": 30
+          "presentation": 30,
+          "consulting": 64
         }
       }
     },
@@ -30,7 +31,8 @@
       "maxLength": {
         "$density": {
           "print": 140,
-          "presentation": 100
+          "presentation": 100,
+          "consulting": 224
         }
       }
     },
@@ -41,13 +43,15 @@
       "maxItems": {
         "$density": {
           "print": 4,
-          "presentation": 3
+          "presentation": 3,
+          "consulting": 6
         }
       },
       "maxLength": {
         "$density": {
           "print": 30,
-          "presentation": 22
+          "presentation": 22,
+          "consulting": 48
         }
       },
       "items": {
@@ -63,13 +67,15 @@
       "maxItems": {
         "$density": {
           "print": 4,
-          "presentation": 3
+          "presentation": 3,
+          "consulting": 6
         }
       },
       "maxLength": {
         "$density": {
           "print": 24,
-          "presentation": 18
+          "presentation": 18,
+          "consulting": 30
         }
       },
       "items": {
@@ -95,7 +101,8 @@
             "maxLength": {
               "$density": {
                 "print": 46,
-                "presentation": 34
+                "presentation": 34,
+                "consulting": 73
               }
             }
           }
@@ -150,16 +157,24 @@
         "size": {
           "$density": {
             "print": 9,
-            "presentation": 10.5
+            "presentation": 10.5,
+            "consulting": 8
           }
         },
         "row_h": {
           "$density": {
             "print": 0.34,
-            "presentation": 0.4
+            "presentation": 0.4,
+            "consulting": 0.3
           }
         },
-        "header_h": 0.36,
+        "header_h": {
+          "$density": {
+            "print": 0.36,
+            "presentation": 0.36,
+            "consulting": 0.3
+          }
+        },
         "col_widths": [
           0.9,
           3.4
@@ -191,16 +206,24 @@
         "size": {
           "$density": {
             "print": 9,
-            "presentation": 10.5
+            "presentation": 10.5,
+            "consulting": 8
           }
         },
         "row_h": {
           "$density": {
             "print": 0.34,
-            "presentation": 0.4
+            "presentation": 0.4,
+            "consulting": 0.3
           }
         },
-        "header_h": 0.36,
+        "header_h": {
+          "$density": {
+            "print": 0.36,
+            "presentation": 0.36,
+            "consulting": 0.3
+          }
+        },
         "col_widths": [
           0.8,
           0.9,
@@ -221,22 +244,36 @@
       {
         "type": "cards",
         "x": 0.5,
-        "y": 3.66,
+        "y": {
+          "$density": {
+            "print": 3.66,
+            "presentation": 3.66,
+            "consulting": 3.62
+          }
+        },
         "w": 9.0,
-        "h": 0.9,
+        "h": {
+          "$density": {
+            "print": 0.9,
+            "presentation": 0.9,
+            "consulting": 1.1
+          }
+        },
         "items": {
           "$slot": "questions"
         },
         "title_size": {
           "$density": {
             "print": 10,
-            "presentation": 11
+            "presentation": 11,
+            "consulting": 9
           }
         },
         "body_size": {
           "$density": {
             "print": 8.5,
-            "presentation": 9.5
+            "presentation": 9.5,
+            "consulting": 8.5
           }
         }
       },
@@ -254,6 +291,7 @@
   "defaultDensity": "print",
   "examples": {
     "print": "example.json",
-    "presentation": "example.presentation.json"
+    "presentation": "example.presentation.json",
+    "consulting": "example-consulting.json"
   }
 }

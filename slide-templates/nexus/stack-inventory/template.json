@@ -20,7 +20,8 @@
       "maxLength": {
         "$density": {
           "print": 38,
-          "presentation": 30
+          "presentation": 30,
+          "consulting": 64
         }
       }
     },
@@ -30,7 +31,8 @@
       "maxLength": {
         "$density": {
           "print": 140,
-          "presentation": 100
+          "presentation": 100,
+          "consulting": 224
         }
       }
     },
@@ -48,7 +50,8 @@
             "maxLength": {
               "$density": {
                 "print": 52,
-                "presentation": 40
+                "presentation": 40,
+                "consulting": 83
               }
             }
           }
@@ -59,7 +62,8 @@
       "maxItems": {
         "$density": {
           "print": 6,
-          "presentation": 5
+          "presentation": 5,
+          "consulting": 7
         }
       }
     },
@@ -70,13 +74,15 @@
       "maxItems": {
         "$density": {
           "print": 7,
-          "presentation": 5
+          "presentation": 5,
+          "consulting": 9
         }
       },
       "maxLength": {
         "$density": {
           "print": 24,
-          "presentation": 18
+          "presentation": 18,
+          "consulting": 28
         }
       },
       "items": {
@@ -125,7 +131,8 @@
         "h": {
           "$density": {
             "print": 2.9,
-            "presentation": 2.6
+            "presentation": 2.6,
+            "consulting": 3.1
           }
         },
         "items": {
@@ -134,7 +141,8 @@
         "size": {
           "$density": {
             "print": 10,
-            "presentation": 11
+            "presentation": 11,
+            "consulting": 9
           }
         }
       },
@@ -157,13 +165,15 @@
         "size": {
           "$density": {
             "print": 9,
-            "presentation": 10
+            "presentation": 10,
+            "consulting": 8
           }
         },
         "row_h": {
           "$density": {
             "print": 0.32,
-            "presentation": 0.38
+            "presentation": 0.38,
+            "consulting": 0.28
           }
         },
         "textMargin": {
@@ -184,5 +194,8 @@
       }
     ]
   },
-  "defaultDensity": "print"
+  "defaultDensity": "print",
+  "examples": {
+    "consulting": "example-consulting.json"
+  }
 }

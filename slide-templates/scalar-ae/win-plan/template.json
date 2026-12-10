@@ -16,24 +16,54 @@
     "situation": {
       "type": "string",
       "required": true,
-      "maxLength": 84
+      "maxLength": {
+        "$density": {
+          "print": 84,
+          "presentation": 84,
+          "consulting": 100
+        }
+      }
     },
     "complication": {
       "type": "string",
       "required": true,
-      "maxLength": 84
+      "maxLength": {
+        "$density": {
+          "print": 84,
+          "presentation": 84,
+          "consulting": 100
+        }
+      }
     },
     "resolution": {
       "type": "string",
       "required": true,
-      "maxLength": 84
+      "maxLength": {
+        "$density": {
+          "print": 84,
+          "presentation": 84,
+          "consulting": 100
+        }
+      }
     },
     "risks": {
       "type": "string[][]",
       "required": true,
       "minItems": 2,
-      "maxItems": 3,
-      "maxLength": 46
+      "maxItems": {
+        "$density": {
+          "print": 3,
+          "presentation": 3,
+          "consulting": 4
+        }
+      },
+      "maxLength": {
+        "$density": {
+          "print": 46,
+          "presentation": 46,
+          "consulting": 60
+        }
+      }
     },
     "source": {
       "type": "string",
@@ -89,7 +119,13 @@
       {
         "type": "table",
         "x": 0.5,
-        "y": 3.15,
+        "y": {
+          "$density": {
+            "print": 3.15,
+            "presentation": 3.15,
+            "consulting": 3.1
+          }
+        },
         "w": 9.0,
         "headers": [
           {
@@ -106,8 +142,20 @@
           3.6,
           5.4
         ],
-        "size": 8.5,
-        "rowH": 0.4
+        "size": {
+          "$density": {
+            "print": 8.5,
+            "presentation": 8.5,
+            "consulting": 8
+          }
+        },
+        "rowH": {
+          "$density": {
+            "print": 0.4,
+            "presentation": 0.4,
+            "consulting": 0.32
+          }
+        }
       },
       {
         "type": "source_note",
@@ -125,5 +173,9 @@
   "compatibleLayouts": [
     "BLANK"
   ],
-  "example": "example.json"
+  "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print"
 }

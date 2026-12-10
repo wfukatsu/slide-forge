@@ -5,14 +5,42 @@
   "pack": "calendar",
   "category": "sprint",
   "description": "連続するスプリントを週の行に並べ、祝日で減る稼働日数と計画・レビュー・リリースの日を示す",
-  "answers": ["各スプリントの期間・稼働日数・イベント日はいつか"],
+  "answers": [
+    "各スプリントの期間・稼働日数・イベント日はいつか"
+  ],
   "inferenceLevel": "descriptive",
-  "compatibleLayouts": ["BLANK"],
+  "compatibleLayouts": [
+    "BLANK"
+  ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print",
   "slots": {
-    "title": {"type": "string", "required": true, "maxLength": 36},
-    "start": {"type": "string", "required": true, "minLength": 8, "maxLength": 10},
-    "lengthDays": {"type": "integer", "default": 14, "minimum": 7, "maximum": 14},
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": {
+        "$density": {
+          "print": 36,
+          "presentation": 36,
+          "consulting": 64
+        }
+      }
+    },
+    "start": {
+      "type": "string",
+      "required": true,
+      "minLength": 8,
+      "maxLength": 10
+    },
+    "lengthDays": {
+      "type": "integer",
+      "default": 14,
+      "minimum": 7,
+      "maximum": 14
+    },
     "sprints": {
       "type": "array",
       "required": true,
@@ -21,9 +49,25 @@
       "items": {
         "type": "tuple",
         "fields": [
-          {"type": "string", "minLength": 1, "maxLength": 6},
-          {"type": "string", "minLength": 1, "maxLength": 14},
-          {"type": "boolean"}
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": {
+              "$density": {
+                "print": 14,
+                "presentation": 14,
+                "consulting": 22
+              }
+            }
+          },
+          {
+            "type": "boolean"
+          }
         ]
       }
     },
@@ -34,12 +78,24 @@
       "items": {
         "type": "tuple",
         "fields": [
-          {"type": "string", "minLength": 8, "maxLength": 10},
-          {"type": "string", "minLength": 1, "maxLength": 10}
+          {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 10
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          }
         ]
       }
     },
-    "source": {"type": "string", "required": true, "maxLength": 160}
+    "source": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    }
   },
   "guardrails": [
     "タイトル（結論）は 1 行・全角 36 字まで。2 行になると見出しに重なる",
@@ -53,11 +109,43 @@
   "slide": {
     "layout": "BLANK",
     "figures": [
-      {"type": "governing_message", "x": 0.5, "y": 0.42, "w": 9.0, "text": {"$slot": "title"}},
-      {"type": "sprint_calendar", "x": 0.5, "y": 1.05, "w": 9.0, "h": 3.65,
-       "start": {"$slot": "start"}, "sprints": {"$slot": "sprints"},
-       "lengthDays": {"$slot": "lengthDays"}, "extraHolidays": {"$slot": "extraHolidays"}},
-      {"type": "source_note", "x": 0.5, "y": 4.85, "w": 9.0, "source": {"$slot": "source"}}
+      {
+        "type": "governing_message",
+        "x": 0.5,
+        "y": 0.42,
+        "w": 9.0,
+        "text": {
+          "$slot": "title"
+        }
+      },
+      {
+        "type": "sprint_calendar",
+        "x": 0.5,
+        "y": 1.05,
+        "w": 9.0,
+        "h": 3.65,
+        "start": {
+          "$slot": "start"
+        },
+        "sprints": {
+          "$slot": "sprints"
+        },
+        "lengthDays": {
+          "$slot": "lengthDays"
+        },
+        "extraHolidays": {
+          "$slot": "extraHolidays"
+        }
+      },
+      {
+        "type": "source_note",
+        "x": 0.5,
+        "y": 4.85,
+        "w": 9.0,
+        "source": {
+          "$slot": "source"
+        }
+      }
     ]
   }
 }

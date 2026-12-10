@@ -5,15 +5,54 @@
   "pack": "calendar",
   "category": "deadline",
   "description": "期限までの残り日数を暦日と営業日で示し、今日から期限までをカレンダーに塗る",
-  "answers": ["期限まで残り何日（何営業日）で、途中の節目はいつか"],
+  "answers": [
+    "期限まで残り何日（何営業日）で、途中の節目はいつか"
+  ],
   "inferenceLevel": "descriptive",
-  "compatibleLayouts": ["BLANK"],
+  "compatibleLayouts": [
+    "BLANK"
+  ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print",
   "slots": {
-    "title": {"type": "string", "required": true, "maxLength": 36},
-    "label": {"type": "string", "required": true, "minLength": 1, "maxLength": 12},
-    "deadline": {"type": "string", "required": true, "minLength": 8, "maxLength": 10},
-    "today": {"type": "string", "required": true, "minLength": 8, "maxLength": 10},
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": {
+        "$density": {
+          "print": 36,
+          "presentation": 36,
+          "consulting": 64
+        }
+      }
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "minLength": 1,
+      "maxLength": {
+        "$density": {
+          "print": 12,
+          "presentation": 12,
+          "consulting": 16
+        }
+      }
+    },
+    "deadline": {
+      "type": "string",
+      "required": true,
+      "minLength": 8,
+      "maxLength": 10
+    },
+    "today": {
+      "type": "string",
+      "required": true,
+      "minLength": 8,
+      "maxLength": 10
+    },
     "checkpoints": {
       "type": "array",
       "default": [],
@@ -21,8 +60,22 @@
       "items": {
         "type": "tuple",
         "fields": [
-          {"type": "string", "minLength": 8, "maxLength": 10},
-          {"type": "string", "minLength": 1, "maxLength": 12}
+          {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 10
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": {
+              "$density": {
+                "print": 12,
+                "presentation": 12,
+                "consulting": 16
+              }
+            }
+          }
         ]
       }
     },
@@ -33,12 +86,24 @@
       "items": {
         "type": "tuple",
         "fields": [
-          {"type": "string", "minLength": 8, "maxLength": 10},
-          {"type": "string", "minLength": 1, "maxLength": 10}
+          {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 10
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          }
         ]
       }
     },
-    "source": {"type": "string", "required": true, "maxLength": 160}
+    "source": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    }
   },
   "guardrails": [
     "タイトル（結論）は 1 行・全角 36 字まで。2 行になると見出しに重なる",
@@ -51,12 +116,46 @@
   "slide": {
     "layout": "BLANK",
     "figures": [
-      {"type": "governing_message", "x": 0.5, "y": 0.42, "w": 9.0, "text": {"$slot": "title"}},
-      {"type": "deadline_countdown", "x": 0.5, "y": 1.05, "w": 9.0, "h": 3.65,
-       "deadline": {"$slot": "deadline"}, "today": {"$slot": "today"},
-       "label": {"$slot": "label"}, "checkpoints": {"$slot": "checkpoints"},
-       "extraHolidays": {"$slot": "extraHolidays"}},
-      {"type": "source_note", "x": 0.5, "y": 4.85, "w": 9.0, "source": {"$slot": "source"}}
+      {
+        "type": "governing_message",
+        "x": 0.5,
+        "y": 0.42,
+        "w": 9.0,
+        "text": {
+          "$slot": "title"
+        }
+      },
+      {
+        "type": "deadline_countdown",
+        "x": 0.5,
+        "y": 1.05,
+        "w": 9.0,
+        "h": 3.65,
+        "deadline": {
+          "$slot": "deadline"
+        },
+        "today": {
+          "$slot": "today"
+        },
+        "label": {
+          "$slot": "label"
+        },
+        "checkpoints": {
+          "$slot": "checkpoints"
+        },
+        "extraHolidays": {
+          "$slot": "extraHolidays"
+        }
+      },
+      {
+        "type": "source_note",
+        "x": 0.5,
+        "y": 4.85,
+        "w": 9.0,
+        "source": {
+          "$slot": "source"
+        }
+      }
     ]
   }
 }

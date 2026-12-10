@@ -5,23 +5,77 @@
   "pack": "read-alone",
   "category": "summary",
   "description": "結論を先に置き、根拠カードと次の打ち手（So What）で 1 枚のピラミッドとして読み切らせる",
-  "answers": ["結論は何で、なぜそう言え、次に何をするのか"],
+  "answers": [
+    "結論は何で、なぜそう言え、次に何をするのか"
+  ],
   "inferenceLevel": "strategic",
-  "compatibleLayouts": ["BLANK"],
+  "compatibleLayouts": [
+    "BLANK"
+  ],
   "defaultDensity": "print",
   "example": "example.json",
-  "examples": {"print": "example.json", "presentation": "example.presentation.json"},
+  "examples": {
+    "print": "example.json",
+    "presentation": "example.presentation.json",
+    "consulting": "example-consulting.json"
+  },
   "slots": {
-    "title": {"type": "string", "required": true, "maxLength": 70},
-    "lead": {"type": "string", "required": true, "maxLength": 100},
-    "rationale": {"type": "array", "required": true, "minItems": 3,
-                  "maxItems": {"$density": {"print": 4, "presentation": 3}},
-                  "items": {"type": "tuple", "fields": [
-                    {"type": "string", "maxLength": 12},
-                    {"type": "string", "maxLength": {"$density": {"print": 48, "presentation": 30}}}]}},
-    "implication": {"type": "string", "required": true,
-                    "maxLength": {"$density": {"print": 100, "presentation": 60}}},
-    "source": {"type": "string", "required": true, "maxLength": 170}
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 70
+    },
+    "lead": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100
+    },
+    "rationale": {
+      "type": "array",
+      "required": true,
+      "minItems": 3,
+      "maxItems": {
+        "$density": {
+          "print": 4,
+          "presentation": 3
+        }
+      },
+      "items": {
+        "type": "tuple",
+        "fields": [
+          {
+            "type": "string",
+            "maxLength": 12
+          },
+          {
+            "type": "string",
+            "maxLength": {
+              "$density": {
+                "print": 48,
+                "presentation": 30,
+                "consulting": 70
+              }
+            }
+          }
+        ]
+      }
+    },
+    "implication": {
+      "type": "string",
+      "required": true,
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 60,
+          "consulting": 130
+        }
+      }
+    },
+    "source": {
+      "type": "string",
+      "required": true,
+      "maxLength": 170
+    }
   },
   "guardrails": [
     "結論はタイトルに書く。本文の最後まで読まないと結論が分からない構成にしない",
@@ -31,13 +85,81 @@
   "slide": {
     "layout": "BLANK",
     "figures": [
-      {"type": "governing_message", "x": 0.5, "y": 0.42, "w": 9.0, "text": {"$slot": "title"}},
-      {"type": "lead_in", "x": 0.5, "y": 1.0, "w": 9.0, "text": {"$slot": "lead"}},
-      {"type": "cards", "x": 0.5, "y": 1.62, "w": 9.0, "h": 1.85,
-       "items": {"$slot": "rationale"}},
-      {"type": "so_what", "x": 0.5, "y": 3.7, "w": 9.0, "h": 0.95,
-       "label": "So What", "text": {"$slot": "implication"}},
-      {"type": "source_note", "x": 0.5, "y": 4.85, "w": 9.0, "source": {"$slot": "source"}}
+      {
+        "type": "governing_message",
+        "x": 0.5,
+        "y": 0.42,
+        "w": 9.0,
+        "text": {
+          "$slot": "title"
+        }
+      },
+      {
+        "type": "lead_in",
+        "x": 0.5,
+        "y": 1.0,
+        "w": 9.0,
+        "text": {
+          "$slot": "lead"
+        }
+      },
+      {
+        "type": "cards",
+        "x": 0.5,
+        "y": 1.62,
+        "w": 9.0,
+        "h": {
+          "$density": {
+            "print": 1.85,
+            "presentation": 1.85,
+            "consulting": 2.05
+          }
+        },
+        "items": {
+          "$slot": "rationale"
+        },
+        "title_size": {
+          "$density": {
+            "print": 12,
+            "presentation": 12,
+            "consulting": 10
+          }
+        },
+        "body_size": {
+          "$density": {
+            "print": 10,
+            "presentation": 10,
+            "consulting": 9
+          }
+        }
+      },
+      {
+        "type": "so_what",
+        "x": 0.5,
+        "y": 3.7,
+        "w": 9.0,
+        "h": 0.95,
+        "label": "So What",
+        "text": {
+          "$slot": "implication"
+        },
+        "size": {
+          "$density": {
+            "print": 10.5,
+            "presentation": 10.5,
+            "consulting": 9
+          }
+        }
+      },
+      {
+        "type": "source_note",
+        "x": 0.5,
+        "y": 4.85,
+        "w": 9.0,
+        "source": {
+          "$slot": "source"
+        }
+      }
     ]
   }
 }

@@ -240,6 +240,8 @@ class PageMixin:
         """
         if not text or not text.strip():
             raise ValueError(t("lead_in: text is empty"))
+        if self.style_flag("parts") == "consulting":
+            rule = False    # the title already sits on the page's rule
         top = y
         if rule:
             self.shape(x, y, w, 0.012, kind="RECTANGLE",
@@ -273,10 +275,16 @@ class PageMixin:
         if not text or not text.strip():
             raise ValueError(t("so_what: text is empty"))
         c = accent or self.P.primary
-        self.shape(x, y, w, h, kind="RECTANGLE",
-                   fill=lighten(c, 0.93), stroke=lighten(c, 0.6))
-        self.shape(x, y, 0.055, h, kind="RECTANGLE", fill=c, stroke=None)
-        pad_l = 0.055 + 0.16
+        if self.style_flag("parts") == "consulting":
+            # The "Key insights" panel of references/consulting-format.md:
+            # a flat surface, no outline and no bar
+            self.shape(x, y, w, h, kind="RECTANGLE", fill=self.P.surface, stroke=None)
+            pad_l = 0.16
+        else:
+            self.shape(x, y, w, h, kind="RECTANGLE",
+                       fill=lighten(c, 0.93), stroke=lighten(c, 0.6))
+            self.shape(x, y, 0.055, h, kind="RECTANGLE", fill=c, stroke=None)
+            pad_l = 0.055 + 0.16
         head_h = 0.28
         self.label(x + pad_l, y + 0.12, w - pad_l - 0.16, head_h,
                    self._label("pages.so_what", label),

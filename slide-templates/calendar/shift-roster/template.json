@@ -5,14 +5,42 @@
   "pack": "calendar",
   "category": "roster",
   "description": "担当者 × 日のマスに勤務区分を 1 文字と色で置き、日ごとの人数と手薄な日を示す",
-  "answers": ["各日に誰が当番で、手薄な日はどこか"],
+  "answers": [
+    "各日に誰が当番で、手薄な日はどこか"
+  ],
   "inferenceLevel": "descriptive",
-  "compatibleLayouts": ["BLANK"],
+  "compatibleLayouts": [
+    "BLANK"
+  ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print",
   "slots": {
-    "title": {"type": "string", "required": true, "maxLength": 36},
-    "start": {"type": "string", "required": true, "minLength": 8, "maxLength": 10},
-    "end": {"type": "string", "required": true, "minLength": 8, "maxLength": 10},
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": {
+        "$density": {
+          "print": 36,
+          "presentation": 36,
+          "consulting": 64
+        }
+      }
+    },
+    "start": {
+      "type": "string",
+      "required": true,
+      "minLength": 8,
+      "maxLength": 10
+    },
+    "end": {
+      "type": "string",
+      "required": true,
+      "minLength": 8,
+      "maxLength": 10
+    },
     "people": {
       "type": "array",
       "required": true,
@@ -21,8 +49,22 @@
       "items": {
         "type": "tuple",
         "fields": [
-          {"type": "string", "minLength": 1, "maxLength": 6},
-          {"type": "string", "minLength": 1, "maxLength": 31}
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": {
+              "$density": {
+                "print": 6,
+                "presentation": 6,
+                "consulting": 8
+              }
+            }
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 31
+          }
         ]
       }
     },
@@ -34,14 +76,38 @@
       "items": {
         "type": "tuple",
         "fields": [
-          {"type": "string", "minLength": 1, "maxLength": 1},
-          {"type": "string", "minLength": 1, "maxLength": 8},
-          {"type": "string", "maxLength": 7},
-          {"type": "boolean"}
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": {
+              "$density": {
+                "print": 8,
+                "presentation": 8,
+                "consulting": 12
+              }
+            }
+          },
+          {
+            "type": "string",
+            "maxLength": 7
+          },
+          {
+            "type": "boolean"
+          }
         ]
       }
     },
-    "minStaff": {"type": "integer", "default": 0, "minimum": 0, "maximum": 12},
+    "minStaff": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 12
+    },
     "extraHolidays": {
       "type": "array",
       "default": [],
@@ -49,12 +115,24 @@
       "items": {
         "type": "tuple",
         "fields": [
-          {"type": "string", "minLength": 8, "maxLength": 10},
-          {"type": "string", "minLength": 1, "maxLength": 10}
+          {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 10
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          }
         ]
       }
     },
-    "source": {"type": "string", "required": true, "maxLength": 160}
+    "source": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    }
   },
   "guardrails": [
     "タイトル（結論）は 1 行・全角 36 字まで。2 行になると日付の見出しに重なる",
@@ -68,12 +146,55 @@
   "slide": {
     "layout": "BLANK",
     "figures": [
-      {"type": "governing_message", "x": 0.5, "y": 0.42, "w": 9.0, "text": {"$slot": "title"}},
-      {"type": "shift_roster", "x": 0.5, "y": 1.05, "w": 9.0, "h": 3.65,
-       "start": {"$slot": "start"}, "end": {"$slot": "end"}, "people": {"$slot": "people"},
-       "codes": {"$slot": "codes"}, "minStaff": {"$slot": "minStaff"},
-       "extraHolidays": {"$slot": "extraHolidays"}},
-      {"type": "source_note", "x": 0.5, "y": 4.85, "w": 9.0, "source": {"$slot": "source"}}
+      {
+        "type": "governing_message",
+        "x": 0.5,
+        "y": 0.42,
+        "w": 9.0,
+        "text": {
+          "$slot": "title"
+        }
+      },
+      {
+        "type": "shift_roster",
+        "x": 0.5,
+        "y": 1.05,
+        "w": 9.0,
+        "h": {
+          "$density": {
+            "print": 3.65,
+            "presentation": 3.65,
+            "consulting": 3.8
+          }
+        },
+        "start": {
+          "$slot": "start"
+        },
+        "end": {
+          "$slot": "end"
+        },
+        "people": {
+          "$slot": "people"
+        },
+        "codes": {
+          "$slot": "codes"
+        },
+        "minStaff": {
+          "$slot": "minStaff"
+        },
+        "extraHolidays": {
+          "$slot": "extraHolidays"
+        }
+      },
+      {
+        "type": "source_note",
+        "x": 0.5,
+        "y": 4.85,
+        "w": 9.0,
+        "source": {
+          "$slot": "source"
+        }
+      }
     ]
   }
 }

@@ -329,3 +329,169 @@ class DemoDeckTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SlideTemplateAdaptTest(unittest.TestCase):
+    """Pages from slide-templates/ become consulting pages (formats/consulting.json)."""
+
+    PAGE = {"layout": "BLANK",
+            "$slideTemplate": {"id": "x", "density": "consulting"},
+            "figures": [
+                {"type": "governing_message", "x": 0.5, "y": 0.42, "w": 9.0,
+                 "text": "結論の一文"},
+                {"type": "cards", "x": 0.5, "y": 1.0, "w": 9.0, "h": 1.9,
+                 "items": [["a", "b"], ["c", "d"]]},
+                {"type": "table", "x": 0.5, "y": 3.0, "w": 9.0, "rowH": 0.3,
+                 "rows": [["a", "b"]]},
+                {"type": "source_note", "x": 0.5, "y": 4.85, "w": 9.0, "source": "s"}]}
+
+    def adapt(self, template):
+        spec = {"title": "t", "slides": [copy.deepcopy(self.PAGE)]}
+        bd.apply_spec_defaults(spec, template)
+        return spec["slides"][0]
+
+    def test_the_title_moves_into_the_title_slot_with_the_furniture(self):
+        s = self.adapt(TEMPLATE)
+        self.assertEqual((s["layout"], s["title"]), ("TITLE_ONLY", "結論の一文"))
+        kinds = [f["type"] for f in s["figures"]]
+        self.assertNotIn("governing_message", kinds)
+        self.assertIn("rule", kinds)                     # drawn as on any content page
+
+    def test_figures_move_into_the_exhibit_area(self):
+        s = self.adapt(TEMPLATE)
+        cfg = TEMPLATE["slideTemplates"]
+        by = {f["type"]: f for f in s["figures"]}
+        self.assertAlmostEqual(by["cards"]["y"], cfg["to"][0], places=3)
+        k = (cfg["to"][1] - cfg["to"][0]) / (cfg["from"][1] - cfg["from"][0])
+        self.assertAlmostEqual(by["cards"]["h"], round(1.9 * k, 3))
+        self.assertAlmostEqual(by["table"]["rowH"], round(0.3 * k, 3))
+        self.assertEqual(by["source_note"]["y"], cfg["sourceY"])
+        self.assertIs(by["source_note"]["rule"], False)
+
+    def test_it_runs_once(self):
+        spec = {"title": "t", "slides": [copy.deepcopy(self.PAGE)]}
+        bd.apply_spec_defaults(spec, TEMPLATE)
+        once = copy.deepcopy(spec)
+        bd.apply_spec_defaults(spec, TEMPLATE)
+        self.assertEqual(spec, once)
+
+    def test_other_templates_leave_the_page_as_it_is(self):
+        s = self.adapt(BLANK)
+        self.assertEqual(s["layout"], "BLANK")
+        self.assertEqual(s["figures"][0]["type"], "governing_message")
+
+    def test_a_page_rendered_for_another_density_is_named(self):
+        page = copy.deepcopy(self.PAGE)
+        page["$slideTemplate"]["density"] = "print"
+        spec = {"title": "t", "slides": [page]}
+        notes = bd.apply_spec_defaults(spec, TEMPLATE)
+        self.assertTrue(any("--density consulting" in n for n in notes), notes)
+
+
+class ConsultingDensityTest(unittest.TestCase):
+    def test_a_missing_consulting_branch_falls_back_to_print(self):
+        import slide_templates as st
+        node = {"size": {"$density": {"print": 9, "presentation": 11}}}
+        self.assertEqual(st.resolve_density(node, "consulting"), {"size": 9})
+        node["size"]["$density"]["consulting"] = 8
+        self.assertEqual(st.resolve_density(node, "consulting"), {"size": 8})
+        self.assertEqual(st.resolve_density(node, "presentation"), {"size": 11})
+
+    def test_an_unknown_branch_is_refused(self):
+        import slide_templates as st
+        with self.assertRaises(st.SlideTemplateError):
+            st.resolve_density({"v": {"$density": {"print": 1, "presentation": 2,
+                                                   "poster": 3}}}, "print")
+
+    def test_parts_take_the_consulting_look_only_there(self):
+        c = canvas()
+        c.so_what(0.5, 1.5, 4, 1.2, "示唆の本文")
+        self.assertEqual(fills(c), [c.P.surface.upper()])   # one flat panel, no bar
+        b = canvas(BLANK)
+        b.so_what(0.5, 1.5, 4, 1.2, "示唆の本文")
+        self.assertEqual(len(fills(b)), 2)                   # panel and its bar
+
+
+class CharLimitTest(unittest.TestCase):
+    PAGE = {"layout": "TITLE_ONLY", "title": "x", "figures": [
+        {"type": "table", "x": 0.5, "y": 1.4, "w": 9,
+         "rows": [["あ" * 100, "い" * 100], ["う" * 100, "え" * 100]]}]}
+
+    def wordy(self, template):
+        spec = {"title": "t", "density": "print", "slides": [copy.deepcopy(self.PAGE)]}
+        bd.apply_spec_defaults(spec, template)
+        blocking, _ = visual_density.audit_split(spec)
+        return [b for b in blocking if "characters of text" in b]
+
+    def test_the_consulting_page_holds_more_words_than_print(self):
+        self.assertEqual(self.wordy(TEMPLATE), [])            # 400 < 480
+
+    def test_print_elsewhere_keeps_its_cap(self):
+        self.assertTrue(self.wordy(BLANK))                     # 400 > 320
+
+
+class TableHeightTest(unittest.TestCase):
+    """A table is as tall as Slides draws it, not as tall as it was asked to be."""
+
+    def test_rows_never_shrink_below_their_text(self):
+        c = canvas(BLANK)
+        bottom = c.table(0.5, 1.0, 6, ["a", "b"], [["x", "y"]] * 5,
+                         row_h=0.2, header_h=0.2, size=8)
+        # 6 rows at the 8pt floor (≈0.336in), not 6 × 0.2
+        self.assertAlmostEqual(bottom - 1.0, 6 * bd.min_table_row_h(8), places=2)
+
+    def test_a_wrapped_cell_makes_its_row_taller(self):
+        c = canvas(BLANK)
+        one = c.table(0.5, 1.0, 3, ["a"], [["短い"]], size=8) - 1.0
+        two = c.table(0.5, 1.0, 3, ["a"], [["長" * 60]], size=8) - 1.0
+        self.assertGreater(two - one, 0.25)          # two more lines at 8pt
+
+    def test_text_under_a_long_table_is_reported(self):
+        c = canvas(BLANK)
+        c.table(0.5, 1.0, 9, ["a", "b"], [["x", "y"]] * 10, row_h=0.2, size=8)
+        c.label(0.5, 4.0, 8, 0.25, "出典: サンプル", size=7)
+        self.assertTrue(any("table" in m for m in c.audit_overlaps()))
+
+    def test_text_clear_of_a_table_is_not(self):
+        c = canvas(BLANK)
+        bottom = c.table(0.5, 1.0, 9, ["a", "b"], [["x", "y"]] * 3, size=8)
+        c.label(0.5, bottom + 0.1, 8, 0.25, "出典: サンプル", size=7)
+        self.assertFalse(any("table" in m for m in c.audit_overlaps()))
+
+
+class TitleWidowTest(unittest.TestCase):
+    LAYOUT = TEMPLATE["layouts"][TEMPLATE.get("roles", {}).get("TITLE_ONLY", "TITLE_ONLY")]
+
+    def tail(self, text):
+        fit, _ = bd.fit_slot(self.LAYOUT, "TITLE", text)
+        return bd.title_widow(self.LAYOUT, "TITLE", text, fit)
+
+    def test_one_character_left_over_is_caught(self):
+        # 33.5em fits one line in the consulting title; the "る" falls onto line 2
+        self.assertEqual(self.tail("月次締め遅延の原因仮説は 4 系統 15 項目。転記と承認の検証から着手する"),
+                         "る")
+
+    def test_a_one_line_title_passes(self):
+        self.assertIsNone(self.tail("月次締め遅延の原因は 4 系統に整理できる"))
+
+    def test_a_real_second_line_passes(self):
+        self.assertIsNone(self.tail(
+            "月次締め遅延の原因仮説は 4 系統 15 項目。転記と承認の検証から、来月の締めまでに着手する"))
+
+
+class TitleFaceTest(unittest.TestCase):
+    """M PLUS 1p sets digits and spaces wider: a title that fits in Noto Sans JP
+    can wrap in it (measured on the Scalar-coloured consulting template)."""
+    TEXT = "平均 MMI 50.8%。分割できるモジュールはなく、2 つが平均を押し下げる"
+
+    def tail(self, path):
+        tpl = bd.load_template(str(ROOT / "templates" / path))
+        layout = tpl["layouts"][tpl["roles"]["TITLE_ONLY"]]
+        fit, _ = bd.fit_slot(layout, "TITLE", self.TEXT)
+        return bd.title_widow(layout, "TITLE", self.TEXT, fit)
+
+    def test_wraps_in_m_plus_1p(self):
+        self.assertEqual(self.tail("consulting-scalar-16x9.json"), "る")
+
+    def test_fits_in_noto_sans_jp(self):
+        self.assertIsNone(self.tail("consulting-16x9.json"))

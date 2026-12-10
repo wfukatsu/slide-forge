@@ -23,7 +23,13 @@
     "lead": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 100,
+          "consulting": 140
+        }
+      }
     },
     "items": {
       "type": "array",
@@ -32,7 +38,8 @@
       "maxItems": {
         "$density": {
           "print": 7,
-          "presentation": 5
+          "presentation": 5,
+          "consulting": 9
         }
       },
       "items": {
@@ -63,14 +70,21 @@
       "maxLength": {
         "$density": {
           "print": 100,
-          "presentation": 70
+          "presentation": 70,
+          "consulting": 140
         }
       }
     },
     "source": {
       "type": "string",
       "required": true,
-      "maxLength": 80
+      "maxLength": {
+        "$density": {
+          "print": 80,
+          "presentation": 80,
+          "consulting": 160
+        }
+      }
     }
   },
   "guardrails": [
@@ -108,27 +122,52 @@
         "x": 0.5,
         "y": 1.6,
         "w": 9.0,
-        "h": 2.0,
+        "h": {
+          "$density": {
+            "print": 2.0,
+            "presentation": 2.0,
+            "consulting": 2.35
+          }
+        },
         "items": {
           "$slot": "items"
         },
         "unit": {
           "$slot": "unit"
         },
-        "good": "up",
+        "good": {
+          "$density": {
+            "print": "up",
+            "presentation": "up",
+            "consulting": "mono"
+          }
+        },
         "size": {
           "$density": {
             "print": 9.5,
-            "presentation": 10.5
+            "presentation": 10.5,
+            "consulting": 8.5
           }
         }
       },
       {
         "type": "so_what",
         "x": 0.5,
-        "y": 3.72,
+        "y": {
+          "$density": {
+            "print": 3.72,
+            "presentation": 3.72,
+            "consulting": 3.95
+          }
+        },
         "w": 9.0,
-        "h": 1.1,
+        "h": {
+          "$density": {
+            "print": 1.1,
+            "presentation": 1.1,
+            "consulting": 0.9
+          }
+        },
         "text": {
           "$slot": "implication"
         }
@@ -143,5 +182,8 @@
         }
       }
     ]
+  },
+  "examples": {
+    "consulting": "example-consulting.json"
   }
 }

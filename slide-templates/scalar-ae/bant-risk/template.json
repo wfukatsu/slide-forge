@@ -27,7 +27,13 @@
           },
           {
             "type": "string",
-            "maxLength": 80
+            "maxLength": {
+              "$density": {
+                "print": 80,
+                "presentation": 80,
+                "consulting": 110
+              }
+            }
           }
         ]
       }
@@ -35,7 +41,13 @@
     "insight": {
       "type": "string",
       "required": true,
-      "maxLength": 110
+      "maxLength": {
+        "$density": {
+          "print": 110,
+          "presentation": 110,
+          "consulting": 130
+        }
+      }
     },
     "source": {
       "type": "string",
@@ -98,5 +110,9 @@
   "compatibleLayouts": [
     "BLANK"
   ],
-  "example": "example.json"
+  "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print"
 }

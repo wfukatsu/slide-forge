@@ -18,6 +18,11 @@ class SlideTemplateError(ValueError):
 
 
 DENSITIES = ("print", "presentation")
+# Optional branches: a template may add them, and one without falls back.
+# "consulting" is the read-alone page of templates/consulting-16x9.json
+# (references/consulting-format.md); without it the print branch is used.
+OPTIONAL_DENSITIES = {"consulting": "print"}
+ALL_DENSITIES = DENSITIES + tuple(OPTIONAL_DENSITIES)
 
 
 def _read_json(path: Path) -> Any:
@@ -108,6 +113,8 @@ def load_example(template_id: str, density: str | None = None) -> tuple[dict, Pa
     examples = template.get("examples")
     if density is not None and isinstance(examples, dict):
         example_name = examples.get(density)
+        if example_name is None and density in OPTIONAL_DENSITIES:
+            example_name = examples.get(OPTIONAL_DENSITIES[density])
     if example_name is None:
         example_name = template.get("example", "example.json")
     example_path = path.parent / example_name
@@ -139,12 +146,17 @@ def _walk_density(node: Any, density: str | None, found: list[bool]) -> Any:
                 raise SlideTemplateError(
                     f"$density object must have no sibling keys, found: {siblings}")
             branches = node["$density"]
-            if not isinstance(branches, dict) or set(branches) != set(DENSITIES):
+            if (not isinstance(branches, dict)
+                    or not set(DENSITIES) <= set(branches) <= set(ALL_DENSITIES)):
                 raise SlideTemplateError(
-                    f"$density must carry exactly the keys: {', '.join(DENSITIES)}")
+                    f"$density must carry the keys {', '.join(DENSITIES)}, "
+                    f"and may add {', '.join(OPTIONAL_DENSITIES)}")
             for name, value in branches.items():
                 _check_density_branch(name, value)
-            return branches[density] if density is not None else node
+            if density is None:
+                return node
+            return branches[density if density in branches
+                            else OPTIONAL_DENSITIES[density]]
         return {key: _walk_density(value, density, found) for key, value in node.items()}
     if isinstance(node, list):
         return [_walk_density(value, density, found) for value in node]
@@ -161,9 +173,9 @@ def declared_densities(template: dict) -> tuple[str, ...]:
 
 def resolve_density(template: dict, density: str) -> dict:
     """Replace every `$density` token with its branch for the given density."""
-    if density not in DENSITIES:
+    if density not in ALL_DENSITIES:
         raise SlideTemplateError(
-            f"unknown density: {density!r} (expected one of {', '.join(DENSITIES)})")
+            f"unknown density: {density!r} (expected one of {', '.join(ALL_DENSITIES)})")
     found = [False]
     return _walk_density(template, density, found)
 
@@ -529,6 +541,10 @@ def render_template(template: dict, data: dict, *, density: str | None = None,
     slide = _render_node(template.get("slide"), values, lang or DEFAULT_LANG)
     if not isinstance(slide, dict) or "layout" not in slide:
         raise SlideTemplateError("rendered slide must be an object with layout")
+    # Where the page came from: a deck template with a format can then adapt
+    # it (formats/consulting.json moves the title into its title slot)
+    slide["$slideTemplate"] = {"id": template.get("id"),
+                               "density": density or template.get("defaultDensity")}
     return slide
 
 
@@ -572,10 +588,10 @@ def validate_template_record(template: dict, entry: dict, path: Path) -> list[st
         if not densities:
             problems.append(f"{path}: examples requires $density tokens")
         elif (not isinstance(examples, dict)
-                or not set(examples) <= set(DENSITIES)
+                or not set(examples) <= set(ALL_DENSITIES)
                 or not all(isinstance(v, str) and v for v in examples.values())):
             problems.append(f"{path}: examples must map densities "
-                            f"({', '.join(DENSITIES)}) to file names")
+                            f"({', '.join(ALL_DENSITIES)}) to file names")
     slots = template.get("slots")
     slide = template.get("slide")
     if not isinstance(slots, dict):

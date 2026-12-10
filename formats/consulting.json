@@ -3,7 +3,9 @@
   "style": {
     "palette": "sequential",
     "waterfall": "mono",
-    "density": "print"
+    "density": "print",
+    "parts": "consulting",
+    "charLimit": 480
   },
   "chrome": {
     "roles": [
@@ -31,5 +33,18 @@
   },
   "pageNumber": {
     "format": "{n} / {total}"
+  },
+  "slideTemplates": {
+    "$description": "Pages rendered from slide-templates/ (BLANK + governing_message) become consulting pages: the title moves into the title slot, the furniture is drawn, and the figures move from the template's band into the exhibit area. Render them with --density consulting.",
+    "adapt": true,
+    "from": [
+      1.0,
+      4.8
+    ],
+    "to": [
+      1.36,
+      4.86
+    ],
+    "sourceY": 4.96
   }
 }

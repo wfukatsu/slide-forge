@@ -36,8 +36,20 @@
       "type": "string[][]",
       "required": true,
       "minItems": 2,
-      "maxItems": 4,
-      "maxLength": 44
+      "maxItems": {
+        "$density": {
+          "print": 4,
+          "presentation": 4,
+          "consulting": 5
+        }
+      },
+      "maxLength": {
+        "$density": {
+          "print": 44,
+          "presentation": 44,
+          "consulting": 48
+        }
+      }
     },
     "source": {
       "type": "string",
@@ -75,7 +87,13 @@
       {
         "type": "table",
         "x": 0.5,
-        "y": 2.35,
+        "y": {
+          "$density": {
+            "print": 2.35,
+            "presentation": 2.35,
+            "consulting": 2.2
+          }
+        },
         "w": 9.0,
         "headers": [
           {
@@ -96,8 +114,20 @@
           2.2,
           5.7
         ],
-        "size": 9,
-        "rowH": 0.44
+        "size": {
+          "$density": {
+            "print": 9,
+            "presentation": 9,
+            "consulting": 8
+          }
+        },
+        "rowH": {
+          "$density": {
+            "print": 0.44,
+            "presentation": 0.44,
+            "consulting": 0.36
+          }
+        }
       },
       {
         "type": "source_note",
@@ -115,5 +145,9 @@
   "compatibleLayouts": [
     "BLANK"
   ],
-  "example": "example.json"
+  "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print"
 }

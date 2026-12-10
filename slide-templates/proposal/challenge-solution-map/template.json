@@ -22,19 +22,43 @@
     "lead": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 100,
+          "consulting": 140
+        }
+      }
     },
     "rows": {
       "type": "string[][]",
       "required": true,
       "minItems": 2,
-      "maxItems": 4,
-      "maxLength": 34
+      "maxItems": {
+        "$density": {
+          "print": 4,
+          "presentation": 4,
+          "consulting": 5
+        }
+      },
+      "maxLength": {
+        "$density": {
+          "print": 34,
+          "presentation": 34,
+          "consulting": 44
+        }
+      }
     },
     "scope_out": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 100,
+          "consulting": 140
+        }
+      }
     },
     "source": {
       "type": "string",
@@ -73,7 +97,13 @@
       {
         "type": "table",
         "x": 0.5,
-        "y": 1.55,
+        "y": {
+          "$density": {
+            "print": 1.55,
+            "presentation": 1.55,
+            "consulting": 1.5
+          }
+        },
         "w": 9.0,
         "headers": [
           {
@@ -94,15 +124,39 @@
           2.8,
           3.3
         ],
-        "size": 9,
-        "rowH": 0.46
+        "size": {
+          "$density": {
+            "print": 9,
+            "presentation": 9,
+            "consulting": 8
+          }
+        },
+        "rowH": {
+          "$density": {
+            "print": 0.46,
+            "presentation": 0.46,
+            "consulting": 0.34
+          }
+        }
       },
       {
         "type": "so_what",
         "x": 0.5,
-        "y": 3.85,
+        "y": {
+          "$density": {
+            "print": 3.85,
+            "presentation": 3.85,
+            "consulting": 4.0
+          }
+        },
         "w": 9.0,
-        "h": 0.85,
+        "h": {
+          "$density": {
+            "print": 0.85,
+            "presentation": 0.85,
+            "consulting": 0.8
+          }
+        },
         "text": {
           "$slot": "scope_out"
         },
@@ -120,5 +174,9 @@
         }
       }
     ]
-  }
+  },
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print"
 }

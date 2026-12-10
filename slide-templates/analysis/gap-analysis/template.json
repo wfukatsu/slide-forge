@@ -13,6 +13,10 @@
     "BLANK"
   ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print",
   "slots": {
     "title": {
       "type": "string",
@@ -23,21 +27,51 @@
       "type": "string[]",
       "required": true,
       "minItems": 2,
-      "maxItems": 4,
-      "maxLength": 26
+      "maxItems": {
+        "$density": {
+          "print": 4,
+          "presentation": 4,
+          "consulting": 6
+        }
+      },
+      "maxLength": {
+        "$density": {
+          "print": 26,
+          "presentation": 26,
+          "consulting": 40
+        }
+      }
     },
     "tobe": {
       "type": "string[]",
       "required": true,
       "minItems": 2,
-      "maxItems": 4,
-      "maxLength": 26
+      "maxItems": {
+        "$density": {
+          "print": 4,
+          "presentation": 4,
+          "consulting": 6
+        }
+      },
+      "maxLength": {
+        "$density": {
+          "print": 26,
+          "presentation": 26,
+          "consulting": 40
+        }
+      }
     },
     "gaps": {
       "type": "array",
       "required": true,
       "minItems": 1,
-      "maxItems": 3,
+      "maxItems": {
+        "$density": {
+          "print": 3,
+          "presentation": 3,
+          "consulting": 4
+        }
+      },
       "items": {
         "type": "tuple",
         "fields": [
@@ -47,7 +81,13 @@
           },
           {
             "type": "string",
-            "maxLength": 34
+            "maxLength": {
+              "$density": {
+                "print": 34,
+                "presentation": 34,
+                "consulting": 70
+              }
+            }
           }
         ]
       }
@@ -82,8 +122,20 @@
         "x": 0.5,
         "y": 1.0,
         "w": 9.0,
-        "h": 1.9,
-        "size": 10,
+        "h": {
+          "$density": {
+            "print": 1.9,
+            "presentation": 1.9,
+            "consulting": 2.05
+          }
+        },
+        "size": {
+          "$density": {
+            "print": 10,
+            "presentation": 10,
+            "consulting": 9
+          }
+        },
         "before": {
           "$slot": "asis"
         },
@@ -100,11 +152,37 @@
       {
         "type": "cards",
         "x": 0.5,
-        "y": 3.05,
+        "y": {
+          "$density": {
+            "print": 3.05,
+            "presentation": 3.05,
+            "consulting": 3.2
+          }
+        },
         "w": 9.0,
-        "h": 1.25,
+        "h": {
+          "$density": {
+            "print": 1.25,
+            "presentation": 1.25,
+            "consulting": 1.55
+          }
+        },
         "items": {
           "$slot": "gaps"
+        },
+        "title_size": {
+          "$density": {
+            "print": 12,
+            "presentation": 12,
+            "consulting": 10
+          }
+        },
+        "body_size": {
+          "$density": {
+            "print": 10,
+            "presentation": 10,
+            "consulting": 9
+          }
         }
       },
       {

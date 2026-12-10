@@ -35,8 +35,10 @@ import design_system  # noqa: E402
 import list_templates  # noqa: E402
 from _i18n import t, register  # noqa: E402
 from _text import (  # noqa: E402
+    face_em,
     DEFAULT_FIT, DENSITIES, FIT_MODES, LINE_EM, PRINT_MIN_FONT_PT, TEXT_INSET_X,
-    Fit, describe_fit, fit_box, wrapped_lines)
+    em,
+    Fit, describe_fit, fit_box, min_table_row_h, wrapped_lines)
 
 register({
     "Evidence and storyline advice ({n}; does not fail the build):":
@@ -266,6 +268,8 @@ register({
     "lower the font size, or split the slide":
         "{where}: {slot} が枠に収まりません（{size:g}pt）。文を減らすか"
         "文字サイズを下げるか、スライドを分けてください",
+    "{where}: the title leaves \"{tail}\" alone on its last line. Reword it to fit one line or to break at a phrase":
+        "{where}: タイトルの最終行が「{tail}」だけになります。1 行に収めるか、句の切れ目で折り返すよう言い換えてください",
     "{slot}: text fitted to the slot ({detail})":
         "{slot}: テキストを枠に合わせました（{detail}）",
     "{where}: 'textFit' must be one of: {modes}":
@@ -273,6 +277,10 @@ register({
     "{where}: 'minFontSize' must be a positive number (pt)":
         "{where}: 'minFontSize' は正の数（pt）である必要があります",
     "Text fitted to its box ({n}):": "テキストを枠に合わせた箇所（{n} 件）:",
+    "slide templates rendered for another density ({ids}); render "
+    "them with --density consulting to fill this format's page":
+        "別の密度で描いたスライドテンプレートがあります（{ids}）。この形式のページを"
+        "埋めるには --density consulting で描いてください",
     "'density' must be one of: {densities}":
         "'density' は {densities} のいずれかです",
     "Reading-level audit (ELI5) found {n} findings:":
@@ -1939,17 +1947,6 @@ FIGURES: dict[str, tuple[str, list[str]]] = {
 # Types that call the API (i.e. cannot be run with --dry-run)
 NETWORK_FIGURES = {"image", "aiImage"}
 
-def min_table_row_h(size: float) -> float:
-    """The minimum height (in inches) a Slides table row actually takes.
-
-    Setting `minRowHeight` below this value doesn't shrink the row. This is
-    the text line height plus cell padding, calibrated to measurements (about
-    0.35in at size 9, 0.335in at size 8, read off LARGE thumbnails of 12-row
-    tables). Use this as a lower bound when estimating height.
-    """
-    return max(0.28, size * 1.45 / 72 + 0.175)
-
-
 def _snake(key: str) -> str:
     out = []
     for ch in key:
@@ -2038,12 +2035,16 @@ def apply_spec_defaults(spec: dict, template: dict) -> list[str]:
     tdensity = (template.get("style") or {}).get("density")
     if tdensity and not spec.get("density"):
         spec["density"] = tdensity
+    tlimit = (template.get("style") or {}).get("charLimit")
+    if tlimit and not spec.get("charLimit"):
+        spec["charLimit"] = tlimit
     if not spec.get("lang"):
         lang = detect_lang(spec)
         if lang:
             spec["lang"] = lang
             notes.append(t("label language: {lang} (detected from the "
                            "spec's text; set \"lang\" to override)", lang=lang))
+    notes += _adapt_slide_templates(spec, template)
     chrome = template.get("chrome")
     if not chrome:
         # Without a chrome block the keys still draw, at the default spots
@@ -2089,6 +2090,62 @@ def apply_spec_defaults(spec: dict, template: dict) -> list[str]:
         if add:
             s["figures"] = add + (figs if isinstance(figs, list) else [])
     return notes
+
+
+def _adapt_slide_templates(spec: dict, template: dict) -> list[str]:
+    """Turn slide-template pages into the format's pages (formats/*.json).
+
+    A page rendered from slide-templates/ draws its own title on a BLANK
+    layout (`governing_message`) and lays its figures out below it. When the
+    format asks for it ("slideTemplates": {"adapt": true}), the title moves
+    into the layout's title slot, so the furniture (tracker, rule, page
+    number) is drawn as on any content page, and every figure moves from the
+    template's band ("from") into the format's exhibit area ("to"), heights
+    scaled to match. The source line goes to "sourceY" without its rule.
+    Pages marked "$adapted" are left alone, so this runs once.
+    """
+    cfg = template.get("slideTemplates") or {}
+    if not cfg.get("adapt"):
+        return []
+    (a0, a1), (b0, b1) = cfg.get("from", (1.0, 4.8)), cfg.get("to", (1.36, 4.86))
+    k = (b1 - b0) / (a1 - a0)
+    source_y = cfg.get("sourceY", b1 + 0.1)
+    other_density = set()
+    for s in spec.get("slides", []):
+        if not isinstance(s, dict) or s.get("$adapted") or s.get("layout") != "BLANK":
+            continue
+        figs = s.get("figures") or []
+        title = next((f for f in figs if isinstance(f, dict)
+                      and f.get("type") == "governing_message"), None)
+        if title is None:
+            continue
+        origin = s.get("$slideTemplate") or {}
+        if origin.get("density") not in (None, "consulting"):
+            other_density.add(origin.get("id"))
+        moved = []
+        for f in figs:
+            if f is title:
+                continue
+            f = dict(f)
+            if f.get("type") == "source_note":
+                f["y"] = source_y
+                f["rule"] = False
+                f["w"] = min(f.get("w", 7.9), 7.9)   # clear of the page number
+            elif isinstance(f.get("y"), (int, float)):
+                f["y"] = round(b0 + (max(f["y"], a0) - a0) * k, 3)
+                for key in ("h", "rowH", "row_h"):
+                    if isinstance(f.get(key), (int, float)):
+                        f[key] = round(f[key] * k, 3)
+            moved.append(f)
+        s["layout"] = "TITLE_ONLY"
+        s.setdefault("title", title.get("text", ""))
+        s["figures"] = moved
+        s["$adapted"] = True
+    if other_density:
+        return [t("slide templates rendered for another density ({ids}); render "
+                  "them with --density consulting to fill this format's page",
+                  ids=", ".join(sorted(map(str, other_density))[:6]))]
+    return []
 
 
 def _check_text_margin(value, where: str) -> list[str]:
@@ -2569,6 +2626,9 @@ def audit_body_fit(template: dict, spec: dict,
     this **estimates on the low side** (biased toward missing a real overflow
     rather than raising a false positive).
     """
+    # Calibrated on the consulting format's content titles only: on other
+    # layouts (a master's cover, say) the planned size is not what Slides draws.
+    widow_roles = set((template.get("chrome") or {}).get("roles") or ())
     out = []
     defaults = spec.get("defaults", {})
     layouts = template.get("layouts", {})
@@ -2621,7 +2681,53 @@ def audit_body_fit(template: dict, spec: dict,
                 notes.append(f"{where}: " + t(
                     "{slot}: text fitted to the slot ({detail})",
                     slot=name, detail=detail))
+            if name == title_slot and isinstance(value, str) and \
+                    s.get("layout") in widow_roles:
+                tail = title_widow(layout, name, value, fit)
+                if tail:
+                    out.append(t(
+                        "{where}: the title leaves \"{tail}\" alone on its "
+                        "last line. Reword it to fit one line or to break at a "
+                        "phrase", where=where, tail=tail))
     return out
+
+
+# What a title line holds, relative to the slot's inner width at the planned
+# size, measured with face_em() (real glyph widths). Calibrated on the
+# consulting templates at 19pt on a 33.35em slot: 33.41em in M PLUS 1p and
+# 33.27em in Noto Sans JP stayed on one line; 33.45em in Noto Sans JP and
+# 33.82em in M PLUS 1p wrapped. The margin is a few hundredths of an em, so a
+# title within ~0.1em of a full line can go either way: give it room.
+TITLE_LINE_EM = 1.0025
+
+
+def title_widow(layout: dict, name: str, text: str, fit) -> str | None:
+    """The last line of a wrapping title when it is only a character or two.
+
+    A title the reader takes in at a glance should not end on a stray "る" or
+    "い" on a line of its own. Returns that tail, or None.
+    """
+    draw = TemplateDeck._draw_specs(layout).get(name)
+    geo = draw or (layout.get("elements") or {}).get(_slot_key(name))
+    if not geo or not geo.get("w") or "\n" in text:
+        return None
+    per = (geo["w"] - 2 * fit.inset) * 72.0 / fit.size * TITLE_LINE_EM
+    face = ((layout.get("textStyles") or {}).get(name.lower()) or {}).get("fontFamily")
+    if per <= 0 or face_em(text, face) <= per:
+        return None
+    # Walk to the start of the last line, breaking where Slides would
+    line, start = 0.0, 0
+    for k, ch in enumerate(text):
+        w = face_em(ch, face)
+        if line + w > per:
+            start, line = k, 0.0
+        line += w
+    # Slides keeps a Latin word whole: a break inside one moves it all down
+    while 0 < start and text[start - 1].isascii() and text[start - 1].isalnum() \
+            and text[start].isascii() and text[start].isalnum():
+        start -= 1
+    tail = text[start:].strip()
+    return tail if tail and em(tail) <= 2.0 else None
 
 
 def audit_image_slots(template: dict, spec: dict) -> list[str]:

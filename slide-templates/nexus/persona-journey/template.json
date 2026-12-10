@@ -20,7 +20,8 @@
       "maxLength": {
         "$density": {
           "print": 38,
-          "presentation": 30
+          "presentation": 30,
+          "consulting": 64
         }
       }
     },
@@ -30,7 +31,8 @@
       "maxLength": {
         "$density": {
           "print": 140,
-          "presentation": 100
+          "presentation": 100,
+          "consulting": 224
         }
       }
     },
@@ -48,7 +50,8 @@
             "maxLength": {
               "$density": {
                 "print": 34,
-                "presentation": 24
+                "presentation": 24,
+                "consulting": 54
               }
             }
           }
@@ -56,7 +59,13 @@
       },
       "required": true,
       "minItems": 3,
-      "maxItems": 5
+      "maxItems": {
+        "$density": {
+          "print": 5,
+          "presentation": 5,
+          "consulting": 6
+        }
+      }
     },
     "pains": {
       "type": "array",
@@ -72,7 +81,8 @@
             "maxLength": {
               "$density": {
                 "print": 50,
-                "presentation": 38
+                "presentation": 38,
+                "consulting": 80
               }
             }
           }
@@ -80,7 +90,13 @@
       },
       "required": true,
       "minItems": 2,
-      "maxItems": 3
+      "maxItems": {
+        "$density": {
+          "print": 3,
+          "presentation": 3,
+          "consulting": 4
+        }
+      }
     },
     "source": {
       "type": "string",
@@ -119,36 +135,57 @@
         "x": 0.5,
         "y": 1.6,
         "w": 9.0,
-        "h": 2.05,
+        "h": {
+          "$density": {
+            "print": 2.05,
+            "presentation": 2.05,
+            "consulting": 1.85
+          }
+        },
         "items": {
           "$slot": "milestones"
         },
         "size": {
           "$density": {
             "print": 9,
-            "presentation": 10
+            "presentation": 10,
+            "consulting": 8.5
           }
         }
       },
       {
         "type": "cards",
         "x": 0.5,
-        "y": 3.7,
+        "y": {
+          "$density": {
+            "print": 3.7,
+            "presentation": 3.7,
+            "consulting": 3.55
+          }
+        },
         "w": 9.0,
-        "h": 1.04,
+        "h": {
+          "$density": {
+            "print": 1.04,
+            "presentation": 1.04,
+            "consulting": 1.2
+          }
+        },
         "items": {
           "$slot": "pains"
         },
         "title_size": {
           "$density": {
             "print": 10,
-            "presentation": 11
+            "presentation": 11,
+            "consulting": 9
           }
         },
         "body_size": {
           "$density": {
             "print": 8.5,
-            "presentation": 9.5
+            "presentation": 9.5,
+            "consulting": 8.5
           }
         }
       },
@@ -163,5 +200,8 @@
       }
     ]
   },
-  "defaultDensity": "print"
+  "defaultDensity": "print",
+  "examples": {
+    "consulting": "example-consulting.json"
+  }
 }

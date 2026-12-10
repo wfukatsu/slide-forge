@@ -20,7 +20,8 @@
       "maxLength": {
         "$density": {
           "print": 38,
-          "presentation": 30
+          "presentation": 30,
+          "consulting": 64
         }
       }
     },
@@ -30,7 +31,8 @@
       "maxLength": {
         "$density": {
           "print": 150,
-          "presentation": 110
+          "presentation": 110,
+          "consulting": 240
         }
       }
     },
@@ -71,13 +73,15 @@
       "maxItems": {
         "$density": {
           "print": 7,
-          "presentation": 5
+          "presentation": 5,
+          "consulting": 9
         }
       },
       "maxLength": {
         "$density": {
           "print": 22,
-          "presentation": 16
+          "presentation": 16,
+          "consulting": 28
         }
       },
       "items": {
@@ -129,8 +133,20 @@
         },
         "label_w": 1.6,
         "value_w": 0.9,
-        "row_h": 0.42,
-        "gap": 0.16
+        "row_h": {
+          "$density": {
+            "print": 0.42,
+            "presentation": 0.42,
+            "consulting": 0.36
+          }
+        },
+        "gap": {
+          "$density": {
+            "print": 0.16,
+            "presentation": 0.16,
+            "consulting": 0.14
+          }
+        }
       },
       {
         "type": "table",
@@ -146,16 +162,24 @@
         "size": {
           "$density": {
             "print": 9,
-            "presentation": 10
+            "presentation": 10,
+            "consulting": 8
           }
         },
         "row_h": {
           "$density": {
             "print": 0.32,
-            "presentation": 0.38
+            "presentation": 0.38,
+            "consulting": 0.28
           }
         },
-        "header_h": 0.34,
+        "header_h": {
+          "$density": {
+            "print": 0.34,
+            "presentation": 0.34,
+            "consulting": 0.3
+          }
+        },
         "col_widths": [
           1.7,
           0.9,
@@ -179,5 +203,8 @@
       }
     ]
   },
-  "defaultDensity": "print"
+  "defaultDensity": "print",
+  "examples": {
+    "consulting": "example-consulting.json"
+  }
 }

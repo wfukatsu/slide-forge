@@ -13,6 +13,9 @@
     "BLANK"
   ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
   "slots": {
     "title": {
       "type": "string",
@@ -20,7 +23,8 @@
       "maxLength": {
         "$density": {
           "print": 36,
-          "presentation": 30
+          "presentation": 30,
+          "consulting": 60
         }
       }
     },
@@ -30,7 +34,8 @@
       "maxLength": {
         "$density": {
           "print": 110,
-          "presentation": 80
+          "presentation": 80,
+          "consulting": 150
         }
       }
     },
@@ -61,7 +66,8 @@
       "maxLength": {
         "$density": {
           "print": 56,
-          "presentation": 42
+          "presentation": 42,
+          "consulting": 80
         }
       }
     },
@@ -72,13 +78,15 @@
       "maxItems": {
         "$density": {
           "print": 4,
-          "presentation": 3
+          "presentation": 3,
+          "consulting": 4
         }
       },
       "maxLength": {
         "$density": {
           "print": 30,
-          "presentation": 24
+          "presentation": 24,
+          "consulting": 40
         }
       },
       "items": {
@@ -93,7 +101,8 @@
       "maxLength": {
         "$density": {
           "print": 60,
-          "presentation": 44
+          "presentation": 44,
+          "consulting": 90
         }
       }
     },
@@ -103,7 +112,8 @@
       "maxLength": {
         "$density": {
           "print": 60,
-          "presentation": 44
+          "presentation": 44,
+          "consulting": 90
         }
       }
     },
@@ -165,13 +175,15 @@
         "size": {
           "$density": {
             "print": 9.5,
-            "presentation": 10.5
+            "presentation": 10.5,
+            "consulting": 9
           }
         },
         "quote_size": {
           "$density": {
             "print": 11.5,
-            "presentation": 13
+            "presentation": 13,
+            "consulting": 12
           }
         }
       },
@@ -190,7 +202,8 @@
         "size": {
           "$density": {
             "print": 10,
-            "presentation": 11
+            "presentation": 11,
+            "consulting": 9.5
           }
         }
       },
@@ -209,29 +222,44 @@
         "size": {
           "$density": {
             "print": 10,
-            "presentation": 11
+            "presentation": 11,
+            "consulting": 9.5
           }
         }
       },
       {
         "type": "cards",
         "x": 0.5,
-        "y": 3.78,
+        "y": {
+          "$density": {
+            "print": 3.78,
+            "presentation": 3.78,
+            "consulting": 3.72
+          }
+        },
         "w": 9.0,
-        "h": 0.92,
+        "h": {
+          "$density": {
+            "print": 0.92,
+            "presentation": 0.92,
+            "consulting": 1.06
+          }
+        },
         "items": {
           "$slot": "traits"
         },
         "title_size": {
           "$density": {
             "print": 9.5,
-            "presentation": 10.5
+            "presentation": 10.5,
+            "consulting": 9.5
           }
         },
         "body_size": {
           "$density": {
             "print": 8.5,
-            "presentation": 9.5
+            "presentation": 9.5,
+            "consulting": 8
           }
         }
       },

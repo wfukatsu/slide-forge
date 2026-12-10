@@ -1,0 +1,44 @@
+{
+  "title": "平均 MMI 50.8%。分割可能なモジュールはなく、2 つが平均を下げる",
+  "score": "50.8%",
+  "scoreCaption": "システム平均 MMI\nNeeds Improvement（40–60）",
+  "dimensions": [
+    [
+      "Cohesion",
+      2.4,
+      "2.4 / 5"
+    ],
+    [
+      "Coupling",
+      3.2,
+      "3.2 / 5"
+    ],
+    [
+      "Independence",
+      1.4,
+      "1.4 / 5"
+    ],
+    [
+      "Reusability",
+      1.8,
+      "1.8 / 5"
+    ],
+    [
+      "Testability",
+      2.0,
+      "2.0 / 5"
+    ],
+    [
+      "Changeability",
+      2.6,
+      "2.6 / 5"
+    ],
+    [
+      "Observability",
+      3.0,
+      "3.0 / 5"
+    ]
+  ],
+  "verdict": "上位 3 モジュール（68 / 62 / 62）は部分的なリファクタリングで分割できる Moderate。平均を押し下げるのは Payment（42）と Order（20）の 2 つで、分割の可否はこの 2 モジュールの再設計にかかる。",
+  "source": "reports/02_evaluation/mmi-overview.md（生成 2026-08-18 12:27 JST）／サンプルデータ"
+}

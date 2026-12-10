@@ -1,5 +1,5 @@
 {
-  "$description": "Scalar FY27 master (templates/scalar-fy27.json): extracted from the master, which stays the truth. Not bound yet: binding moves figure text to M PLUS 1p.",
+  "$description": "Scalar FY27 master (templates/scalar-fy27.json): extracted from the master, which stays the truth. Bound to it: figure text is M PLUS 1p.",
   "color": {
     "$type": "color",
     "role": {

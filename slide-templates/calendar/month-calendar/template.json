@@ -5,26 +5,77 @@
   "pack": "calendar",
   "category": "month",
   "description": "1 週 1 行の月カレンダーに予定と複数日の期間を書き込み、月内の混み具合と休日を示す",
-  "answers": ["この月のどの日に何があり、どこが混んでいるか"],
+  "answers": [
+    "この月のどの日に何があり、どこが混んでいるか"
+  ],
   "inferenceLevel": "descriptive",
-  "compatibleLayouts": ["BLANK"],
+  "compatibleLayouts": [
+    "BLANK"
+  ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print",
   "slots": {
-    "title": {"type": "string", "required": true, "maxLength": 36},
-    "month": {"type": "string", "required": true, "minLength": 6, "maxLength": 7},
-    "weekStart": {"type": "string", "default": "mon", "minLength": 3, "maxLength": 3},
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": {
+        "$density": {
+          "print": 36,
+          "presentation": 36,
+          "consulting": 64
+        }
+      }
+    },
+    "month": {
+      "type": "string",
+      "required": true,
+      "minLength": 6,
+      "maxLength": 7
+    },
+    "weekStart": {
+      "type": "string",
+      "default": "mon",
+      "minLength": 3,
+      "maxLength": 3
+    },
     "events": {
       "type": "array",
       "required": true,
-      "maxItems": 40,
+      "maxItems": {
+        "$density": {
+          "print": 40,
+          "presentation": 40,
+          "consulting": 60
+        }
+      },
       "items": {
         "type": "tuple",
         "fields": [
-          {"type": "string", "minLength": 8, "maxLength": 10},
-          {"type": "string", "maxLength": 10},
-          {"type": "string", "minLength": 1, "maxLength": 20},
-          {"type": "string", "maxLength": 7},
-          {"type": "string", "maxLength": 5}
+          {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 10
+          },
+          {
+            "type": "string",
+            "maxLength": 10
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          {
+            "type": "string",
+            "maxLength": 7
+          },
+          {
+            "type": "string",
+            "maxLength": 5
+          }
         ]
       }
     },
@@ -35,12 +86,24 @@
       "items": {
         "type": "tuple",
         "fields": [
-          {"type": "string", "minLength": 8, "maxLength": 10},
-          {"type": "string", "minLength": 1, "maxLength": 10}
+          {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 10
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          }
         ]
       }
     },
-    "source": {"type": "string", "required": true, "maxLength": 160}
+    "source": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    }
   },
   "guardrails": [
     "タイトル（結論）は 1 行・全角 36 字まで。2 行になるとカレンダーの見出しに重なる",
@@ -55,11 +118,43 @@
   "slide": {
     "layout": "BLANK",
     "figures": [
-      {"type": "governing_message", "x": 0.5, "y": 0.42, "w": 9.0, "text": {"$slot": "title"}},
-      {"type": "month_calendar", "x": 0.5, "y": 1.05, "w": 9.0, "h": 3.65,
-       "month": {"$slot": "month"}, "events": {"$slot": "events"},
-       "weekStart": {"$slot": "weekStart"}, "extraHolidays": {"$slot": "extraHolidays"}},
-      {"type": "source_note", "x": 0.5, "y": 4.85, "w": 9.0, "source": {"$slot": "source"}}
+      {
+        "type": "governing_message",
+        "x": 0.5,
+        "y": 0.42,
+        "w": 9.0,
+        "text": {
+          "$slot": "title"
+        }
+      },
+      {
+        "type": "month_calendar",
+        "x": 0.5,
+        "y": 1.05,
+        "w": 9.0,
+        "h": 3.65,
+        "month": {
+          "$slot": "month"
+        },
+        "events": {
+          "$slot": "events"
+        },
+        "weekStart": {
+          "$slot": "weekStart"
+        },
+        "extraHolidays": {
+          "$slot": "extraHolidays"
+        }
+      },
+      {
+        "type": "source_note",
+        "x": 0.5,
+        "y": 4.85,
+        "w": 9.0,
+        "source": {
+          "$slot": "source"
+        }
+      }
     ]
   }
 }

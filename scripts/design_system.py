@@ -285,8 +285,9 @@ def compile_template(template: dict) -> dict:
     if fmt_name:
         fmt = load_format(fmt_name)
         # The template's own keys are the more specific: they win
-        own = {k: v for k, v in out.items() if k in ("style", "chrome", "pageNumber")}
-        for key in ("style", "chrome", "pageNumber"):
+        keys = ("style", "chrome", "pageNumber", "slideTemplates")
+        own = {k: v for k, v in out.items() if k in keys}
+        for key in keys:
             if key in fmt:
                 out[key] = _merge(fmt[key], own.get(key) or {})
     ds_name = template.get("designSystem")

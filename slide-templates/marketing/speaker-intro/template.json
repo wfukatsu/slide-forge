@@ -13,6 +13,9 @@
     "BLANK"
   ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
   "slots": {
     "title": {
       "type": "string",
@@ -22,7 +25,13 @@
     "lead": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 100,
+          "consulting": 140
+        }
+      }
     },
     "speakers": {
       "type": "array",
@@ -38,11 +47,23 @@
           },
           {
             "type": "string",
-            "maxLength": 26
+            "maxLength": {
+              "$density": {
+                "print": 26,
+                "presentation": 26,
+                "consulting": 40
+              }
+            }
           },
           {
             "type": "string",
-            "maxLength": 30
+            "maxLength": {
+              "$density": {
+                "print": 30,
+                "presentation": 30,
+                "consulting": 60
+              }
+            }
           }
         ]
       }
@@ -50,7 +71,13 @@
     "why": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 100,
+          "consulting": 150
+        }
+      }
     },
     "source": {
       "type": "string",
@@ -92,6 +119,13 @@
         "w": 9.0,
         "speakers": {
           "$slot": "speakers"
+        },
+        "size": {
+          "$density": {
+            "print": 10,
+            "presentation": 10,
+            "consulting": 9
+          }
         }
       },
       {
@@ -117,5 +151,6 @@
         }
       }
     ]
-  }
+  },
+  "defaultDensity": "print"
 }

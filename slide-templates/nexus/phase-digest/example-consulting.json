@@ -1,0 +1,28 @@
+{
+  "title": "現行モノリスの課題 19 件中 6 件は本番を止めうる",
+  "headers": [
+    "出力レポート",
+    "内容"
+  ],
+  "phase": "Phase 0: Investigation ／ investigate ／ 完了 2026-08-18",
+  "finding": "Spring Boot 3.2.5 / Java 17 / MySQL 8.0 の単一デプロイ構成。課題 19 件（負債 6・セキュリティ 5・その他 8）のうち CRITICAL 6 件は SQL インジェクション、IDOR、/admin の無認証、MD5 によるパスワード保存、カード番号のログ出力、決済 API 鍵の直書き。いずれも移行前に単体で修正できる。",
+  "outputs": [
+    [
+      "technology-stack.md",
+      "フレームワーク・ライブラリと版"
+    ],
+    [
+      "issues-and-debt.md",
+      "課題 19 件の一覧と根拠"
+    ],
+    [
+      "ddd-readiness.md",
+      "DDD 準備度 32/100 の内訳"
+    ],
+    [
+      "dependency-graph.md",
+      "モジュール間の依存 41 本"
+    ]
+  ],
+  "source": "reports/before/ec-monolith/*.md（生成 2026-08-18 03:07 JST）／サンプルデータ"
+}

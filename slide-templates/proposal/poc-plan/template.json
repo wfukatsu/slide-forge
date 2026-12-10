@@ -22,19 +22,37 @@
     "lead": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 100,
+          "consulting": 140
+        }
+      }
     },
     "rows": {
       "type": "string[][]",
       "required": true,
       "minItems": 5,
       "maxItems": 7,
-      "maxLength": 50
+      "maxLength": {
+        "$density": {
+          "print": 50,
+          "presentation": 50,
+          "consulting": 70
+        }
+      }
     },
     "source": {
       "type": "string",
       "required": true,
-      "maxLength": 200
+      "maxLength": {
+        "$density": {
+          "print": 200,
+          "presentation": 200,
+          "consulting": 200
+        }
+      }
     }
   },
   "guardrails": [
@@ -68,7 +86,13 @@
       {
         "type": "table",
         "x": 0.5,
-        "y": 1.45,
+        "y": {
+          "$density": {
+            "print": 1.45,
+            "presentation": 1.45,
+            "consulting": 1.5
+          }
+        },
         "w": 9.0,
         "headers": [
           {
@@ -85,8 +109,20 @@
           2.4,
           6.6
         ],
-        "size": 9,
-        "rowH": 0.4
+        "size": {
+          "$density": {
+            "print": 9,
+            "presentation": 9,
+            "consulting": 8
+          }
+        },
+        "rowH": {
+          "$density": {
+            "print": 0.4,
+            "presentation": 0.4,
+            "consulting": 0.34
+          }
+        }
       },
       {
         "type": "source_note",
@@ -98,5 +134,9 @@
         }
       }
     ]
-  }
+  },
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print"
 }

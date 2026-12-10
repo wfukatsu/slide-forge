@@ -126,6 +126,8 @@ register({
     "\"{text}\" is covered by \"{cover}\"":
         "文字が後から描いた図形に隠れています（{area:.3f}in²）:"
         "「{text}」を「{cover}」が覆っている",
+    "Text sits on a table that runs into it ({area:.3f}in²): \"{text}\"":
+        "表が伸びて文字に重なっています（{area:.3f}in²）: 「{text}」",
     "Text labels collide ({area:.3f}in²): \"{a}\" and \"{b}\"":
         "文字どうしがぶつかっています（{area:.3f}in²）:「{a}」と「{b}」",
     "A line runs across text ({length:.2f}in inside): \"{text}\"":
@@ -1024,6 +1026,7 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
     # Break Japanese text between phrases rather than at any character
     PHRASE_WRAP = True
     TEXT_SLACK = 0.04       # allowance (in) against the text's required height
+    TABLE_GAP = 0.03        # in: clear space kept between text and a table
     LINE_EM = _LINE_EM      # measured line height at lineSpacing 100 (see _text.LINE_EM)
     # Sizing a value to a short box leaves room for the frame's top/bottom inset,
     # so it keeps the roomier font-metric factor rather than the bare line height
@@ -1333,6 +1336,32 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
                 tb = b["text"].replace("\n", " ")[:20]
                 record(t("Text labels collide ({area:.3f}in²): \"{a}\" and \"{b}\"",
                          area=area, a=ta, b=tb), ("hit", *sorted((ta, tb))))
+
+        # 2b. Text set on top of a table. A table grows with its text, so
+        # one that runs long ends under the source line or a caption placed
+        # where its declared bottom was. Neither is filled, so 1. and 2.
+        # don't see it; a table's own cells are keyed by its object id.
+        tables = [(oid, r) for oid, r in self.rects.items() if r[4] == "TABLE"]
+        for key, a in self.texts.items():
+            ra = self._glyph_rect(a)
+            for oid, r in tables:
+                if key.startswith(oid + "_"):
+                    continue
+                # Slides sets the glyphs a little lower than the model puts
+                # them, so text that only reaches the table's top edge in the
+                # model already sits on its header line: keep TABLE_GAP clear.
+                tx, ty, tw, th = r[:4]
+                across = min(ra[0] + ra[2], tx + tw) - max(ra[0], tx)
+                if across < 0.3:
+                    continue
+                if not (ra[1] + ra[3] > ty - self.TABLE_GAP
+                        and ra[1] < ty + th):
+                    continue
+                area = max(0.0, across) * max(
+                    0.0, min(ra[1] + ra[3], ty + th) - max(ra[1], ty - self.TABLE_GAP))
+                ta = a["text"].replace("\n", " ")[:20]
+                record(t("Text sits on a table that runs into it ({area:.3f}in²): "
+                         "\"{text}\"", area=area, text=ta), ("ontable", ta, oid))
 
         # 3. Lines/arrows running across text
         #
@@ -1652,13 +1681,21 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
                         for _, body in pairs if body), default=0.0)
             h = min(h, body_top + need + 0.20 if need else body_top + 0.12)
         out = []
+        # The consulting format (formats/consulting.json) separates cards by
+        # white space and a thin rule on top, not by tinted boxes
+        flat = self.style_flag("parts") == "consulting" and fill is None and stroke is None
         for i, (head, body) in enumerate(pairs):
             cx = x + i * (cw + gap)
-            out.append(self.shape(cx, y, cw, h, kind="RECTANGLE",
-                                  fill=fill or self.P.surface,
-                                  stroke=stroke or self.P.border))
+            if flat:
+                out.append(self.shape(cx, y, cw, h, kind="RECTANGLE",
+                                      fill=self.P.page, stroke=None))
+            else:
+                out.append(self.shape(cx, y, cw, h, kind="RECTANGLE",
+                                      fill=fill or self.P.surface,
+                                      stroke=stroke or self.P.border))
             bar_c = accent[i] if isinstance(accent, (list, tuple)) else (accent or self.P.primary)
-            self.shape(cx, y, cw, 0.06, kind="RECTANGLE", fill=bar_c, stroke=None)
+            self.shape(cx, y, cw, 0.03 if flat else 0.06, kind="RECTANGLE",
+                       fill=bar_c, stroke=None)
             if icons and icons[i]:
                 self.icon(icons[i], cx + 0.14, y + 0.18, icon_size, color=bar_c)
             self.label(cx + 0.14, y + head_top, cw - 0.28, head_h, head,
@@ -1667,7 +1704,8 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
                 # Body text starts right below the heading. Subtracting a fixed
                 # 0.7 would nearly crush the body and clip its text when h is small
                 self.label(cx + 0.14, y + body_top, cw - 0.28, h - body_top - 0.08, body,
-                           size=body_size, align="START", color=self.P.muted,
+                           size=body_size, align="START",
+                           color=self.P.text if flat else self.P.muted,
                            line_spacing=130)
         return y + h        # stacking convention: return the bottom edge y of the drawn area
 

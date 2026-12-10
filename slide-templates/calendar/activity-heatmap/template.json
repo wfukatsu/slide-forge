@@ -13,11 +13,21 @@
     "BLANK"
   ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print",
   "slots": {
     "title": {
       "type": "string",
       "required": true,
-      "maxLength": 36
+      "maxLength": {
+        "$density": {
+          "print": 36,
+          "presentation": 36,
+          "consulting": 64
+        }
+      }
     },
     "start": {
       "type": "string",
@@ -60,7 +70,13 @@
     },
     "levels": {
       "type": "integer",
-      "default": 5,
+      "default": {
+        "$density": {
+          "print": 5,
+          "presentation": 5,
+          "consulting": 6
+        }
+      },
       "minimum": 3,
       "maximum": 7
     },

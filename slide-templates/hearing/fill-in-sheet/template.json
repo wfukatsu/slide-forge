@@ -13,6 +13,10 @@
     "BLANK"
   ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print",
   "slots": {
     "title": {
       "type": "string",
@@ -22,14 +26,26 @@
     "lead": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 100,
+          "consulting": 140
+        }
+      }
     },
     "items": {
       "type": "string[][]",
       "required": true,
       "minItems": 3,
       "maxItems": 6,
-      "maxLength": 44
+      "maxLength": {
+        "$density": {
+          "print": 44,
+          "presentation": 44,
+          "consulting": 70
+        }
+      }
     },
     "source": {
       "type": "string",
@@ -62,6 +78,13 @@
         "w": 9.0,
         "text": {
           "$slot": "lead"
+        },
+        "size": {
+          "$density": {
+            "print": 10.5,
+            "presentation": 10.5,
+            "consulting": 9.5
+          }
         }
       },
       {
@@ -84,8 +107,20 @@
           4.0,
           5.0
         ],
-        "size": 10,
-        "rowH": 0.52
+        "size": {
+          "$density": {
+            "print": 10,
+            "presentation": 10,
+            "consulting": 8.5
+          }
+        },
+        "rowH": {
+          "$density": {
+            "print": 0.52,
+            "presentation": 0.52,
+            "consulting": 0.46
+          }
+        }
       },
       {
         "type": "source_note",

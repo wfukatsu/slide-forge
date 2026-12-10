@@ -16,7 +16,8 @@
   "example": "example.json",
   "examples": {
     "print": "example.json",
-    "presentation": "example.presentation.json"
+    "presentation": "example.presentation.json",
+    "consulting": "example-consulting.json"
   },
   "slots": {
     "title": {
@@ -36,7 +37,8 @@
       "maxItems": {
         "$density": {
           "print": 5,
-          "presentation": 4
+          "presentation": 4,
+          "consulting": 6
         }
       },
       "maxLength": 8
@@ -48,7 +50,8 @@
       "maxItems": {
         "$density": {
           "print": 5,
-          "presentation": 4
+          "presentation": 4,
+          "consulting": 5
         }
       },
       "items": {
@@ -73,7 +76,8 @@
       "maxLength": {
         "$density": {
           "print": 100,
-          "presentation": 60
+          "presentation": 60,
+          "consulting": 180
         }
       }
     },
@@ -123,27 +127,48 @@
         "size": {
           "$density": {
             "print": 9.5,
-            "presentation": 10.5
+            "presentation": 10.5,
+            "consulting": 8.5
           }
         },
         "rowH": {
           "$density": {
             "print": 0.38,
-            "presentation": 0.46
+            "presentation": 0.46,
+            "consulting": 0.35
           }
         }
       },
       {
         "type": "so_what",
         "x": 0.5,
-        "y": 3.88,
+        "y": {
+          "$density": {
+            "print": 3.88,
+            "presentation": 3.88,
+            "consulting": 3.88
+          }
+        },
         "w": 9.0,
-        "h": 0.9,
+        "h": {
+          "$density": {
+            "print": 0.9,
+            "presentation": 0.9,
+            "consulting": 0.9
+          }
+        },
         "label": {
           "$t": "common.recommended"
         },
         "text": {
           "$slot": "recommendation"
+        },
+        "size": {
+          "$density": {
+            "print": 10.5,
+            "presentation": 10.5,
+            "consulting": 9
+          }
         }
       },
       {
