@@ -50,7 +50,7 @@ COMPARISON_TABLE_COLS = 3
 TEXT_FIGURES = frozenset({
     "lead_in", "so_what", "source_note", "governing_message", "cards",
     "table", "exec_summary", "ghost", "band", "exhibit_frame", "storyline",
-    "label", "text", "banner", "kv_rows", "checklist",
+    "label", "text", "banner", "kv_rows", "checklist", "data_needed",
 })
 # Figures that are the deck's own map (summary, storyline, skeleton): a page
 # carrying one frames the deck, like a section divider, and is not counted
@@ -132,8 +132,11 @@ def page_width(slide: dict) -> float:
         total += sum(em(_plain(ln).strip()) for ln in _lines(body))
     # Labels inside a picture (axis ticks, calendar days, code) are part of
     # the picture, not prose to read
+    # A source note is reference matter, not prose to read: counting it would
+    # make the best-sourced page the wordiest
     for fig in slide.get("figures") or []:
-        if isinstance(fig, dict) and _kind(fig) in TEXT_FIGURES:
+        if isinstance(fig, dict) and _kind(fig) in TEXT_FIGURES \
+                and _kind(fig) != "source_note":
             total += sum(em(_plain(s).replace("\n", ""))
                          for s in _figure_strings(fig))
     return total

@@ -159,6 +159,11 @@ Spec path:
 A clean run prints a three-line summary; add `--verbose` only when you need
 the per-slide layout list or the full list of fitted text.
 
+A deck whose numbers or recommendation must be defended adds `sources`,
+`dataPoints`, `storyline` and, for a decision, `decisionAudit` to the spec;
+the same dry-run audits them (`references/evidence.md`). A code-first deck
+keeps them in an outline ledger checked with `scripts/audit_evidence.py`.
+
 Code-first path:
 
 ```bash

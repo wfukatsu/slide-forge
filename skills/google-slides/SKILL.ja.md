@@ -157,6 +157,11 @@ grep -n "^def \|slide(\|plain(" examples/scalardb-scalardl/deck.py
 問題がなければ 3 行の要約だけが出る。スライドごとのレイアウト一覧や、縮めた
 テキストの全件が要るときだけ `--verbose` を付ける。
 
+数字や推奨を説明できる必要があるデッキは、spec に `sources`・`dataPoints`・
+`storyline` を、判断を求めるデッキはさらに `decisionAudit` を加える。同じ
+dry-run が検査する（`references/evidence.md`）。コードファーストのデッキは
+アウトライン台帳に持たせ、`scripts/audit_evidence.py` で検査する。
+
 コードファーストパス:
 
 ```bash

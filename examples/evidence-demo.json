@@ -1,0 +1,387 @@
+{
+  "title": "出典つきデッキの実例: 架空のパン屋チェーンがネット注文を始めるか",
+  "lang": "ja",
+  "storyline": {
+    "mode": "full",
+    "governingThought": "まず{{dp:pilot_stores}}でネット注文を試し、1日の注文数を見て全店に広げるかを決める",
+    "frame": [
+      "s-summary"
+    ],
+    "sections": [
+      {
+        "message": "来店客の3分の1がネット注文を望んでおり、試す価値のある需要がある",
+        "slides": [
+          "s-demand"
+        ]
+      },
+      {
+        "message": "注文が見込みどおりなら、初期費用は1年余りで回収できる",
+        "slides": [
+          "s-economics"
+        ]
+      },
+      {
+        "message": "注文数で止めどきを先に決めておけば、外れても損失は限られる",
+        "slides": [
+          "s-gates"
+        ]
+      }
+    ],
+    "requireDecisionAudit": true
+  },
+  "sources": [
+    {
+      "id": "survey",
+      "title": "来店客アンケート集計（架空）",
+      "publisher": "コムギ堂 販売企画",
+      "file": "research/survey-2026.xlsx",
+      "published": "2026-10",
+      "tier": "T1"
+    },
+    {
+      "id": "pos",
+      "title": "POS 売上データ 2026年1〜6月（架空）",
+      "publisher": "コムギ堂 経理",
+      "file": "research/pos-2026h1.csv",
+      "published": "2026-07",
+      "tier": "T1"
+    },
+    {
+      "id": "quote",
+      "title": "注文サイト構築の見積書（架空）",
+      "publisher": "架空システム開発",
+      "file": "research/quote.pdf",
+      "published": "2026-11",
+      "tier": "T1"
+    }
+  ],
+  "dataPoints": [
+    {
+      "id": "pilot_stores",
+      "label": "試行する店舗数",
+      "value": 2,
+      "suffix": "店",
+      "basis": "近くに住宅地があり配達しやすい店に絞った",
+      "choice": true
+    },
+    {
+      "id": "survey_n",
+      "label": "アンケート回答数",
+      "value": 1200,
+      "unit": "人",
+      "sourceId": "survey",
+      "excerpt": "有効回答数 1,200",
+      "locator": "集計表 A1"
+    },
+    {
+      "id": "want_online",
+      "label": "ネット注文を使いたい人",
+      "value": 412,
+      "unit": "人",
+      "sourceId": "survey",
+      "excerpt": "「使いたい」412 人",
+      "locator": "設問 7"
+    },
+    {
+      "id": "share_online",
+      "label": "ネット注文を望む人の割合",
+      "value": 34.3,
+      "unit": "%",
+      "display": "34.3%",
+      "calc": "{want_online}/{survey_n}*100"
+    },
+    {
+      "id": "orders",
+      "label": "1日の注文数",
+      "value": 40,
+      "unit": "件/日",
+      "assumption": true,
+      "basis": "近隣店の電話注文の実績から置いた",
+      "range": [
+        25,
+        60
+      ]
+    },
+    {
+      "id": "ticket",
+      "label": "平均客単価",
+      "value": 1850,
+      "unit": "円",
+      "suffix": "円",
+      "sourceId": "pos",
+      "excerpt": "平均客単価 1,850円",
+      "locator": "月次集計シート",
+      "range": [
+        1700,
+        2000
+      ]
+    },
+    {
+      "id": "days",
+      "label": "年間営業日数",
+      "value": 360,
+      "unit": "日",
+      "suffix": "日",
+      "sourceId": "pos",
+      "excerpt": "営業日数 360日",
+      "locator": "営業カレンダー",
+      "range": [
+        350,
+        360
+      ]
+    },
+    {
+      "id": "revenue",
+      "label": "年間の売上上積み",
+      "value": 26640000,
+      "unit": "円",
+      "display": "2,664万円",
+      "calc": "{orders}*{ticket}*{days}",
+      "estimate": true,
+      "assumptions": [
+        "注文はすべて新規の売上で、店頭の売上を食わない"
+      ],
+      "basis": "注文数 × 客単価 × 営業日数"
+    },
+    {
+      "id": "margin",
+      "label": "限界利益率（配達費を引いた後）",
+      "value": 0.3,
+      "display": "30%",
+      "assumption": true,
+      "basis": "原価率と配達委託料から置いた",
+      "range": [
+        0.2,
+        0.35
+      ]
+    },
+    {
+      "id": "setup",
+      "label": "初期費用",
+      "value": 9000000,
+      "unit": "円",
+      "display": "900万円",
+      "sourceId": "quote",
+      "excerpt": "合計 9,000,000円（税別）",
+      "locator": "見積書 p.2",
+      "range": [
+        8000000,
+        11000000
+      ]
+    },
+    {
+      "id": "payback",
+      "label": "回収期間",
+      "value": 13.5,
+      "unit": "か月",
+      "display": "約13.5か月",
+      "calc": "{setup}/({revenue}*{margin})*12",
+      "estimate": true,
+      "assumptions": [
+        "限界利益は毎月同じ額だけ入る"
+      ],
+      "basis": "初期費用 ÷（上積み × 限界利益率）"
+    },
+    {
+      "id": "gate_orders",
+      "label": "止める基準の注文数",
+      "value": 25,
+      "suffix": "件",
+      "basis": "回収が2年を超える注文数（感度分析の下限）",
+      "choice": true
+    }
+  ],
+  "decisionAudit": {
+    "constraints": [
+      "初期費用900万円は今期の設備予算の枠内に収める",
+      "配達委託料を限界利益率に含めて再計算した"
+    ],
+    "alternative": {
+      "option": "注文サイトを作らず、電話注文の受付時間を延ばすだけにする",
+      "result": "費用はほぼかからないが、注文の上限が電話の本数で決まる",
+      "whyRecommendationWins": "アンケートで望まれているのは電話ではなくネット注文"
+    },
+    "failureThreshold": {
+      "input": "orders",
+      "value": "1日25件",
+      "effect": "回収が2年を超え、設備予算の回収基準を外れる"
+    },
+    "cases": {
+      "base": "回収 約13.5か月",
+      "stress": "1日25件なら回収 約21.6か月",
+      "holdsInStress": true
+    },
+    "gates": [
+      {
+        "metric": "1日の注文数",
+        "threshold": "25件",
+        "when": "試行開始から四半期ごと",
+        "action": "下回れば配達をやめ店頭受け取りだけにする",
+        "slide": "s-gates"
+      },
+      {
+        "metric": "店頭売上の変化",
+        "threshold": "前年比マイナス",
+        "when": "毎月",
+        "action": "食い合いとみて全店展開を見送る",
+        "slide": "s-gates"
+      }
+    ],
+    "findings": [
+      {
+        "text": "配達委託料が売上の見出しに入っていなかった",
+        "triage": "body",
+        "slides": [
+          "s-economics"
+        ]
+      },
+      {
+        "text": "雨の日に注文が偏るかもしれない",
+        "triage": "drop",
+        "reason": "試行の注文データでしか確かめられず、判断を変えない"
+      }
+    ]
+  },
+  "slides": [
+    {
+      "layout": "COVER",
+      "title": "ネット注文を{{dp:pilot_stores}}で試すかの判断材料"
+    },
+    {
+      "id": "s-summary",
+      "layout": "TITLE_ONLY",
+      "title": "まず{{dp:pilot_stores}}で試し、注文数を見て全店に広げるかを決める",
+      "figures": [
+        {
+          "type": "exec_summary",
+          "x": 0.5,
+          "y": 1.15,
+          "w": 9.0,
+          "h": 3.6,
+          "situation": "来店客の多くがネット注文を望んでいる",
+          "complication": "全店で一度に始めると、外れたときの費用が大きい",
+          "resolution": "{{dp:pilot_stores}}で試し、1日の注文数を基準に広げるかを決める"
+        }
+      ]
+    },
+    {
+      "id": "s-demand",
+      "layout": "TITLE_ONLY",
+      "title": "来店客の{{dp:share_online}}がネット注文を望み、試す価値のある需要がある",
+      "figures": [
+        {
+          "type": "hbars",
+          "x": 0.5,
+          "y": 1.3,
+          "w": 5.6,
+          "evidence": [
+            "want_online",
+            "survey_n"
+          ],
+          "items": [
+            [
+              "回答者全体",
+              1200,
+              "1,200人"
+            ],
+            [
+              "ネット注文を使いたい",
+              412,
+              "412人"
+            ]
+          ]
+        },
+        {
+          "type": "lead_in",
+          "x": 6.4,
+          "y": 1.3,
+          "w": 3.1,
+          "text": "ネット注文を使いたい人は{{dp:share_online}}。試す価値のある規模だ"
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.75,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ]
+    },
+    {
+      "id": "s-economics",
+      "layout": "TITLE_ONLY",
+      "title": "年{{dp:revenue}}を上積みでき、初期費用は{{dp:payback}}で回収できる",
+      "figures": [
+        {
+          "type": "flow",
+          "x": 0.5,
+          "y": 1.3,
+          "w": 9.0,
+          "h": 0.95,
+          "items": [
+            "1日の注文\n{{dp:orders}}件",
+            "客単価\n{{dp:ticket}}",
+            "営業日\n{{dp:days}}",
+            "年間の上積み\n{{dp:revenue}}"
+          ]
+        },
+        {
+          "type": "metric",
+          "x": 0.5,
+          "y": 2.45,
+          "w": 4.3,
+          "h": 1.15,
+          "value": "{{dp:margin}}",
+          "caption": "配達費を引いた後の限界利益率"
+        },
+        {
+          "type": "metric",
+          "x": 5.2,
+          "y": 2.45,
+          "w": 4.3,
+          "h": 1.15,
+          "value": "{{dp:setup}}",
+          "caption": "注文サイトの初期費用"
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.75,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ]
+    },
+    {
+      "id": "s-gates",
+      "layout": "TITLE_ONLY",
+      "title": "広げるか止めるかは2つの基準で、四半期ごとに決める",
+      "figures": [
+        {
+          "type": "cards",
+          "x": 0.5,
+          "y": 1.3,
+          "w": 9.0,
+          "h": 1.7,
+          "items": [
+            [
+              "1日の注文数",
+              "{{dp:gate_orders}}を下回れば配達をやめ、店頭受け取りだけにする"
+            ],
+            [
+              "店頭売上の変化",
+              "前年を下回れば食い合いとみて、全店展開を見送る"
+            ]
+          ],
+          "icons": [
+            "chart",
+            "coin"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "CLOSING"
+    }
+  ]
+}

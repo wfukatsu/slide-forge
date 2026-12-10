@@ -359,7 +359,8 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
               font: str | None = None,
               text_margin: float | None = None,
               text_fit: str | None = None,
-              bullets: int | None = None) -> str:
+              bullets: int | None = None,
+              phrase_wrap: bool = True) -> str:
         """Draw a shape and return its objectId. fill=None means no fill.
 
         bullets makes the paragraphs from that character index on (0 = all)
@@ -408,7 +409,9 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
         if text:
             text, spans = self._bullet_spans(str(text), bullets, align)
         hang = self._bullet_hang(size) if spans else 0.0
-        if text and not spans and rotation % 360 == 0:
+        # A list's paragraphs are its items: a break inserted here would
+        # start a new item, so a caller that adds bullets later turns it off
+        if text and not spans and phrase_wrap and rotation % 360 == 0:
             text = self._phrase_wrap(text, w, h, size, inset, line_spacing)
         if hang:
             # Fitting must also leave room for the glyph's minimum inset

@@ -41,6 +41,7 @@ Antigravity も同じ `skills/` と Python エンジンを利用する。
 | Canvas／connector | `diagrams.md` の該当節 |
 | chart／table | `charts.md` の該当component |
 | スプレッドシートに追従する数値・グラフ | `sheets-link.md`（spec より先にモデルを作る） |
+| 出典が必要な数字・ストーリー・ゴーストデッキ・反論チェック | `evidence.md` |
 | business framework | `patterns.md` の該当component |
 | page skeleton／density／ELI5 | `slide-patterns.md` の該当skeleton。印刷用なら spec に `"density": "print"`（適合で 8pt まで縮小可）。はじめての人向けなら `"readingLevel": "eli5"` と `eli5.md` |
 | 画像 | `images.md` の該当節 |
@@ -67,6 +68,9 @@ Antigravity も同じ `skills/` と Python エンジンを利用する。
 5. Specを作り、次のオフライン検証を通す。箱に入った文字（`icons` なしの `cards`・
    `table`・`lead_in`・`so_what`）は図にできないときの代わり。`--strict` は
    図のない本文ページで失敗する。承認済みの例外だけ `"textOnly"` に理由を書く。
+   数字や推奨を説明できる必要があるデッキ（提案・価格・取締役会の判断）は、すべての
+   数字を出典か計算に結びつけ、ストーリーと反論チェックを加える（`evidence.md`。同じ
+   `--dry-run` が検査し、`build_sources.py` の出典ワークブックをデッキと一緒に納品する）。
 
 ```bash
 .venv/bin/python scripts/build_deck.py \

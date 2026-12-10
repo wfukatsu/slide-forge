@@ -25,6 +25,7 @@ this directory end to end.
 | [composers/](composers/) | Page-by-page composition guidance per deck genre: [basic](composers/basic.md), [content](composers/content.md), [product](composers/product.md), [usecase](composers/usecase.md), [db-middleware](composers/db-middleware.md), [enterprise](composers/enterprise.md) |
 | [slide-patterns.md](slide-patterns.md) | How to compose one page: skeleton × content, the `PageMixin` parts |
 | [template-schema.md](template-schema.md) | The shape of `template.json` and of a deck spec |
+| [evidence.md](evidence.md) | Numbers with a source and a story that holds: data points, source notes, the source workbook, storyline and decision audit |
 | [settings.md](settings.md) | `config/settings.json` — image generation and where artifacts go |
 
 ## Catalogs — look, then choose

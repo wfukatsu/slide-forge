@@ -38,6 +38,12 @@ from _text import (  # noqa: E402
     Fit, describe_fit, fit_box, wrapped_lines)
 
 register({
+    "Evidence and storyline advice ({n}; does not fail the build):":
+        "出典・ストーリーの助言（{n} 件。ビルドは止めません）:",
+    "Evidence and storyline audit found {n} findings (fails --strict):":
+        "出典・ストーリーの検査で {n} 件の指摘があります（--strict では失敗）:",
+    "evidence and storyline audit: no problems":
+        "出典・ストーリーの検査: 問題なし",
     "Visual-first audit found {n} findings — the deck tells where it should "
     "show (fails --strict; \"textOnly\" on a page, or \"visualFirst\": false "
     "for a text deck the user asked for):":
@@ -1877,6 +1883,8 @@ FIGURES: dict[str, tuple[str, list[str]]] = {
     # Native list paragraphs (createParagraphBullets), not "・" in the text
     "list":              ("bullet_list",       ["x", "y", "w", "items"]),
     "source_note":       ("source_note",       ["x", "y", "w", "source"]),
+    # The "?" sticker for a slide whose numbers still need data (evidence.py)
+    "data_needed":       ("data_needed",       ["x", "y"]),
     # exhibit_frame's return value (the inner area) can't be received from
     # JSON. Draw the frame, then draw the contents as a separate figure with
     # its inner coordinates matched by hand (roughly x+0.2 / header bottom +0.45)
@@ -1927,10 +1935,12 @@ def _figure_args(fig: dict) -> tuple[list, dict]:
     """Sort a figure block into (positional args, keyword args)."""
     _, order = FIGURES[fig["type"]]
     args = [fig[k] for k in order if k in fig]
-    # "group" steers draw_figures, not the figure function. Unknown keys are
-    # passed through as keyword arguments, so leaving it in raises TypeError
+    # "group" steers draw_figures and "evidence" names the data points a
+    # chart plots (evidence.py); neither is for the figure function. Unknown
+    # keys are passed through as keyword arguments, so leaving them in
+    # raises TypeError
     kwargs = {_snake(k): v for k, v in fig.items()
-              if k not in ("type", "group") and k not in order}
+              if k not in ("type", "group", "evidence") and k not in order}
     return args, kwargs
 
 
@@ -2876,6 +2886,27 @@ def main() -> int:
         spec, bound_templates = sheets_link.substitute(
             spec, bound_values, plain=lambda s: parse_inline(s)[0])
 
+    # Numbers tied to their sources and a storyline that holds together
+    # (evidence.py, storyline_audit.py, references/evidence.md). Both read
+    # the spec as written — its {{dp:ID}} tokens — so they run before the
+    # tokens are filled in. Both are opt-in: a spec without "dataPoints",
+    # "sources", "storyline" or "decisionAudit" passes through untouched.
+    import evidence
+    import storyline_audit
+    ev_problems = evidence.check_spec(spec) + storyline_audit.check_spec(spec)
+    if ev_problems:
+        print(t("The spec has problems:"), file=sys.stderr)
+        for msg in ev_problems:
+            print(f"  - {msg}", file=sys.stderr)
+        return 1
+    story_blocking: list[str] = []
+    story_advice: list[str] = []
+    for audit_module in (evidence, storyline_audit):
+        blocking, advice = audit_module.audit_split(spec)
+        story_blocking += blocking
+        story_advice += advice
+    spec = evidence.substitute(spec)
+
     selected_indices: list[int] | None = None
     if args.update_slides is not None:
         if not args.into:
@@ -2963,6 +2994,17 @@ def main() -> int:
                            n=len(visual_blocking)), file=sys.stderr)
             for msg in visual_blocking:
                 print(f"  - {msg}", file=sys.stderr)
+        if story_advice:
+            print("\n" + t("Evidence and storyline advice ({n}; does not "
+                           "fail the build):", n=len(story_advice)))
+            for msg in story_advice:
+                print(f"  - {msg}")
+        if story_blocking:
+            print("\n" + t("Evidence and storyline audit found {n} findings "
+                           "(fails --strict):", n=len(story_blocking)),
+                  file=sys.stderr)
+            for msg in story_blocking:
+                print(f"  - {msg}", file=sys.stderr)
         if findings:
             print("\n" + t("Figure audit found {n} findings (images excluded; "
                            "they need the real file):", n=len(findings)),
@@ -2980,8 +3022,11 @@ def main() -> int:
             for msg in plain_findings:
                 print(f"  - {msg}", file=sys.stderr)
             return 1 if args.strict else 0
-        if visual_blocking and args.strict:
+        if (visual_blocking or story_blocking) and args.strict:
             return 1
+        if evidence.enabled(spec) or isinstance(spec.get("storyline"), dict):
+            if not story_blocking:
+                print(t("evidence and storyline audit: no problems"))
         if reading_level.is_eli5(spec):
             print(t("reading-level audit (ELI5): no problems"))
         if any(s.get("figures") for s in spec["slides"]):

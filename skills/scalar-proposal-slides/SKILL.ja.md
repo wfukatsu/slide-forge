@@ -37,6 +37,14 @@ description: >-
   算定根拠が必要である。無ければ定性的な効果に留め、定量化は PoC に回す
   （"PoC で実測し稟議材料にする"）。公開事例の数値（ENS 約1/5 など）は
   出典つきなら使える。
+- **数字にはすべて裏づけを持たせ、推奨は先に自分で攻撃する。** ビルダーは
+  コードで描くので、隣にアウトライン台帳（`out/<deck>/evidence.json`、
+  `"outline": true`）を置く。定量効果・事例の数字・価格をすべてデータポイント
+  にし（出典はヒアリング記録・OKF バンドル・公開事例。PoC で測る値は
+  プレースホルダ）、ストーリーと `decisionAudit` を書いて
+  `"requireDecisionAudit": true` にする。最も強い代案はたいてい小さく始める
+  第 1 期案である（`references/evidence.md`）。生成前に
+  `scripts/audit_evidence.py --spec … --strict` で検査する。
 - **初回提案には必ずアーキテクチャ図と BOM を含める。** 標準トポロジーは
   3 環境 — 開発（ローカル）/ テスト (aidd-infra-test) / ステージング
   (aidd-infra-staging) — で、**既定は AWS**（顧客の指定がある場合のみ GCP/Azure で
@@ -194,10 +202,13 @@ cd /path/to/slide-forge
 3. 提案固有のコンテンツ QA: ヒアリング根拠のない顧客固有の数値がないこと、
    出典注記のない事例・価格がないこと、課題の文言がスライド 3 / 7（整理と対応表）で
    一致していること、スコープ外の明記があること。
-4. 最終報告には、デッキ / フォルダの URL と併せて BOM のリスト（環境ごとの
+4. 台帳から出典ワークブックを作り（`scripts/build_sources.py --spec
+   out/<deck>/evidence.json`）、デッキと一緒に AE に渡す。社内向けの資料で
+   あり、顧客に出すかどうかは AE が決める。
+5. 最終報告には、デッキ / フォルダの URL と併せて BOM のリスト（環境ごとの
    クラウドサービス。Scalar 製品は数量と月額費用つき）を含める — ビルダーが
    `=== Bill of Materials (BOM) ===` として出力する。
-5. `AskUserQuestion` で後続を提案する（interactive-intake.md §4）:
+6. `AskUserQuestion` で後続を提案する（interactive-intake.md §4）:
    確定 / 文言調整 / 事例差し替え / セクション追加・削除。
 
 ## ファイル構成

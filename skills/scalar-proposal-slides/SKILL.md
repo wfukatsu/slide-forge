@@ -38,6 +38,15 @@ from an installed plugin, `/path/to/slide-forge` on a local clone
   route quantification to the PoC ("measure it during the PoC and use it as
   material for internal approval"). Public case numbers (ENS approx. 1/5, etc.)
   are usable with sources.
+- **Every number has a receipt and the recommendation is attacked first.**
+  The builder draws in code, so keep an outline ledger next to it
+  (`out/<deck>/evidence.json`, `"outline": true`): every quantified effect,
+  case number and price as a data point (the hearing record, the OKF bundle
+  or a public case as its source; a PoC-to-measure value as a placeholder),
+  the storyline, and a `decisionAudit` with `"requireDecisionAudit": true`
+  — the strongest alternative is usually a smaller first phase
+  (`references/evidence.md`). Check it with
+  `scripts/audit_evidence.py --spec … --strict` before generating.
 - **Every initial proposal includes an architecture diagram and a BOM.** The
   standard topology is 3 environments — development (local) / test
   (aidd-infra-test) / staging (aidd-infra-staging) — on **AWS by default**
@@ -200,10 +209,13 @@ cd /path/to/slide-forge
 3. Content QA specific to proposals: no customer-specific number without a
    hearing basis, no case/price without a source note, challenge wording
    consistent across slides 3 / 7 (challenge summary and mapping table), scope-out line present.
-4. In the final report, alongside the deck/folder URLs, include the BOM
+4. Build the source workbook from the ledger (`scripts/build_sources.py
+   --spec out/<deck>/evidence.json`) and hand it to the AE with the deck. It
+   is internal: the AE decides whether any of it goes to the customer.
+5. In the final report, alongside the deck/folder URLs, include the BOM
    lists (cloud services per environment; Scalar products with quantity and
    monthly cost) — the builder prints them as `=== Bill of Materials (BOM) ===`.
-5. Use the shared contract's final-adjustment step, adding proposal-specific
+6. Use the shared contract's final-adjustment step, adding proposal-specific
    choices for swapping cases or adding/removing sections.
 
 ## File layout

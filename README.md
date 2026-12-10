@@ -22,7 +22,7 @@ intake → author (spec JSON or Python) → validate (offline, free) → generat
 - **Set up a machine** — [Requirements](#requirements) · [Setup](#setup) · [Install as a Claude Code plugin](#install-as-a-claude-code-plugin) · [Use with Codex](#use-with-codex)
 - **Make a deck** — [Quick start: template-driven](#quick-start-template-driven) · [code-first](#quick-start-code-first) · [slide templates](#quick-start-slide-templates) · [End-to-end workflow](#end-to-end-workflow)
 - **Choose what to build** — [Skills](#skills) · [Slide pattern catalog](#slide-pattern-catalog) · [Examples](#examples)
-- **How it behaves** — [Text fitting](#text-fitting) · [Repository layout](#repository-layout) · [License](#license)
+- **How it behaves** — [Text fitting](#text-fitting) · [Numbers with a source](#numbers-with-a-source) · [Repository layout](#repository-layout) · [License](#license)
 
 New here? [Setup](#setup) first — or paste the
 [guided setup prompt](#guided-setup--copy-this-prompt) into an agent session
@@ -31,7 +31,7 @@ and answer its four questions.
 Two pages sit outside this file:
 [`references/commands.md`](references/commands.md) for the `/forge`, `/account`
 and `/visit` commands, and [`references/README.md`](references/README.md), the
-index of all 48 reference documents.
+index of all 49 reference documents.
 
 ## Skills
 
@@ -686,6 +686,8 @@ scripts/      shared engine — one importable package
   build_model.py  planning-model spreadsheets (inputs, scenarios, charts) a deck links to
   sheets_link.py  {{sheet:NAME}} bound numbers and the sheetsChart figure
   sync_deck.py    refresh a deck's linked charts and bound numbers from its sheet
+  evidence.py storyline_audit.py audit_evidence.py   {{dp:ID}} numbers with a source, storyline and decision audit
+  build_sources.py verify_sources.py   source workbook (-sources.xlsx), re-checking web sources
   deckkit.py render_deck.py validate_layout.py      code-first path (offline checks)
   drawio_export.py drive_folder.py snapshot_version.py   draw.io export, Drive folders, version snapshots
   scalar/         Scalar deck builders
@@ -728,6 +730,28 @@ written.
 
 Details: [`references/api-notes.md`](references/api-notes.md) §14b and
 [`references/validation.md`](references/validation.md).
+
+## Numbers with a source
+
+A deck someone will act on — a proposal, a price, a board decision — can tie
+every number to where it came from and have its argument checked, all
+opt-in through the spec:
+
+- **Data points.** `{{dp:ID}}` prints a number recorded with its source, a
+  verbatim excerpt and where in the source it is; a calculated number keeps
+  its formula. A `source_note` with `"source": "auto"` cites them, and a
+  number with no source prints "?" with a "data needed" sticker instead of a
+  guess.
+- **Storyline and decision audit.** A governing thought, 3–5 sections with
+  every slide under one, action titles, and an audit of the recommendation
+  (strongest alternative, failure threshold, base and stress case, decision
+  gates). `--dry-run --strict` fails a deck whose numbers or story drifted.
+- **A source workbook** (`build_sources.py`): one sheet per page, every
+  calculation as a live Excel formula, a sensitivity sheet for estimates; and
+  `verify_sources.py` re-opens web sources to find each excerpt again.
+
+Guide: [`references/evidence.md`](references/evidence.md) · worked example:
+`examples/evidence-demo.json`.
 
 ## Slide pattern catalog
 
@@ -785,6 +809,8 @@ declares no `CLOSING` role, so the same spec reports dozens of findings.
 | `slide-pattern-index.json` | 71 | One page per pattern — 52 are patterns, the rest are cover, section and divider pages †|
 | `cloud-architecture.json` | 6 | Cloud architecture figures †|
 | `b2b-account-review.json` | 13 | A worked account review built from all eight `b2b-sales` templates — cover, exec summary, both maps in their two-axis/MEDDPICC and structural forms, and their supporting pages |
+| `evidence-demo.json` | 6 | Numbers with a source, a storyline and a decision audit (fictional data); `build_sources.py` turns it into the source workbook |
+| `evidence-research-demo.json` | 13 | The same, researched like hire-your-mck's example: Japanese public data (white papers, chamber-of-commerce surveys, press releases) for a fictional company; every web excerpt re-checked |
 | `estimate-sample.json` | 2 sheets | Line-item estimate for the `spreadsheets` skill ‡|
 
 † Draws `cloud_icon*` / `cloud_zone` figures, so it needs the vendor icons

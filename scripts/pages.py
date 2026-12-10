@@ -311,7 +311,7 @@ class PageMixin:
                          text=text, size=size, color=color or self.P.text,
                          align="START", valign="TOP", font=font,
                          line_spacing=line_spacing, text_margin=margin,
-                         text_fit="none")
+                         text_fit="none", phrase_wrap=False)
         self.deck.requests.append({"createParagraphBullets": {
             "objectId": oid, "textRange": {"type": "ALL"},
             "bulletPreset": preset or self.BULLET_PRESETS[style]}})
@@ -330,27 +330,53 @@ class PageMixin:
     # ---- 4. Source-note line ----
 
     def source_note(self, x, y, w, source, *, notes=None, size=7.5,
-                    rule=True, prefix=None) -> float:
+                    rule=True, prefix=None, grow_up=False) -> float:
         """The source-note line and footnotes at the bottom of the page. Returns the bottom y.
 
         **Always place this on a slide that shows numbers.** Never show a
         figure you can't source. `notes` is a list of footnotes corresponding
         to a "*1" marker in the body text, shown above the source line.
         """
-        if not source or not str(source).strip():
+        has_source = bool(source and str(source).strip())
+        # Notes alone are allowed: a page whose numbers are all proposals or
+        # assumptions states their basis, and has no document to cite
+        if not has_source and not notes:
             raise ValueError(
                 t("source_note: source is empty (never show numbers without a source)"))
+        line_h = size * self._LINE * 1.2 / 72
+        rows = list(notes or []) + (
+            [f"{self._label('pages.source', prefix)}: {source}"] if has_source else [])
+        # A long citation wraps: count the lines it takes, not the rows
+        per_line = max(1.0, (w - self.TEXT_INSET_X * 2) * 72 / size)
+        lines = sum(max(1, -(-self._em(r) // per_line)) for r in rows)
+        if grow_up:
+            # `y` is where a one-line note would sit; the lines added above
+            # it push the rule up instead of into the footer
+            y -= (lines - 1) * line_h
         top = y
         if rule:
             self.shape(x, y, w, 0.01, kind="RECTANGLE",
                        fill=self.P.border, stroke=None)
             top = y + 0.01 + 0.04
-        line_h = size * self._LINE * 1.2 / 72
-        rows = list(notes or []) + [f"{self._label('pages.source', prefix)}: {source}"]
-        h = len(rows) * line_h + 0.06
+        h = lines * line_h + 0.06
         self.label(x, top, w, h, "\n".join(rows), size=size,
                    color=self.P.muted, line_spacing=120)
         return top + h
+
+    def data_needed(self, x, y, w=2.4, h=0.3, *, text=None, size=8) -> float:
+        """The sticker on a slide that still shows "?" for a number. Returns the bottom y.
+
+        A number with no source is never guessed: the slide prints "?"
+        (an evidence placeholder, ``references/evidence.md``) and carries
+        this sticker until the data arrives, so nobody mistakes the page
+        for a finished one. Remove the sticker with the last "?".
+        """
+        c = self.P.danger
+        self.shape(x, y, w, h, kind="RECTANGLE", fill=lighten(c, 0.9),
+                   stroke=c, stroke_weight=1.0,
+                   text=self._label("pages.data_needed", text), size=size,
+                   bold=True, color=c)
+        return y + h
 
     # ---- 5. Exhibit frame ----
 

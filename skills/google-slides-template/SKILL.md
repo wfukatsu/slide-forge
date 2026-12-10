@@ -64,7 +64,7 @@ for the named topic before opening a large range.
 | Canvas, flows, connectors (arrows join boxes: `node()` + `vlink` / `hlink` / `elbow`, never typed coordinates) | Relevant section of `references/diagrams.md` |
 | Dense architecture diagram | `drawio-diagrams` skill; then its routed `drawio.md` section |
 | Chart/table | Matching component in `references/charts.md` |
-| Numbers/charts that follow a spreadsheet | `references/sheets-link.md` (build the model before the spec) |
+| Numbers/charts that follow a spreadsheet | `references/sheets-link.md` (build the model before the spec); numbers that need a source, storyline, ghost deck, decision audit: `references/evidence.md` |
 | Business framework | Matching component in `references/patterns.md` |
 | Page skeleton/density; ELI5 reading level | Matching skeleton in `references/slide-patterns.md`; for a newcomer audience (`"readingLevel": "eli5"`), `references/eli5.md` |
 | Image generation/placement | Matching sections in `references/images.md` |
@@ -137,7 +137,7 @@ verified; do not guess role mappings from names alone.
 
 Write one spec against the selected `templates/<id>.json`: an action title on
 every content page, and a picture on it (diagram, chart, illustration, `aiImage`).
-Load only the routed reference for each figure family.
+Load only the routed reference for each figure family. A deck whose numbers or recommendation must be defended (proposal, price, board decision) also ties every number to a source and adds a storyline and decision audit: `references/evidence.md` (the same `--dry-run` audits it; deliver `build_sources.py`'s workbook with the deck).
 
 Validate before any API call:
 

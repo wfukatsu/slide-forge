@@ -23,12 +23,18 @@
    デッキの数値をスプレッドシートに追従させる場合（計画・シミュレーション）は、
    先にモデルを作る（`spreadsheets` スキル、`build_model.py`）。spec は
    `{{sheet:名前}}` と `sheetsChart` でそれを参照する（[sheets-link.md](sheets-link.ja.md)）。
+   デッキの数字や推奨を説明できる必要がある場合（提案・価格・取締役会や
+   ステアリングコミッティの判断）は、すべての数字を出典か計算に結びつけ、
+   ストーリーと反論チェックを加える（[evidence.md](evidence.ja.md)）。必要かどうかは
+   それを求めるスキルに書いてある。
 5. **検証** — API への書き込み前に、必ずオフラインの strict 検証を実行する。
 6. **生成** — 先に Drive フォルダを作り、生成して編集可能なソースをアップロードする。
    生成に失敗したら、その実行が作った不完全なデッキを削除する。
 7. **確認** — QA が選択されていれば `slide-qa` に従い、ローカルの QA ファイルを消す。
 8. **納品** — デッキが最終版になってから、任意の PPTX ・スプレッドシートのスキルを
-   実行する（デッキと連携する計画モデルは例外で、手順 4 で作成済み）。URL、ローカル成果物、QA の範囲と結果、後片付けを報告する。
+   実行する（デッキと連携する計画モデルは例外で、手順 4 で作成済み）。出典つきの
+   デッキは生成前に Web の出典を再確認し（`verify_sources.py`）、出典ワークブック
+   （`build_sources.py`）をデッキの隣に置いて納品する。URL、ローカル成果物、QA の範囲と結果、後片付けを報告する。
    `output: local` の場合、ジェネレーターが最後の実行で既に `.pptx` を書き出しているので、
    再度エクスポートせずそのパスを報告する。
 
@@ -66,6 +72,7 @@
 | Canvas・コネクタ | [diagrams.md](diagrams.ja.md)。合致するレシピがあるときだけ [diagram-cookbook.md](diagram-cookbook.ja.md) を足す |
 | グラフ・表 | [charts.md](charts.ja.md) の該当節 |
 | スプレッドシートと連携する数値・グラフ | [sheets-link.md](sheets-link.ja.md) |
+| 出典が必要な数字、ストーリー、ゴーストデッキ、反論チェック | [evidence.md](evidence.ja.md) |
 | ELI5・はじめての人向けのやさしいデッキ（`readingLevel: eli5`） | [eli5.md](eli5.ja.md) |
 | ビジネスフレームワーク | [patterns.md](patterns.ja.md) の該当節 |
 | ページの骨格 | [slide-patterns.md](slide-patterns.ja.md) の該当節 |

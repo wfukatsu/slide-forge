@@ -66,7 +66,7 @@ description: >-
 
 **7. ライフサイクル・測定・法務**（specialized-strategies, measurement, ethics-legal）。詳細モードでだけ読む。法務は確認を促すもので法的助言ではない。米国法中心なので、日本と EU は法務担当への確認を書く。組織上の障害が見えたら pricing-capability を読む。
 
-**8. 書く。** 冒頭は結論（価格または行動、対象、戦略、正当化する 1 つの数字）。前提は表にし、各行に確認済み／要確認と感度を付ける。スクリプトの表は Markdown のまま載せ、詳細モードでは入力 JSON を付録にする。スライドを求められたときだけ `references/slides.ja.md` を読み、作り始める前に AskUserQuestion で計算ロジックのスライドの有無・用途・出力先・分量を 1 回で確認する（`slide-templates/pricing` パックを使う）。
+**8. 書く。** 冒頭は結論（価格または行動、対象、戦略、正当化する 1 つの数字）。前提は表にし、各行に確認済み／要確認と感度を付ける。スクリプトの表は Markdown のまま載せ、詳細モードでは入力 JSON を付録にする。スライドを求められたときだけ `references/slides.ja.md` を読み、作り始める前に AskUserQuestion で計算ロジックのスライドの有無・用途・出力先・分量を 1 回で確認する（`slide-templates/pricing` パックを使う）。詳細モードのデッキでは、スクリプトの結果を spec のデータポイントにし（入力は出典ありか仮定値で `range` 付き、結果は `calc`）、`decisionAudit` を書いて `"requireDecisionAudit": true` にする。最も強い代案は次善の価格か構造、崩れる閾値は損益分岐の販売量変化である。`build_deck.py --dry-run` がすべての数字を検査し、`build_sources.py` が感度シートつきの出典ワークブックを作る（`references/evidence.md`）。
 
 ### 簡潔モードの形式
 
