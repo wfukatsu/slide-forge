@@ -37,9 +37,12 @@ brand color in a portable template.
 ## Density and text
 
 - Title: conclusion, not a topic label; no more than two lines.
-- Body: 12pt or larger where practical. This applies to the presentation
-  density; a `print` density variant (read-alone handout) may go down to
-  9–10pt body / 7.5pt source line.
+- Body: presentation decks, 12pt or larger where practical. Read-alone (`print`)
+  decks: 9–10pt body and a 7.5pt notes and source line are the norm; these are paper
+  sizes, read at arm's length (`references/consulting-format.md`).
+- Executive summary exception: on a read-alone deck the summary page is a list of
+  bold conclusions with sub-bullets (`summary: true`), up to 1,800 characters in
+  print. SCR boxes are not required.
 - Tables: roughly ten rows maximum; split rather than shrink.
 - When a template declares `$density` variants (see template-schema.md), size
   the two densities from this baseline: **print** ≈ 9–10pt table text, up to

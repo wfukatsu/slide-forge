@@ -26,6 +26,8 @@ Claude Code をこのコマンドの主ホストとする。`$ARGUMENTS` を起�
 | nexus-architect のレポート・UI モックの説明 | `nexus-report-slides` |
 | 登録テンプレート／マスターを使用 | `google-slides-template` |
 | コーポレートマスターなし | `google-slides` |
+| 読み物の分析資料・配布資料（マスターなし） | `google-slides` で `templates/consulting-16x9.json` と `references/consulting-format.ja.md` を使う |
+| ブランドのデザインシステム（色・書体・グラフの配色）の作成・検証・適用 | `design-system` |
 
 選択したスキルだけを最後まで読み、共通契約に従う。未選択の生成スキルは読み込まない。
 質問は未指定の分岐だけに限定し、QA（既定は実行）、必要な納品形式、密度

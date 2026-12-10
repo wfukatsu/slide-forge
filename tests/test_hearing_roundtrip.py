@@ -147,10 +147,10 @@ class DerivedSectionTest(unittest.TestCase):
 
     def test_followup_written_into_the_derived_table_lands_on_the_question(self) -> None:
         M.absorb_derived(self.doc, M.DERIVED_UNCONFIRMED,
-                         [["4.2-05", "（無視される）", "情シス部長", "訪問", "6/3", "深津"]])
+                         [["4.2-05", "（無視される）", "情シス部長", "訪問", "6/3", "高木"]])
         _, q = M.find_question(self.doc, "4.2-05")
         self.assertEqual({"target": "情シス部長", "means": "訪問",
-                          "due": "6/3", "owner": "深津"}, q["followup"])
+                          "due": "6/3", "owner": "高木"}, q["followup"])
 
 
 class CustomerRenderTest(unittest.TestCase):

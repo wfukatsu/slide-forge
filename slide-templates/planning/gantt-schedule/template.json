@@ -5,13 +5,31 @@
   "pack": "planning",
   "category": "schedule",
   "description": "期間 × 作業の線表で、並行して走る作業と節目（マイルストーン）を示す",
-  "answers": ["いつ・何が並行して走り、次の節目はいつか"],
+  "answers": [
+    "いつ・何が並行して走り、次の節目はいつか"
+  ],
   "inferenceLevel": "descriptive",
-  "compatibleLayouts": ["BLANK"],
+  "compatibleLayouts": [
+    "BLANK"
+  ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print",
   "slots": {
-    "title": {"type": "string", "required": true, "maxLength": 70},
-    "columns": {"type": "string[]", "required": true, "minItems": 3, "maxItems": 8, "maxLength": 8},
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 70
+    },
+    "columns": {
+      "type": "string[]",
+      "required": true,
+      "minItems": 3,
+      "maxItems": 8,
+      "maxLength": 8
+    },
     "tasks": {
       "type": "array",
       "required": true,
@@ -20,14 +38,44 @@
       "items": {
         "type": "tuple",
         "fields": [
-          {"type": "string", "maxLength": 16},
-          {"type": "number", "minimum": 0, "maximum": 8},
-          {"type": "number", "minimum": 0, "maximum": 8},
-          {"type": "string", "maxLength": 20}
+          {
+            "type": "string",
+            "maxLength": {
+              "$density": {
+                "print": 16,
+                "presentation": 16,
+                "consulting": 20
+              }
+            }
+          },
+          {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 8
+          },
+          {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 8
+          },
+          {
+            "type": "string",
+            "maxLength": {
+              "$density": {
+                "print": 20,
+                "presentation": 20,
+                "consulting": 26
+              }
+            }
+          }
         ]
       }
     },
-    "source": {"type": "string", "required": true, "maxLength": 160}
+    "source": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    }
   },
   "guardrails": [
     "開始・終了は列単位の小数（0 が最初の列の左端、列数が右端）。列数を超える値は生成時にエラーになる",
@@ -39,10 +87,50 @@
   "slide": {
     "layout": "BLANK",
     "figures": [
-      {"type": "governing_message", "x": 0.5, "y": 0.42, "w": 9.0, "text": {"$slot": "title"}},
-      {"type": "gantt", "x": 0.5, "y": 1.15, "w": 9.0, "h": 3.4,
-       "columns": {"$slot": "columns"}, "rows": {"$slot": "tasks"}},
-      {"type": "source_note", "x": 0.5, "y": 4.85, "w": 9.0, "source": {"$slot": "source"}}
+      {
+        "type": "governing_message",
+        "x": 0.5,
+        "y": 0.42,
+        "w": 9.0,
+        "text": {
+          "$slot": "title"
+        }
+      },
+      {
+        "type": "gantt",
+        "x": 0.5,
+        "y": 1.15,
+        "w": 9.0,
+        "h": {
+          "$density": {
+            "print": 3.4,
+            "presentation": 3.4,
+            "consulting": 3.5
+          }
+        },
+        "columns": {
+          "$slot": "columns"
+        },
+        "rows": {
+          "$slot": "tasks"
+        },
+        "size": {
+          "$density": {
+            "print": 10,
+            "presentation": 10,
+            "consulting": 9
+          }
+        }
+      },
+      {
+        "type": "source_note",
+        "x": 0.5,
+        "y": 4.85,
+        "w": 9.0,
+        "source": {
+          "$slot": "source"
+        }
+      }
     ]
   }
 }

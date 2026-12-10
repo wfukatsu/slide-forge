@@ -118,7 +118,12 @@ For multiple pages, bundle them into a single deck spec with
 ```
 
 Fix audit findings (overflow, overlap, wrapping) by **shortening the data
-side**. If you find yourself wanting to change the template or a primitive,
+side**. When the analysis states facts in numbers (volumes, costs, error
+rates), add `sources` and `dataPoints` to the assembled spec and write each
+number as `{{dp:ID}}` — the material the user supplied is the source; what
+nobody has measured yet is a placeholder, not a guess. When it ends in a
+recommendation, add the `storyline` and a `decisionAudit` too
+(`references/evidence.md`). If you find yourself wanting to change the template or a primitive,
 go to `analysis-template-creator`.
 
 ### 4. Generation and QA

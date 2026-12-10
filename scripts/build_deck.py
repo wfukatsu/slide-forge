@@ -31,13 +31,22 @@ import _auth  # noqa: E402
 import reading_level  # noqa: E402
 import visual_density  # noqa: E402
 import settings  # noqa: E402
+import design_system  # noqa: E402
 import list_templates  # noqa: E402
 from _i18n import t, register  # noqa: E402
 from _text import (  # noqa: E402
+    face_em,
     DEFAULT_FIT, DENSITIES, FIT_MODES, LINE_EM, PRINT_MIN_FONT_PT, TEXT_INSET_X,
-    Fit, describe_fit, fit_box, wrapped_lines)
+    em,
+    Fit, describe_fit, fit_box, min_table_row_h, wrapped_lines)
 
 register({
+    "Evidence and storyline advice ({n}; does not fail the build):":
+        "出典・ストーリーの助言（{n} 件。ビルドは止めません）:",
+    "Evidence and storyline audit found {n} findings (fails --strict):":
+        "出典・ストーリーの検査で {n} 件の指摘があります（--strict では失敗）:",
+    "evidence and storyline audit: no problems":
+        "出典・ストーリーの検査: 問題なし",
     "Visual-first audit found {n} findings — the deck tells where it should "
     "show (fails --strict; \"textOnly\" on a page, or \"visualFirst\": false "
     "for a text deck the user asked for):":
@@ -199,6 +208,12 @@ register({
         "重なります（下端 {bottom:.2f}in）。行数を減らすか複数枚に分けること",
     "slides[{i}]: failed to draw figures: {etype}: {e}":
         "slides[{i}]: 図の描画に失敗しました: {etype}: {e}",
+    "A shape runs into the master's {what} (from y={y:.2f}in; "
+    "bottom edge {bottom:.2f}in): \"{name}\"":
+        "図形がマスターの{what}（y={y:.2f}in から）に重なります"
+        "（下端 {bottom:.2f}in）: 「{name}」",
+    "logo": "ロゴ",
+    "footer": "フッター",
     "spec has no slides array": "spec に slides 配列がありません",
     "slides[{list}] ({n} slides){body}": "slides[{list}]（{n} 枚）{body}",
     "Text fitted to its box ({n}); --verbose to list them":
@@ -259,6 +274,8 @@ register({
     "lower the font size, or split the slide":
         "{where}: {slot} が枠に収まりません（{size:g}pt）。文を減らすか"
         "文字サイズを下げるか、スライドを分けてください",
+    "{where}: the title leaves \"{tail}\" alone on its last line. Reword it to fit one line or to break at a phrase":
+        "{where}: タイトルの最終行が「{tail}」だけになります。1 行に収めるか、句の切れ目で折り返すよう言い換えてください",
     "{slot}: text fitted to the slot ({detail})":
         "{slot}: テキストを枠に合わせました（{detail}）",
     "{where}: 'textFit' must be one of: {modes}":
@@ -266,6 +283,10 @@ register({
     "{where}: 'minFontSize' must be a positive number (pt)":
         "{where}: 'minFontSize' は正の数（pt）である必要があります",
     "Text fitted to its box ({n}):": "テキストを枠に合わせた箇所（{n} 件）:",
+    "slide templates rendered for another density ({ids}); render "
+    "them with --density consulting to fill this format's page":
+        "別の密度で描いたスライドテンプレートがあります（{ids}）。この形式のページを"
+        "埋めるには --density consulting で描いてください",
     "'density' must be one of: {densities}":
         "'density' は {densities} のいずれかです",
     "Reading-level audit (ELI5) found {n} findings:":
@@ -812,8 +833,10 @@ def print_pre_edit_revision(drive, presentation_id: str) -> None:
 
 
 def load_template(path: str) -> dict:
+    """Read a template and fold in its design system and format, if it names
+    any (scripts/design_system.py). An unbound template comes back as read."""
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        return design_system.compile_template(json.load(f))
 
 
 class TemplateDeck:
@@ -825,7 +848,7 @@ class TemplateDeck:
         self.slides = slides_service
         self.drive = drive_service
         self.presentation_id = presentation_id
-        self.template = template
+        self.template = design_system.compile_template(template)
         self.requests: list[dict] = []
         self.slide_ids: list[str] = []
         self._added: list[dict] = []
@@ -1208,6 +1231,14 @@ class TemplateDeck:
         resolved_key, layout = self.resolve_layout(layout_key)
         declared = declared_slots(layout)
         draw_specs = self._draw_specs(layout)
+        # A template whose "style.fonts" maps a language to a face sets the
+        # drawn title and body in it, so a Japanese deck on an Arial template
+        # keeps a face with Japanese glyphs
+        fonts = (self.template.get("style") or {}).get("fonts") or {}
+        face = fonts.get(getattr(self, "lang", None) or "") or fonts.get("default")
+        if face:
+            for slot in draw_specs.values():
+                slot["fontFamily"] = face
 
         if body is not None and bodies is not None:
             raise ValueError(t("body and bodies cannot be specified together"))
@@ -1611,8 +1642,15 @@ class TemplateDeck:
         size = cfg.get("fontSize", 7)
         color = cfg.get("color", "#666666")
         align = cfg.get("align", "END")
+        # "format" may show the total, as read-alone decks do: "{n} / {total}"
+        total = self.kept_slides + len(self._added) + cfg.get("startAt", 1) - 1
+        text = cfg.get("format", "{n}").format(n=number, total=total)
         right = geo["x"] + geo["w"]
-        w = max(geo["w"], 0.5)
+        # Widen toward the start so "100 / 117" stays on one line: the
+        # master's slot is often sized for "99". Half-width digits run about
+        # 0.6 em, and the text box keeps 0.1in of inset on each side
+        need = len(text) * size * 0.62 / 72 + 0.22
+        w = max(geo["w"], 0.5, round(need, 3))
         x = right - w if align == "END" else geo["x"]
         oid = self._next_id("pagenum")
         self.requests += [
@@ -1623,7 +1661,7 @@ class TemplateDeck:
              "transform": {"scaleX": 1, "scaleY": 1,
                            "translateX": _auth.inches(x),
                            "translateY": _auth.inches(geo["y"]), "unit": "EMU"}}}},
-            {"insertText": {"objectId": oid, "text": str(number)}},
+            {"insertText": {"objectId": oid, "text": text}},
             {"updateTextStyle": {"objectId": oid,
              "style": {"fontFamily": font,
                        "fontSize": {"magnitude": size, "unit": "PT"},
@@ -1877,6 +1915,8 @@ FIGURES: dict[str, tuple[str, list[str]]] = {
     # Native list paragraphs (createParagraphBullets), not "・" in the text
     "list":              ("bullet_list",       ["x", "y", "w", "items"]),
     "source_note":       ("source_note",       ["x", "y", "w", "source"]),
+    # The "?" sticker for a slide whose numbers still need data (evidence.py)
+    "data_needed":       ("data_needed",       ["x", "y"]),
     # exhibit_frame's return value (the inner area) can't be received from
     # JSON. Draw the frame, then draw the contents as a separate figure with
     # its inner coordinates matched by hand (roughly x+0.2 / header bottom +0.45)
@@ -1888,6 +1928,22 @@ FIGURES: dict[str, tuple[str, list[str]]] = {
                                                 "complication", "resolution"]),
     "storyline":         ("storyline",         ["x", "y", "w", "titles"]),
     "ghost":             ("ghost",             ["x", "y", "w", "h", "slides"]),
+    # The consulting format (consulting.py, references/consulting-format.md).
+    # tracker / sticker are usually set as slide keys and placed by the
+    # template's "chrome" block; as figures they go where you put them
+    "tracker":           ("tracker",           ["x", "y", "w", "text"]),
+    "sticker":           ("sticker",           ["x", "y", "text"]),
+    "chart_header":      ("chart_header",      ["x", "y", "w", "metric"]),
+    "badge":             ("badge",             ["x", "y", "text"]),
+    "delta_arrow":       ("delta_arrow",       ["x", "y1", "y2"]),
+    "heatmap":           ("heatmap",           ["x", "y", "w", "columns", "rows"]),
+    "table_bars":        ("table_bars",        ["x", "y", "w", "rows"]),
+    "bubble_matrix":     ("bubble_matrix",     ["x", "y", "w", "h", "columns",
+                                                "rows"]),
+    # Primitives for the annotation no part draws; every audit still measures them
+    "box":               ("note_box",          ["x", "y", "w", "h"]),
+    "text":              ("note_text",         ["x", "y", "w", "h", "text"]),
+    "rule":              ("note_rule",         ["x1", "y1", "x2", "y2"]),
     # Code samples (diagrams.py; monospace + syntax highlighting, no network needed)
     "code_block":   ("code_block",   ["x", "y", "w", "h", "code"]),
     # Images (images.py)
@@ -1900,17 +1956,6 @@ FIGURES: dict[str, tuple[str, list[str]]] = {
 
 # Types that call the API (i.e. cannot be run with --dry-run)
 NETWORK_FIGURES = {"image", "aiImage"}
-
-def min_table_row_h(size: float) -> float:
-    """The minimum height (in inches) a Slides table row actually takes.
-
-    Setting `minRowHeight` below this value doesn't shrink the row. This is
-    the text line height plus cell padding, calibrated to measurements (about
-    0.35in at size 9, 0.335in at size 8, read off LARGE thumbnails of 12-row
-    tables). Use this as a lower bound when estimating height.
-    """
-    return max(0.28, size * 1.45 / 72 + 0.175)
-
 
 def _snake(key: str) -> str:
     out = []
@@ -1927,11 +1972,195 @@ def _figure_args(fig: dict) -> tuple[list, dict]:
     """Sort a figure block into (positional args, keyword args)."""
     _, order = FIGURES[fig["type"]]
     args = [fig[k] for k in order if k in fig]
-    # "group" steers draw_figures, not the figure function. Unknown keys are
-    # passed through as keyword arguments, so leaving it in raises TypeError
+    # "group" steers draw_figures and "evidence" names the data points a
+    # chart plots (evidence.py); neither is for the figure function. Unknown
+    # keys are passed through as keyword arguments, so leaving them in
+    # raises TypeError
     kwargs = {_snake(k): v for k, v in fig.items()
-              if k not in ("type", "group") and k not in order}
+              if k not in ("type", "group", "evidence") and k not in order
+              and not k.startswith("$")}
     return args, kwargs
+
+
+# ---------- Consulting chrome and label language ----------
+
+# Layout roles that carry content, and so the page furniture, by default
+_CHROME_ROLES = ("CONTENT", "TITLE_ONLY", "BLANK")
+
+
+def detect_lang(spec: dict) -> str | None:
+    """The label language a spec's own words are written in, or None.
+
+    Counts CJK characters against letters across titles and bodies. A deck
+    that is clearly English (under 5% CJK) gets "en", clearly Japanese
+    (over 30%) "ja"; anything in between stays undecided and the Canvas
+    default holds. Without this, an English deck printed "出典" and "示唆"
+    unless the author knew to write "lang".
+    """
+    cjk = latin = 0
+    for s in spec.get("slides", []):
+        if not isinstance(s, dict):
+            continue
+        parts = [s.get("title"), s.get("subtitle"), s.get("body")]
+        parts += list(s.get("bodies") or [])
+        for p in parts:
+            if not isinstance(p, str):
+                continue
+            for ch in p:
+                o = ord(ch)
+                if 0x3040 <= o <= 0x30FF or 0x4E00 <= o <= 0x9FFF \
+                        or 0xFF00 <= o <= 0xFFEF:
+                    cjk += 1
+                elif ch.isascii() and ch.isalpha():
+                    latin += 1
+    total = cjk + latin
+    if total < 12:
+        return None    # too few words to tell
+    share = cjk / total
+    if share < 0.05:
+        return "en"
+    if share > 0.30:
+        return "ja"
+    return None
+
+
+def apply_spec_defaults(spec: dict, template: dict) -> list[str]:
+    """Settle what a spec leaves to the template, once, for every path.
+
+    1. **Label language** — a spec without "lang" gets the language its
+       words are written in (`detect_lang`); a spec without "density" gets
+       the template's "style.density".
+    2. **Page furniture** — when the template has a "chrome" block
+       (references/consulting-format.md), each content slide gets the rule
+       under its title, plus its "tracker" and "sticker" keys, as figures
+       marked "$chrome". Dry-run audits and the live build then measure and
+       draw the same objects. A slide opts out with "chrome": false.
+
+    Returns notes to print. Idempotent: a second call adds nothing.
+    """
+    notes: list[str] = []
+    template = design_system.compile_template(template)
+    # A template made for one density (the consulting template is read
+    # alone) sets it for a spec that does not say
+    tdensity = (template.get("style") or {}).get("density")
+    if tdensity and not spec.get("density"):
+        spec["density"] = tdensity
+    tlimit = (template.get("style") or {}).get("charLimit")
+    if tlimit and not spec.get("charLimit"):
+        spec["charLimit"] = tlimit
+    if not spec.get("lang"):
+        lang = detect_lang(spec)
+        if lang:
+            spec["lang"] = lang
+            notes.append(t("label language: {lang} (detected from the "
+                           "spec's text; set \"lang\" to override)", lang=lang))
+    notes += _adapt_slide_templates(spec, template)
+    chrome = template.get("chrome")
+    if not chrome:
+        # Without a chrome block the keys still draw, at the default spots
+        if not any(isinstance(s, dict) and (s.get("tracker") or s.get("sticker"))
+                   for s in spec.get("slides", [])):
+            return notes
+        chrome = {}
+    roles = template.get("roles", {})
+    on = set(chrome.get("roles") or _CHROME_ROLES)
+    names = {roles.get(r, r) for r in on}
+    for s in spec.get("slides", []):
+        if not isinstance(s, dict) or s.get("chrome") is False:
+            continue
+        figs = s.get("figures")
+        if isinstance(figs, list) and any(
+                isinstance(f, dict) and f.get("$chrome") for f in figs):
+            continue
+        layout = s.get("layout", "")
+        is_content = layout in on or layout in names
+        tracker = s.get("tracker")
+        sticker = s.get("sticker")
+        if not (tracker or sticker or (is_content and template.get("chrome"))):
+            continue
+        add = []
+        tr = chrome.get("tracker") or {"x": 0.5, "y": 0.18, "w": 7.0, "size": 9}
+        st = chrome.get("sticker") or {"x": 9.5, "y": 0.2, "size": 8}
+        ru = chrome.get("rule")
+        if tracker:
+            add.append({"type": "tracker", "x": tr["x"], "y": tr["y"],
+                        "w": tr.get("w", 7.0), "text": tracker,
+                        "size": tr.get("size", 9), "$chrome": True,
+                        **({"color": tr["color"]} if tr.get("color") else {})})
+        if sticker:
+            add.append({"type": "sticker", "x": st["x"], "y": st["y"],
+                        "text": sticker, "size": st.get("size", 8),
+                        "$chrome": True})
+        if ru and is_content and s.get("rule", True) is not False:
+            x0 = ru.get("x", 0.5)
+            add.append({"type": "rule", "x1": x0, "y1": ru["y"],
+                        "x2": x0 + ru.get("w", 9.0), "y2": ru["y"],
+                        "color": ru.get("color", "primary"),
+                        "weight": ru.get("weight", 1.0), "$chrome": True})
+        if add:
+            s["figures"] = add + (figs if isinstance(figs, list) else [])
+    return notes
+
+
+def _adapt_slide_templates(spec: dict, template: dict) -> list[str]:
+    """Turn slide-template pages into the format's pages (formats/*.json).
+
+    A page rendered from slide-templates/ draws its own title on a BLANK
+    layout (`governing_message`) and lays its figures out below it. When the
+    format asks for it ("slideTemplates": {"adapt": true}), the title moves
+    into the layout's title slot, so the furniture (tracker, rule, page
+    number) is drawn as on any content page, and every figure moves from the
+    template's band ("from") into the format's exhibit area ("to"), heights
+    scaled to match. The source line goes to "sourceY" without its rule.
+    Pages marked "$adapted" are left alone, so this runs once.
+    """
+    cfg = template.get("slideTemplates") or {}
+    if not cfg.get("adapt"):
+        return []
+    (a0, a1), (b0, b1) = cfg.get("from", (1.0, 4.8)), cfg.get("to", (1.36, 4.86))
+    k = (b1 - b0) / (a1 - a0)
+    source_y = cfg.get("sourceY", b1 + 0.1)
+    other_density = set()
+    for s in spec.get("slides", []):
+        if not isinstance(s, dict) or s.get("$adapted") or s.get("layout") != "BLANK":
+            continue
+        figs = s.get("figures") or []
+        title = next((f for f in figs if isinstance(f, dict)
+                      and f.get("type") == "governing_message"), None)
+        if title is None:
+            continue
+        origin = s.get("$slideTemplate") or {}
+        if origin.get("density") not in (None, "consulting"):
+            other_density.add(origin.get("id"))
+        moved = []
+        for f in figs:
+            if f is title:
+                continue
+            f = dict(f)
+            if f.get("type") == "source_note":
+                # A note the template lifted to make room for more lines keeps
+                # its lift; a one-line note goes to the format's source line
+                y0 = f.get("y")
+                lifted = isinstance(y0, (int, float)) and y0 < a1 - 0.05
+                f["y"] = (min(source_y, round(b0 + (max(y0, a0) - a0) * k, 3))
+                          if lifted else source_y)
+                f["rule"] = False
+                f["w"] = min(f.get("w", 7.9), 7.9)   # clear of the page number
+            elif isinstance(f.get("y"), (int, float)):
+                f["y"] = round(b0 + (max(f["y"], a0) - a0) * k, 3)
+                for key in ("h", "rowH", "row_h"):
+                    if isinstance(f.get(key), (int, float)):
+                        f[key] = round(f[key] * k, 3)
+            moved.append(f)
+        s["layout"] = "TITLE_ONLY"
+        s.setdefault("title", title.get("text", ""))
+        s["figures"] = moved
+        s["$adapted"] = True
+    if other_density:
+        return [t("slide templates rendered for another density ({ids}); render "
+                  "them with --density consulting to fill this format's page",
+                  ids=", ".join(sorted(map(str, other_density))[:6]))]
+    return []
 
 
 def _check_text_margin(value, where: str) -> list[str]:
@@ -2195,7 +2424,7 @@ class DryRunDeck(_StubDeck):
 
     def __init__(self, template: dict | None = None):
         super().__init__()
-        self.template = template or {}
+        self.template = design_system.compile_template(template or {})
         self._n = 0
         self._counter = 0
 
@@ -2303,7 +2532,7 @@ def audit_figures(template: dict, spec: dict,
             out.append(t("slides[{i}]: failed to draw figures: {etype}: {e}",
                          i=i, etype=type(e).__name__, e=e))
             continue
-        for msg in canvas.audit_all():
+        for msg in canvas.audit_all() + audit_master_marks(canvas, template, s.get("layout")):
             out.append(f"slides[{i}]: {msg}")
         if notes is not None:
             notes += [f"slides[{i}]: {msg}" for msg in canvas.fit_notes]
@@ -2412,6 +2641,9 @@ def audit_body_fit(template: dict, spec: dict,
     this **estimates on the low side** (biased toward missing a real overflow
     rather than raising a false positive).
     """
+    # Calibrated on the consulting format's content titles only: on other
+    # layouts (a master's cover, say) the planned size is not what Slides draws.
+    widow_roles = set((template.get("chrome") or {}).get("roles") or ())
     out = []
     defaults = spec.get("defaults", {})
     layouts = template.get("layouts", {})
@@ -2464,6 +2696,89 @@ def audit_body_fit(template: dict, spec: dict,
                 notes.append(f"{where}: " + t(
                     "{slot}: text fitted to the slot ({detail})",
                     slot=name, detail=detail))
+            if name == title_slot and isinstance(value, str) and \
+                    s.get("layout") in widow_roles:
+                tail = title_widow(layout, name, value, fit)
+                if tail:
+                    out.append(t(
+                        "{where}: the title leaves \"{tail}\" alone on its "
+                        "last line. Reword it to fit one line or to break at a "
+                        "phrase", where=where, tail=tail))
+    return out
+
+
+# What a title line holds, relative to the slot's inner width at the planned
+# size, measured with face_em() (real glyph widths). Calibrated on the
+# consulting templates at 19pt on a 33.35em slot: 33.41em in M PLUS 1p and
+# 33.27em in Noto Sans JP stayed on one line; 33.45em in Noto Sans JP and
+# 33.82em in M PLUS 1p wrapped. The margin is a few hundredths of an em, so a
+# title within ~0.1em of a full line can go either way: give it room.
+TITLE_LINE_EM = 1.0025
+
+
+def title_widow(layout: dict, name: str, text: str, fit) -> str | None:
+    """The last line of a wrapping title when it is only a character or two.
+
+    A title the reader takes in at a glance should not end on a stray "る" or
+    "い" on a line of its own. Returns that tail, or None.
+    """
+    draw = TemplateDeck._draw_specs(layout).get(name)
+    geo = draw or (layout.get("elements") or {}).get(_slot_key(name))
+    if not geo or not geo.get("w") or "\n" in text:
+        return None
+    per = (geo["w"] - 2 * fit.inset) * 72.0 / fit.size * TITLE_LINE_EM
+    face = ((layout.get("textStyles") or {}).get(name.lower()) or {}).get("fontFamily")
+    if per <= 0 or face_em(text, face) <= per:
+        return None
+    # Walk to the start of the last line, breaking where Slides would
+    line, start = 0.0, 0
+    for k, ch in enumerate(text):
+        w = face_em(ch, face)
+        if line + w > per:
+            start, line = k, 0.0
+        line += w
+    # Slides keeps a Latin word whole: a break inside one moves it all down
+    while 0 < start and text[start - 1].isascii() and text[start - 1].isalnum() \
+            and text[start].isascii() and text[start].isalnum():
+        start -= 1
+    tail = text[start:].strip()
+    return tail if tail and em(tail) <= 2.0 else None
+
+
+def audit_master_marks(canvas, template: dict, layout_key: str | None) -> list[str]:
+    """Report drawn shapes that run into the logo or footer the master prints.
+
+    The table check in validate_figures only knows a table's height; a source
+    line that grows to two lines, or any figure placed low, is only known once
+    drawn. This compares every drawn rectangle with the master's decorations.
+    A layout that draws its own logo hides the master's shapes (cover,
+    closing), so nothing is checked there.
+    """
+    if not template:
+        return []
+    marks = [d for d in template.get("masterDecorations") or []
+             if all(isinstance(d.get(k), (int, float)) for k in ("x", "y", "w", "h"))]
+    if not marks:
+        return []
+    layout = (template.get("layouts") or {}).get(
+        (template.get("roles") or {}).get(layout_key, layout_key), {})
+    if any(d.get("type") == "image" for d in layout.get("decorations") or []):
+        return []
+    out = []
+    for oid, (x, y, w, h, kind) in canvas.rects.items():
+        info = canvas.texts.get(oid) or {}
+        # A text box runs past the last line it holds (inset, line gap): give
+        # unfilled text that much room; anything filled must stay clear
+        slack = 0.02 if (not info or info.get("fill")) else 0.08
+        for d in marks:
+            if (x < d["x"] + d["w"] - slack and x + w > d["x"] + slack
+                    and y < d["y"] + d["h"] - slack and y + h > d["y"] + slack):
+                name = str(canvas.texts.get(oid, {}).get("text", kind)).replace("\n", " ")
+                out.append(t("A shape runs into the master's {what} (from y={y:.2f}in; "
+                             "bottom edge {bottom:.2f}in): \"{name}\"",
+                             what=t("logo") if d.get("type") == "image" else t("footer"),
+                             y=d["y"], bottom=y + h, name=name[:24]))
+                break
     return out
 
 
@@ -2735,7 +3050,7 @@ def build_from_spec(
         draw_figures(canvas, figs, group=_group_mode(spec, s))
         for msg in canvas.fit_notes:
             print(f"  fit: {where}: {msg}")
-        for msg in canvas.audit_all():
+        for msg in canvas.audit_all() + audit_master_marks(canvas, deck.template, s.get("layout")):
             warnings.append(f"slides[{i}] ({s.get('title') or s['layout']}): {msg}")
         if selected_indices is not None:
             deck.requests.append({"deleteObject": {
@@ -2838,6 +3153,7 @@ def main() -> int:
     # Slides that name a slide template become real slides before anything
     # counts, validates or draws them.
     tpl_notes, tpl_problems = expand_slide_templates(spec)
+    tpl_notes += apply_spec_defaults(spec, template)
     for msg in tpl_notes:
         print(f"  {msg}")
     if tpl_problems:
@@ -2875,6 +3191,27 @@ def main() -> int:
                     n=len(bound_values)))
         spec, bound_templates = sheets_link.substitute(
             spec, bound_values, plain=lambda s: parse_inline(s)[0])
+
+    # Numbers tied to their sources and a storyline that holds together
+    # (evidence.py, storyline_audit.py, references/evidence.md). Both read
+    # the spec as written — its {{dp:ID}} tokens — so they run before the
+    # tokens are filled in. Both are opt-in: a spec without "dataPoints",
+    # "sources", "storyline" or "decisionAudit" passes through untouched.
+    import evidence
+    import storyline_audit
+    ev_problems = evidence.check_spec(spec) + storyline_audit.check_spec(spec)
+    if ev_problems:
+        print(t("The spec has problems:"), file=sys.stderr)
+        for msg in ev_problems:
+            print(f"  - {msg}", file=sys.stderr)
+        return 1
+    story_blocking: list[str] = []
+    story_advice: list[str] = []
+    for audit_module in (evidence, storyline_audit):
+        blocking, advice = audit_module.audit_split(spec)
+        story_blocking += blocking
+        story_advice += advice
+    spec = evidence.substitute(spec)
 
     selected_indices: list[int] | None = None
     if args.update_slides is not None:
@@ -2963,6 +3300,17 @@ def main() -> int:
                            n=len(visual_blocking)), file=sys.stderr)
             for msg in visual_blocking:
                 print(f"  - {msg}", file=sys.stderr)
+        if story_advice:
+            print("\n" + t("Evidence and storyline advice ({n}; does not "
+                           "fail the build):", n=len(story_advice)))
+            for msg in story_advice:
+                print(f"  - {msg}")
+        if story_blocking:
+            print("\n" + t("Evidence and storyline audit found {n} findings "
+                           "(fails --strict):", n=len(story_blocking)),
+                  file=sys.stderr)
+            for msg in story_blocking:
+                print(f"  - {msg}", file=sys.stderr)
         if findings:
             print("\n" + t("Figure audit found {n} findings (images excluded; "
                            "they need the real file):", n=len(findings)),
@@ -2980,8 +3328,11 @@ def main() -> int:
             for msg in plain_findings:
                 print(f"  - {msg}", file=sys.stderr)
             return 1 if args.strict else 0
-        if visual_blocking and args.strict:
+        if (visual_blocking or story_blocking) and args.strict:
             return 1
+        if evidence.enabled(spec) or isinstance(spec.get("storyline"), dict):
+            if not story_blocking:
+                print(t("evidence and storyline audit: no problems"))
         if reading_level.is_eli5(spec):
             print(t("reading-level audit (ELI5): no problems"))
         if any(s.get("figures") for s in spec["slides"]):

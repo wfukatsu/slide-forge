@@ -19,8 +19,13 @@ capability table below.
 ## Important
 
 - **Scope**: building decks WITHOUT a registered corporate master. Two paths, both on the shared engine in this repo:
-  - **Spec path** — `templates/blank-16x9.json` + `scripts/build_deck.py --spec deck.json` for typical text/figure decks
+  - **Spec path** — `templates/blank-16x9.json` + `scripts/build_deck.py --spec deck.json` for typical text/figure decks; read-alone analysis decks and handouts use `templates/consulting-16x9.json` (see `references/consulting-format.md`)
   - **Code-first path** — write the deck as a Python module (`deckkit.py`), validate coordinates offline, render with `scripts/render_deck.py`
+- **Look**: colours and fonts come from the template's design system
+  (`references/design-system.md`). For another brand's colours on a blank or
+  consulting deck, use the `design-system` skill to bind that design system
+  to a copy of the template. Do not write hex colours per figure when a role
+  (`primary`, `highlight`, `muted`, …) covers it.
 - **Routing**:
   - User has a template/master URL, or wants text flowed into an existing corporate layout → `google-slides-template` skill
   - Scalar company/product/use-case decks → `scalar-product-slides` skill
@@ -38,6 +43,7 @@ capability table below.
 | Task | Where |
 |------|-------|
 | Build from a JSON spec | `scripts/build_deck.py` + `templates/blank-16x9.json` |
+| Read-alone analysis deck or handout (no corporate master) | `scripts/build_deck.py` + `templates/consulting-16x9.json` + `references/consulting-format.md` |
 | Write a deck as Python | `scripts/deckkit.py` (+ `examples/pattern-gallery/deck.py`, `examples/scalardb-scalardl/deck.py` — grep these, never read one in full) |
 | Validate layout offline (no API) | `scripts/validate_layout.py` + `references/layout-contract.md` |
 | Render a Python deck | `scripts/render_deck.py` |
@@ -116,7 +122,7 @@ Also settle with the user (1–2 questions max): audience and purpose, approxima
 
 ### Spec path
 
-Write `deck.json` against `templates/blank-16x9.json`. All figure capabilities are available from the spec: diagrams (`diagrams.py` Canvas), charts/tables (`charts.py`), shape-drawn pictograms and metaphor figures (`illustrations.py`), business-framework figures (`patterns.py`), page scaffolding and analysis figures (`pages.py`), Scalar pictograms (`icons.py`), cloud icons (`cloud_icons.py`), AI images (`images.py`). See `references/template-schema.md` for the spec format and each module's reference for its parts.
+Write `deck.json` against `templates/blank-16x9.json`, or against `templates/consulting-16x9.json` for a read-alone analysis deck or handout (`references/consulting-format.md`). `lang` is detected from the spec's text when absent (en under 5% CJK, ja over 30%); dry-run prints the result. All figure capabilities are available from the spec: diagrams (`diagrams.py` Canvas), charts/tables (`charts.py`), shape-drawn pictograms and metaphor figures (`illustrations.py`), business-framework figures (`patterns.py`), page scaffolding and analysis figures (`pages.py`), Scalar pictograms (`icons.py`), cloud icons (`cloud_icons.py`), AI images (`images.py`). See `references/template-schema.md` for the spec format and each module's reference for its parts.
 
 ### Code-first path
 
@@ -141,7 +147,7 @@ Contract rules (footer safe area, title height, connector attachment) are in `re
 - **Action titles**: every content slide title is a conclusion sentence, not a label
 - **Show before you tell**: pick each page's figure from the content's shape (`references/slide-patterns.md` "Show Before You Tell") — parallel items → `cards` with `icons`, narrowing → `funnel`, steps → `flow`, numbers → a chart. Tables only for comparing 3+ attributes; detail goes to the speaker notes. `--strict` fails a content page with no picture; mark an approved text page with `"textOnly": "<reason>"`
 - **Connectors attach to shapes**, never drawn as free coordinates — the API does not validate line endpoints, so a detached arrow is invisible until QA
-- Body >= 12pt, title >= 20pt; WCAG AA contrast (4.5:1); max ~6 bullets, 1 slide = 1 message; 60-30-10 color rule
+- Presented decks: body >= 12pt, title >= 20pt; WCAG AA contrast (4.5:1); max ~6 bullets, 1 slide = 1 message; 60-30-10 color rule. Read-alone (`print`) decks: body 9–10pt, notes 7.5pt, two-level bullets, one hue plus one accent, numbered notes and a `Source:` line (`references/consulting-format.md`)
 - Do not guess cloud icon names — search with `scripts/cloud_icons.py --search <term>`; recoloring/rotating/flipping vendor icons is prohibited by their license terms
 - Per-slide guidance: load only the matching Composer and slide-pattern sections.
 
@@ -149,7 +155,7 @@ Contract rules (footer safe area, title height, connector attachment) are in `re
 
 ## Phase 3: Validate (before any API call)
 
-Spec path:
+Spec path (for a read-alone analysis deck or handout, `--template templates/consulting-16x9.json` instead; see `references/consulting-format.md`):
 
 ```bash
 .venv/bin/python scripts/build_deck.py --template templates/blank-16x9.json \
@@ -158,6 +164,11 @@ Spec path:
 
 A clean run prints a three-line summary; add `--verbose` only when you need
 the per-slide layout list or the full list of fitted text.
+
+A deck whose numbers or recommendation must be defended adds `sources`,
+`dataPoints`, `storyline` and, for a decision, `decisionAudit` to the spec;
+the same dry-run audits them (`references/evidence.md`). A code-first deck
+keeps them in an outline ledger checked with `scripts/audit_evidence.py`.
 
 Code-first path:
 
@@ -175,7 +186,7 @@ run prints nothing. Drop it only when you need to see what was auto-fitted.
 
 ## Phase 4: Generate
 
-Spec path:
+Spec path (for a read-alone analysis deck or handout, `--template templates/consulting-16x9.json` instead; see `references/consulting-format.md`):
 
 ```bash
 .venv/bin/python scripts/build_deck.py --template templates/blank-16x9.json \

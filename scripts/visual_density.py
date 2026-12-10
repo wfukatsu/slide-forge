@@ -17,8 +17,15 @@ is **visual-first by default**: every content page carries a picture, and
 - a two-column "item / description" table — parallel items that read better
   as pictogram cards (``cards`` + ``icons``), ``icon_grid`` or ``icon_row``.
 
+A read-alone deck (``"density": "print"``) differs in two places, from
+the consulting decks it is modelled on (references/consulting-format.md):
+its summary pages -- a page marked ``"summary": true``, or a ``textOnly``
+page -- run to SUMMARY_LIMIT, because an executive summary there is a
+page of bold conclusions and sub-bullets; and a "Key insights" panel
+beside the chart is the norm, so the so_what advice below is not given.
+
 Advice only, never failing: implication boxes (``so_what``) on more than
-KICKER_SHARE of content pages. A spec with ``"visualFirst": false`` (a deck
+KICKER_SHARE of content pages of a deck that is presented. A spec with ``"visualFirst": false`` (a deck
 the user asked to be text) gets all of it as advice, and so does a page
 replaced in an existing deck (``--into``), whose layout was already approved.
 
@@ -37,6 +44,10 @@ from reading_level import _figure_strings, _lines, _plain  # noqa: E402
 # Visible words per content page, by spec "density". A deck without one is
 # held to the middle: most decks without a stated density are talks.
 CHAR_LIMIT = {"presentation": 150, "print": 320, None: 220}
+# A read-alone summary page (executive summary, one-page brief): bold
+# conclusions with sub-bullets at 9-10pt. The consulting decks studied ran
+# 1,500-1,800 characters on these pages
+SUMMARY_LIMIT = {"print": 1800}
 KICKER_SHARE = 0.2
 DESC_TABLE_MIN_ROWS = 3
 DESC_CELL_EM = 12
@@ -50,8 +61,15 @@ COMPARISON_TABLE_COLS = 3
 TEXT_FIGURES = frozenset({
     "lead_in", "so_what", "source_note", "governing_message", "cards",
     "table", "exec_summary", "ghost", "band", "exhibit_frame", "storyline",
-    "label", "text", "banner", "kv_rows", "checklist",
+    "label", "text", "banner", "kv_rows", "checklist", "data_needed",
+    # Page furniture and call-outs of the consulting format: they annotate
+    # a picture, they are not one
+    "tracker", "sticker", "chart_header", "badge", "box",
 })
+# Marks that carry no words and are no picture either
+NON_PICTURE = frozenset({"rule", "delta_arrow"})
+# Furniture read as a label, not prose: not counted toward the word limit
+_FURNITURE = frozenset({"source_note", "tracker", "sticker"})
 # Figures that are the deck's own map (summary, storyline, skeleton): a page
 # carrying one frames the deck, like a section divider, and is not counted
 DECK_MAP_FIGURES = frozenset({"exec_summary", "storyline", "ghost"})
@@ -115,7 +133,7 @@ def is_picture(fig: dict) -> bool:
     kind = _kind(fig)
     if kind == "cards":
         return any(fig.get("icons") or [])
-    return bool(kind) and kind not in TEXT_FIGURES
+    return bool(kind) and kind not in TEXT_FIGURES and kind not in NON_PICTURE
 
 
 def page_width(slide: dict) -> float:
@@ -132,8 +150,11 @@ def page_width(slide: dict) -> float:
         total += sum(em(_plain(ln).strip()) for ln in _lines(body))
     # Labels inside a picture (axis ticks, calendar days, code) are part of
     # the picture, not prose to read
+    # A source note is reference matter, not prose to read: counting it would
+    # make the best-sourced page the wordiest
     for fig in slide.get("figures") or []:
-        if isinstance(fig, dict) and _kind(fig) in TEXT_FIGURES:
+        if isinstance(fig, dict) and _kind(fig) in TEXT_FIGURES \
+                and _kind(fig) not in _FURNITURE:
             total += sum(em(_plain(s).replace("\n", ""))
                          for s in _figure_strings(fig))
     return total
@@ -186,6 +207,10 @@ def audit_split(spec: dict) -> tuple[list[str], list[str]]:
     advice: list[str] = []
     density = spec.get("density")
     limit = CHAR_LIMIT.get(density, CHAR_LIMIT[None])
+    # A format can set its own cap: the consulting page is set at 9pt, not
+    # print's ~11pt, so the same area reads (11/9)^2 ~ 1.5x the words
+    if isinstance(spec.get("charLimit"), (int, float)):
+        limit = spec["charLimit"]
     content = 0
     kickers = 0
     bare: list[tuple[int, str]] = []
@@ -196,19 +221,25 @@ def audit_split(spec: dict) -> tuple[list[str], list[str]]:
         if not isinstance(s, dict) or is_structural(s) or s.get("$template"):
             continue
         where = f"slides[{i}] ({s.get('title') or s.get('layout')})"
-        figs = [f for f in (s.get("figures") or []) if isinstance(f, dict)]
+        # Page furniture the template adds ("$chrome") is no content
+        figs = [f for f in (s.get("figures") or [])
+                if isinstance(f, dict) and not f.get("$chrome")]
         if not figs and not s.get("body") and not s.get("bodies"):
             continue
         content += 1
         if any(_kind(f) == "so_what" for f in figs):
             kickers += 1
         width = page_width(s)
-        if width > limit:
+        page_limit = limit
+        if density in SUMMARY_LIMIT and (s.get("summary") or
+                                         s.get("textOnly") is not None):
+            page_limit = SUMMARY_LIMIT[density]
+        if width > page_limit:
             wordy.append((i + 1, t(
                 "{where}: {width:g} characters of text on one page (limit "
                 "{limit} for {density}); move detail to the notes, or let a "
                 "figure carry it", where=where, width=round(width),
-                limit=limit, density=_density_name(density))))
+                limit=page_limit, density=_density_name(density))))
         reason = s.get("textOnly")
         # A deliberate text page (a definition, a sample of a text part) is
         # spared the picture and table rules, never the word limit
@@ -254,7 +285,7 @@ def audit_split(spec: dict) -> tuple[list[str], list[str]]:
             "icon_grid or icon_row", n=len(pages), pages=_pages(pages)))
     else:
         blocking += [m for _, m in tables]
-    if content >= 5 and kickers / content > KICKER_SHARE:
+    if density != "print" and content >= 5 and kickers / content > KICKER_SHARE:
         advice.append(t(
             "implication boxes (so_what) on {n} of {total} content pages "
             "(guideline ≤ {share:.0%}); keep them for implications the "

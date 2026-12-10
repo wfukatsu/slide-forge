@@ -1,0 +1,1672 @@
+{
+  "title": "出典つきデッキの実例: ミナト会計（架空）のAI記帳の出し方",
+  "lang": "ja",
+  "density": "print",
+  "plainNumbers": [
+    "1",
+    "5",
+    "20",
+    "21",
+    "100",
+    "101",
+    "300",
+    "301"
+  ],
+  "storyline": {
+    "mode": "full",
+    "governingThought": "AI記帳を全プランに標準で入れ、解約率とAI原価を四半期ごとに見て続けるかを決める",
+    "frame": [
+      "s-summary"
+    ],
+    "sections": [
+      {
+        "message": "中小企業でもAIの方針は急に広がったが、経理での活用はまだ遅れている",
+        "slides": [
+          "s-policy",
+          "s-usage"
+        ]
+      },
+      {
+        "message": "小さな事業者ほど経理を1人で抱え、ツールを使いこなす余力がない",
+        "slides": [
+          "s-oneperson",
+          "s-systems",
+          "s-shortage"
+        ]
+      },
+      {
+        "message": "大手は自律実行と有償化に向かい、最小の事業者への標準機能が空いている",
+        "slides": [
+          "s-competitors",
+          "s-options"
+        ]
+      },
+      {
+        "message": "解約が減れば原価を賄え、崩れる条件と判断の時期も先に決められる",
+        "slides": [
+          "s-economics",
+          "s-threshold",
+          "s-gates"
+        ]
+      }
+    ],
+    "requireDecisionAudit": true
+  },
+  "sources": [
+    {
+      "id": "wp26",
+      "title": "令和8年版 情報通信白書 第Ⅰ部 第2章 第1節",
+      "publisher": "総務省",
+      "url": "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/pdf/n1210000.pdf",
+      "accessed": "2026-12-10",
+      "published": "2026",
+      "tier": "T1"
+    },
+    {
+      "id": "wp26csv",
+      "title": "令和8年版 情報通信白書 図表Ⅰ-2-1-7 のデータ（CSV）",
+      "publisher": "総務省",
+      "url": "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/csv/f00033_01.csv",
+      "accessed": "2026-12-10",
+      "published": "2026-07",
+      "tier": "T1"
+    },
+    {
+      "id": "jc25web",
+      "title": "「中小企業におけるインボイス制度等に関する実態調査」結果について",
+      "publisher": "日本商工会議所・東京商工会議所",
+      "url": "https://www.jcci.or.jp/news/news/2025/0909140000.html",
+      "accessed": "2026-12-10",
+      "published": "2025-09",
+      "tier": "T2"
+    },
+    {
+      "id": "wp25",
+      "title": "令和7年版 情報通信白書（概要）",
+      "publisher": "総務省",
+      "url": "https://www.soumu.go.jp/main_content/001019264.pdf",
+      "accessed": "2026-12-10",
+      "published": "2025-07",
+      "tier": "T1"
+    },
+    {
+      "id": "jc26",
+      "title": "多様な人材の活躍等に関する調査 集計結果",
+      "publisher": "日本商工会議所・東京商工会議所",
+      "url": "https://www.jcci.or.jp/file/sangyo2/202609/20260915survey_result_1.pdf",
+      "accessed": "2026-12-10",
+      "published": "2026-09",
+      "tier": "T2"
+    },
+    {
+      "id": "jc25",
+      "title": "中小企業におけるインボイス制度等に関する実態調査",
+      "publisher": "日本商工会議所・東京商工会議所",
+      "url": "https://www.jcci.or.jp/file/sangyo1/202509/20250909_invoice_survey.pdf",
+      "accessed": "2026-12-10",
+      "published": "2025-09",
+      "tier": "T2"
+    },
+    {
+      "id": "freee",
+      "title": "「freee AIアシスタント」と「freee カスタムオーダー」の提供を開始",
+      "publisher": "freee株式会社 プレスリリース",
+      "url": "https://corp.freee.co.jp/news/20260616freee_AIassistant&customorder.html",
+      "accessed": "2026-12-10",
+      "published": "2026-06",
+      "tier": "T2"
+    },
+    {
+      "id": "freee2",
+      "title": "「freee顧問先管理 | AIエージェント」と「freee Agent Hub」を公開",
+      "publisher": "freee株式会社 プレスリリース",
+      "url": "https://corp.freee.co.jp/news/20260807freee_AIagent&fAH.html",
+      "accessed": "2026-12-10",
+      "published": "2026-08",
+      "tier": "T2"
+    },
+    {
+      "id": "mf",
+      "title": "『マネーフォワード AI Cowork』を2026年7月より提供開始予定",
+      "publisher": "株式会社マネーフォワード プレスリリース",
+      "url": "https://corp.moneyforward.com/news/release/service/20260407-mf-press-1",
+      "accessed": "2026-12-10",
+      "published": "2026-04",
+      "tier": "T2"
+    },
+    {
+      "id": "mf2",
+      "title": "『マネーフォワード クラウド会計Plus』、「カスタム帳票作成エージェント」を提供開始",
+      "publisher": "株式会社マネーフォワード プレスリリース",
+      "url": "https://corp.moneyforward.com/news/release/service/20260427-mf-press-1",
+      "accessed": "2026-12-10",
+      "published": "2026-04",
+      "tier": "T2"
+    },
+    {
+      "id": "crm",
+      "title": "顧客・解約データ 2026年度上期（架空）",
+      "publisher": "ミナト会計 経営企画",
+      "file": "research/customers-2026h1.xlsx",
+      "published": "2026-10",
+      "tier": "T1"
+    },
+    {
+      "id": "cost",
+      "title": "AI推論コスト試算（架空）",
+      "publisher": "ミナト会計 開発部",
+      "file": "research/ai-cost-estimate.xlsx",
+      "published": "2026-11",
+      "tier": "T1"
+    }
+  ],
+  "dataPoints": [
+    {
+      "id": "pol_sme_25",
+      "label": "生成AI活用方針あり（中小企業、2025年度）",
+      "value": 58.1,
+      "suffix": "%",
+      "sourceId": "wp26",
+      "excerpt": "中小企業で58.1%",
+      "locator": "第1節 1(1) 本文",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "pol_large_25",
+      "label": "生成AI活用方針あり（大企業、2025年度）",
+      "value": 74.0,
+      "suffix": "%",
+      "sourceId": "wp26",
+      "excerpt": "大企業で74.0%",
+      "locator": "第1節 1(1) 本文",
+      "display": "74.0%",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "pol_sme_24",
+      "label": "生成AI活用方針あり（中小企業、2024年度）",
+      "value": 34,
+      "display": "約34%",
+      "sourceId": "wp25",
+      "excerpt": "中小企業では約34%にとどまる",
+      "locator": "p.6 企業における生成AIの活用方針策定状況",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "pol_large_24",
+      "label": "生成AI活用方針あり（大企業、2024年度）",
+      "value": 56,
+      "display": "約56%",
+      "sourceId": "wp25",
+      "excerpt": "日本の大企業では約56%",
+      "locator": "p.6 企業における生成AIの活用方針策定状況",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "gap_24",
+      "label": "大企業との差（2024年度）",
+      "value": 22,
+      "display": "約22ポイント",
+      "calc": "{pol_large_24}-{pol_sme_24}"
+    },
+    {
+      "id": "gap_25",
+      "label": "大企業との差（2025年度）",
+      "value": 15.9,
+      "display": "15.9ポイント",
+      "calc": "{pol_large_25}-{pol_sme_25}"
+    },
+    {
+      "id": "minutes_ai",
+      "label": "議事録・メール作成補助：AI中心で活用",
+      "value": 11.3,
+      "suffix": "%",
+      "sourceId": "wp26csv",
+      "excerpt": "\"議事録・メール作成補助\",\"11.3\",\"24.7\",\"35.2\",\"17.5\",\"7.8\",\"3.4\"",
+      "locator": "CSV の行（列: AI中心 / 部署内 / 個人 / 未導入 / わからない / 該当なし）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "minutes_dept",
+      "label": "議事録・メール作成補助：部署内で活用",
+      "value": 24.7,
+      "suffix": "%",
+      "sourceId": "wp26csv",
+      "excerpt": "\"議事録・メール作成補助\",\"11.3\",\"24.7\",\"35.2\",\"17.5\",\"7.8\",\"3.4\"",
+      "locator": "CSV の行（列: AI中心 / 部署内 / 個人 / 未導入 / わからない / 該当なし）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "minutes_ind",
+      "label": "議事録・メール作成補助：個人で活用",
+      "value": 35.2,
+      "suffix": "%",
+      "sourceId": "wp26csv",
+      "excerpt": "\"議事録・メール作成補助\",\"11.3\",\"24.7\",\"35.2\",\"17.5\",\"7.8\",\"3.4\"",
+      "locator": "CSV の行（列: AI中心 / 部署内 / 個人 / 未導入 / わからない / 該当なし）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "minutes_use",
+      "label": "議事録・メール作成補助で生成AIを活用している割合",
+      "value": 71.2,
+      "display": "71.2%",
+      "calc": "{minutes_ai}+{minutes_dept}+{minutes_ind}"
+    },
+    {
+      "id": "sales_ai",
+      "label": "営業・販売：AI中心で活用",
+      "value": 9.5,
+      "suffix": "%",
+      "sourceId": "wp26csv",
+      "excerpt": "\"営業・販売\",\"9.5\",\"22.9\",\"27.2\",\"20.5\",\"14.9\",\"5.0\"",
+      "locator": "CSV の行（列: AI中心 / 部署内 / 個人 / 未導入 / わからない / 該当なし）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "sales_dept",
+      "label": "営業・販売：部署内で活用",
+      "value": 22.9,
+      "suffix": "%",
+      "sourceId": "wp26csv",
+      "excerpt": "\"営業・販売\",\"9.5\",\"22.9\",\"27.2\",\"20.5\",\"14.9\",\"5.0\"",
+      "locator": "CSV の行（列: AI中心 / 部署内 / 個人 / 未導入 / わからない / 該当なし）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "sales_ind",
+      "label": "営業・販売：個人で活用",
+      "value": 27.2,
+      "suffix": "%",
+      "sourceId": "wp26csv",
+      "excerpt": "\"営業・販売\",\"9.5\",\"22.9\",\"27.2\",\"20.5\",\"14.9\",\"5.0\"",
+      "locator": "CSV の行（列: AI中心 / 部署内 / 個人 / 未導入 / わからない / 該当なし）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "sales_use",
+      "label": "営業・販売で生成AIを活用している割合",
+      "value": 59.6,
+      "display": "59.6%",
+      "calc": "{sales_ai}+{sales_dept}+{sales_ind}"
+    },
+    {
+      "id": "help_ai",
+      "label": "社内ヘルプデスク：AI中心で活用",
+      "value": 11.9,
+      "suffix": "%",
+      "sourceId": "wp26csv",
+      "excerpt": "\"社内ヘルプデスク\",\"11.9\",\"20.7\",\"18.3\",\"28.8\",\"12.3\",\"8.0\"",
+      "locator": "CSV の行（列: AI中心 / 部署内 / 個人 / 未導入 / わからない / 該当なし）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "help_dept",
+      "label": "社内ヘルプデスク：部署内で活用",
+      "value": 20.7,
+      "suffix": "%",
+      "sourceId": "wp26csv",
+      "excerpt": "\"社内ヘルプデスク\",\"11.9\",\"20.7\",\"18.3\",\"28.8\",\"12.3\",\"8.0\"",
+      "locator": "CSV の行（列: AI中心 / 部署内 / 個人 / 未導入 / わからない / 該当なし）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "help_ind",
+      "label": "社内ヘルプデスク：個人で活用",
+      "value": 18.3,
+      "suffix": "%",
+      "sourceId": "wp26csv",
+      "excerpt": "\"社内ヘルプデスク\",\"11.9\",\"20.7\",\"18.3\",\"28.8\",\"12.3\",\"8.0\"",
+      "locator": "CSV の行（列: AI中心 / 部署内 / 個人 / 未導入 / わからない / 該当なし）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "help_use",
+      "label": "社内ヘルプデスクで生成AIを活用している割合",
+      "value": 50.9,
+      "display": "50.9%",
+      "calc": "{help_ai}+{help_dept}+{help_ind}"
+    },
+    {
+      "id": "hr_ai",
+      "label": "人事：AI中心で活用",
+      "value": 5.6,
+      "suffix": "%",
+      "sourceId": "wp26csv",
+      "excerpt": "\"人事\",\"5.6\",\"20.3\",\"15.1\",\"35.4\",\"19.7\",\"3.8\"",
+      "locator": "CSV の行（列: AI中心 / 部署内 / 個人 / 未導入 / わからない / 該当なし）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "hr_dept",
+      "label": "人事：部署内で活用",
+      "value": 20.3,
+      "suffix": "%",
+      "sourceId": "wp26csv",
+      "excerpt": "\"人事\",\"5.6\",\"20.3\",\"15.1\",\"35.4\",\"19.7\",\"3.8\"",
+      "locator": "CSV の行（列: AI中心 / 部署内 / 個人 / 未導入 / わからない / 該当なし）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "hr_ind",
+      "label": "人事：個人で活用",
+      "value": 15.1,
+      "suffix": "%",
+      "sourceId": "wp26csv",
+      "excerpt": "\"人事\",\"5.6\",\"20.3\",\"15.1\",\"35.4\",\"19.7\",\"3.8\"",
+      "locator": "CSV の行（列: AI中心 / 部署内 / 個人 / 未導入 / わからない / 該当なし）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "hr_use",
+      "label": "人事で生成AIを活用している割合",
+      "value": 41.0,
+      "display": "41.0%",
+      "calc": "{hr_ai}+{hr_dept}+{hr_ind}"
+    },
+    {
+      "id": "acc_ai",
+      "label": "経理・財務：AI中心で活用",
+      "value": 9.3,
+      "suffix": "%",
+      "sourceId": "wp26csv",
+      "excerpt": "\"経理・財務\",\"9.3\",\"19.5\",\"15.9\",\"30.8\",\"21.7\",\"2.8\"",
+      "locator": "CSV の行（列: AI中心 / 部署内 / 個人 / 未導入 / わからない / 該当なし）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "acc_dept",
+      "label": "経理・財務：部署内で活用",
+      "value": 19.5,
+      "suffix": "%",
+      "sourceId": "wp26csv",
+      "excerpt": "\"経理・財務\",\"9.3\",\"19.5\",\"15.9\",\"30.8\",\"21.7\",\"2.8\"",
+      "locator": "CSV の行（列: AI中心 / 部署内 / 個人 / 未導入 / わからない / 該当なし）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "acc_ind",
+      "label": "経理・財務：個人で活用",
+      "value": 15.9,
+      "suffix": "%",
+      "sourceId": "wp26csv",
+      "excerpt": "\"経理・財務\",\"9.3\",\"19.5\",\"15.9\",\"30.8\",\"21.7\",\"2.8\"",
+      "locator": "CSV の行（列: AI中心 / 部署内 / 個人 / 未導入 / わからない / 該当なし）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "acc_use",
+      "label": "経理・財務で生成AIを活用している割合",
+      "value": 44.7,
+      "display": "44.7%",
+      "calc": "{acc_ai}+{acc_dept}+{acc_ind}"
+    },
+    {
+      "id": "acc_none",
+      "label": "経理・財務：未導入",
+      "value": 30.8,
+      "suffix": "%",
+      "sourceId": "wp26csv",
+      "excerpt": "\"経理・財務\",\"9.3\",\"19.5\",\"15.9\",\"30.8\",\"21.7\",\"2.8\"",
+      "locator": "CSV の行（列: AI中心 / 部署内 / 個人 / 未導入 / わからない / 該当なし）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "one_person",
+      "label": "経理を1人で行う（売上1千万円以下）",
+      "value": 79.4,
+      "suffix": "%",
+      "sourceId": "jc25web",
+      "excerpt": "「売上高１千万円以下の事業者」の約８割（79.4％）が１人で経理事務を行っている",
+      "locator": "調査結果のポイント Ⅱ",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "kenmu",
+      "label": "代表者等が経理を兼務（売上1千万円以下）",
+      "value": 76.4,
+      "suffix": "%",
+      "sourceId": "jc25web",
+      "excerpt": "「売上高１千万円以下の事業者」の約８割(76.4％)が、代表者や営業担当者等が経理事務を兼務",
+      "locator": "2025年9月9日 調査結果のポイント Ⅱ",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "no_trial",
+      "label": "試算表を作成していない（売上1千万円以下）",
+      "value": 39.9,
+      "suffix": "%",
+      "sourceId": "jc25",
+      "excerpt": "「売上高１千万円以下の事業者」では 39.9%が試算表を作成していない",
+      "locator": "p.17 帳簿等作成業務の状況",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "sys_1",
+      "label": "会計・帳簿作成システムの導入率（売上1千万円以下）",
+      "value": 49.8,
+      "suffix": "%",
+      "sourceId": "jc25",
+      "excerpt": "49.8％",
+      "locator": "p.18 経理業務システムの導入状況（会計・帳簿作成システム）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "sys_2",
+      "label": "会計・帳簿作成システムの導入率（売上1千万円超〜5千万円以下）",
+      "value": 58.6,
+      "suffix": "%",
+      "sourceId": "jc25",
+      "excerpt": "58.6％",
+      "locator": "p.18 経理業務システムの導入状況（会計・帳簿作成システム）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "sys_3",
+      "label": "会計・帳簿作成システムの導入率（売上5千万円超〜1億円以下）",
+      "value": 67.9,
+      "suffix": "%",
+      "sourceId": "jc25",
+      "excerpt": "67.9％",
+      "locator": "p.18 経理業務システムの導入状況（会計・帳簿作成システム）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "sys_4",
+      "label": "会計・帳簿作成システムの導入率（売上1億円超）",
+      "value": 85.8,
+      "suffix": "%",
+      "sourceId": "jc25",
+      "excerpt": "85.8％",
+      "locator": "p.18 経理業務システムの導入状況（会計・帳簿作成システム）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "sys_none",
+      "label": "経理業務システムをいずれも導入していない（売上1千万円以下）",
+      "value": 48.3,
+      "suffix": "%",
+      "sourceId": "jc25",
+      "excerpt": "48.3％",
+      "locator": "p.18 いずれのシステムも導入していない事業者",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "dig_20",
+      "label": "デジタル・機械・AI等による省力化（dig_20）",
+      "value": 25.3,
+      "suffix": "%",
+      "sourceId": "jc26",
+      "excerpt": "従業員 数20人以下の企業では、取り組み割合は25.3％にとどまる",
+      "locator": "p.9 人手不足への対策（従業員規模別）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "dig_100",
+      "label": "デジタル・機械・AI等による省力化（dig_100）",
+      "value": 43.7,
+      "suffix": "%",
+      "sourceId": "jc26",
+      "excerpt": "43.7%",
+      "locator": "p.9 人手不足への対策（従業員規模別）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "dig_300",
+      "label": "デジタル・機械・AI等による省力化（dig_300）",
+      "value": 57.8,
+      "suffix": "%",
+      "sourceId": "jc26",
+      "excerpt": "57.8%",
+      "locator": "p.9 人手不足への対策（従業員規模別）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "dig_301",
+      "label": "デジタル・機械・AI等による省力化（dig_301）",
+      "value": 63.0,
+      "suffix": "%",
+      "sourceId": "jc26",
+      "excerpt": "63.0%",
+      "locator": "p.9 人手不足への対策（従業員規模別）",
+      "display": "63.0%",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "cut_20",
+      "label": "事業の縮小、見直し、外注化（cut_20）",
+      "value": 31.6,
+      "suffix": "%",
+      "sourceId": "jc26",
+      "excerpt": "「事業の縮小、見直し、外注化」は 20人以下の企業が約３割（31.6％）と顕著に高い",
+      "locator": "p.9 人手不足への対策（従業員規模別）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "cut_100",
+      "label": "事業の縮小、見直し、外注化（cut_100）",
+      "value": 16.9,
+      "suffix": "%",
+      "sourceId": "jc26",
+      "excerpt": "16.9%",
+      "locator": "p.9 人手不足への対策（従業員規模別）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "cut_300",
+      "label": "事業の縮小、見直し、外注化（cut_300）",
+      "value": 14.4,
+      "suffix": "%",
+      "sourceId": "jc26",
+      "excerpt": "14.4%",
+      "locator": "p.9 人手不足への対策（従業員規模別）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "cut_301",
+      "label": "事業の縮小、見直し、外注化（cut_301）",
+      "value": 17.8,
+      "suffix": "%",
+      "sourceId": "jc26",
+      "excerpt": "17.8%",
+      "locator": "p.9 人手不足への対策（従業員規模別）",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "freee_users",
+      "label": "freeeの有料課金ユーザー数",
+      "value": 71,
+      "suffix": "万超",
+      "sourceId": "freee",
+      "excerpt": "有料課金ユーザー数は、71万超（2026年3月末時点）",
+      "locator": "本文 1段落目",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "customers",
+      "label": "有料顧客数",
+      "value": 12000,
+      "suffix": "社",
+      "sourceId": "crm",
+      "excerpt": "有料顧客数 12,000社",
+      "locator": "サマリーシート",
+      "range": [
+        11000,
+        13000
+      ]
+    },
+    {
+      "id": "price",
+      "label": "平均月額",
+      "value": 3480,
+      "suffix": "円",
+      "sourceId": "crm",
+      "excerpt": "平均月額 3,480円",
+      "locator": "サマリーシート",
+      "range": [
+        3200,
+        3800
+      ]
+    },
+    {
+      "id": "churn_base",
+      "label": "年間解約率（現状）",
+      "value": 18,
+      "suffix": "%",
+      "sourceId": "crm",
+      "excerpt": "年間解約率 18%",
+      "locator": "解約分析シート",
+      "range": [
+        17,
+        19
+      ]
+    },
+    {
+      "id": "churn_ai",
+      "label": "年間解約率（AI記帳の標準提供後）",
+      "value": 13,
+      "suffix": "%",
+      "assumption": true,
+      "range": [
+        11,
+        16
+      ],
+      "basis": "解約理由の「入力が面倒」を半分減らせると置いた"
+    },
+    {
+      "id": "ai_cost",
+      "label": "AI原価（1社・月）",
+      "value": 100,
+      "suffix": "円",
+      "sourceId": "cost",
+      "excerpt": "1社あたり月100円（中央値）",
+      "locator": "試算シート",
+      "range": [
+        60,
+        250
+      ]
+    },
+    {
+      "id": "retained",
+      "label": "解約が減って守れる年間売上",
+      "value": 25056000,
+      "display": "約2,506万円",
+      "calc": "{customers}*({churn_base}-{churn_ai})/100*{price}*12",
+      "estimate": true,
+      "basis": "顧客数 × 解約率の改善 × 月額 × 12か月",
+      "assumptions": [
+        "守れる売上は初年度分だけを数え、翌年以降の継続分は含めない"
+      ]
+    },
+    {
+      "id": "ai_cost_year",
+      "label": "AI原価（年間）",
+      "value": 14400000,
+      "display": "約1,440万円",
+      "calc": "{customers}*{ai_cost}*12"
+    },
+    {
+      "id": "net",
+      "label": "純効果（年間）",
+      "value": 10656000,
+      "display": "約1,066万円",
+      "calc": "{retained}-{ai_cost_year}",
+      "estimate": true,
+      "basis": "守れる売上 − AI原価",
+      "assumptions": [
+        "守れる売上は初年度分だけを数える",
+        "AI原価は全顧客に同じ額かかる"
+      ]
+    },
+    {
+      "id": "breakeven",
+      "label": "損益分岐のAI原価（1社・月）",
+      "value": 174,
+      "display": "174円",
+      "calc": "({churn_base}-{churn_ai})/100*{price}",
+      "estimate": true,
+      "basis": "解約率の改善 × 月額",
+      "assumptions": [
+        "顧客1社あたりで見て、守れる売上とAI原価が釣り合う点を求める"
+      ]
+    },
+    {
+      "id": "min_drop",
+      "label": "原価100円で必要な解約率の改善",
+      "value": 2.874,
+      "display": "約2.9ポイント",
+      "calc": "{ai_cost}/{price}*100",
+      "estimate": true,
+      "basis": "AI原価 ÷ 月額",
+      "assumptions": [
+        "顧客1社あたりで見て、AI原価を解約の改善で賄うのに必要な幅を求める"
+      ]
+    },
+    {
+      "id": "cost_stress",
+      "label": "ストレス時のAI原価（1社・月）",
+      "value": 250,
+      "suffix": "円",
+      "choice": true,
+      "basis": "推論コスト試算の上限",
+      "range": [
+        200,
+        300
+      ]
+    },
+    {
+      "id": "net_stress",
+      "label": "AI原価が上限のときの純効果（年間）",
+      "value": -10944000,
+      "display": "約−1,094万円",
+      "calc": "{customers}*(({churn_base}-{churn_ai})/100*{price}-{cost_stress})*12",
+      "estimate": true,
+      "basis": "AI原価だけを試算の上限に置き換えた",
+      "assumptions": [
+        "AI原価以外は基本ケースと同じ"
+      ]
+    },
+    {
+      "id": "gate_churn",
+      "label": "切り替えを判断する解約率",
+      "value": 16,
+      "suffix": "%",
+      "choice": true,
+      "basis": "改善が2ポイント未満なら損益分岐に届かない"
+    },
+    {
+      "id": "gate_cost",
+      "label": "重い処理を有償に移すAI原価",
+      "value": 150,
+      "suffix": "円",
+      "choice": true,
+      "basis": "損益分岐の174円に余裕を残した"
+    },
+    {
+      "id": "gate_auto",
+      "label": "記帳の自動化率の下限",
+      "value": 50,
+      "suffix": "%",
+      "choice": true,
+      "basis": "半分を自動化できなければ「入力が面倒」の解約は減らない"
+    }
+  ],
+  "claims": [
+    {
+      "id": "freee_assist",
+      "sourceId": "freee",
+      "locator": "本文 1段落目",
+      "excerpt": "「freee AIアシスタント」および「freee カスタムオーダー」の提供を開始します",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "freee_agent_paid",
+      "sourceId": "freee2",
+      "locator": "本文 1段落目",
+      "excerpt": "9月15日より有償提供を開始します",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "mf_plus_paid",
+      "sourceId": "mf2",
+      "locator": "※1",
+      "excerpt": "『マネーフォワード クラウド会計Plus』の有料のオプションです",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "mf_plus_target",
+      "sourceId": "mf2",
+      "locator": "会計Plusについて",
+      "excerpt": "中堅企業・上場企業向けの会計ソフトです",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "mf_cowork_plan",
+      "sourceId": "mf",
+      "locator": "見出し",
+      "excerpt": "2026年7月より提供開始予定",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "mf_cowork_target",
+      "sourceId": "mf",
+      "locator": "概要",
+      "excerpt": "提供対象：『マネーフォワード クラウド』をご利用中のユーザー",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    }
+  ],
+  "decisionAudit": {
+    "constraints": [
+      "値上げはせず、AI原価は既存の粗利の範囲で賄う",
+      "顧客の会計データを学習に使わない契約のAI基盤に限る"
+    ],
+    "alternative": {
+      "option": "AI記帳を月額の有償オプションで出す",
+      "result": "単価は上がるが、経理を1人で抱える顧客は追加の判断と費用を避け、大手の有償機能とも正面から競う",
+      "whyRecommendationWins": "最小の事業者は自分で導入する余力がなく、標準で入っていることが使われる条件になる"
+    },
+    "failureThreshold": {
+      "input": "ai_cost",
+      "value": "1社月174円",
+      "effect": "守れる売上をAI原価が上回り、標準提供が赤字になる"
+    },
+    "cases": {
+      "base": "年約1,066万円の黒字",
+      "stress": "AI原価が月250円なら年約1,094万円の赤字",
+      "holdsInStress": false
+    },
+    "closeTheGap": "原価の上限を契約で固め、月150円を超えたら重い処理を有償側へ移す",
+    "gates": [
+      {
+        "metric": "年間解約率",
+        "threshold": "16%以上",
+        "when": "四半期ごと",
+        "action": "有償オプションに切り替える",
+        "slide": "s-gates"
+      },
+      {
+        "metric": "AI原価（1社・月）",
+        "threshold": "150円超",
+        "when": "毎月",
+        "action": "重い処理を有償側に移す",
+        "slide": "s-gates"
+      },
+      {
+        "metric": "記帳の自動化率",
+        "threshold": "50%未満",
+        "when": "四半期ごと",
+        "action": "対象の取引を絞って精度を上げる",
+        "slide": "s-gates"
+      }
+    ],
+    "findings": [
+      {
+        "text": "AI原価の幅が広く、試算の上限では赤字になる",
+        "triage": "body",
+        "slides": [
+          "s-threshold"
+        ]
+      },
+      {
+        "text": "税理士に記帳を任せている顧客では解約の改善が小さいかもしれない",
+        "triage": "drop",
+        "reason": "顧客ごとの記帳者のデータが社内になく、試行で測るまで判断を変えられない"
+      }
+    ]
+  },
+  "slides": [
+    {
+      "layout": "COVER",
+      "title": "ミナト会計（架空）のAI記帳をどう出すか"
+    },
+    {
+      "id": "s-summary",
+      "title": "AI記帳は全プランに標準で入れ、解約率と原価を四半期ごとに確かめる",
+      "figures": [
+        {
+          "type": "exec_summary",
+          "x": 0.5,
+          "y": 0.95,
+          "w": 9.0,
+          "h": 3.2,
+          "situation": "中小企業の生成AI活用方針は1年で{{dp:pol_sme_24}}から{{dp:pol_sme_25}}に広がった",
+          "complication": "小さな顧客は経理を1人で抱え（{{dp:one_person}}）、大手のAIは士業・中堅向けの有償機能に向かう",
+          "resolution": "AI記帳を全プランで標準提供し、解約の改善で原価を賄えるかを四半期ごとに確かめる",
+          "points": [
+            "経理・財務での生成AI活用は{{dp:acc_use}}で、まだ空いている",
+            "従業員20人以下はデジタル省力化より事業縮小を選ぶ（{{dp:dig_20}}対{{dp:cut_20}}）"
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-policy",
+      "title": "中小企業の生成AI活用方針は、1年で{{dp:pol_sme_24}}から{{dp:pol_sme_25}}に広がった",
+      "figures": [
+        {
+          "type": "vbars_grouped",
+          "x": 0.5,
+          "y": 1.15,
+          "w": 5.8,
+          "h": 3.3,
+          "categories": [
+            "2024年度",
+            "2025年度"
+          ],
+          "series": [
+            [
+              "大企業",
+              [
+                56,
+                74.0
+              ]
+            ],
+            [
+              "中小企業",
+              [
+                34,
+                58.1
+              ]
+            ]
+          ],
+          "unit": "%",
+          "evidence": [
+            "pol_large_24",
+            "pol_large_25",
+            "pol_sme_24",
+            "pol_sme_25"
+          ]
+        },
+        {
+          "type": "lead_in",
+          "x": 6.75,
+          "y": 1.15,
+          "w": 2.75,
+          "text": "大企業との差は{{dp:gap_24}}から{{dp:gap_25}}に縮んだ"
+        },
+        {
+          "type": "list",
+          "x": 6.75,
+          "y": 2.2,
+          "w": 2.75,
+          "items": [
+            "「積極的に活用」と「領域を限定して活用」の合計",
+            "2024年度は白書概要版の概数"
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-usage",
+      "title": "経理・財務で生成AIを使う割合は{{dp:acc_use}}で、議事録の{{dp:minutes_use}}に遠い",
+      "figures": [
+        {
+          "type": "hbars",
+          "x": 0.5,
+          "y": 1.2,
+          "w": 5.9,
+          "items": [
+            [
+              "議事録・メール作成補助",
+              71.2,
+              "{{dp:minutes_use}}"
+            ],
+            [
+              "営業・販売",
+              59.6,
+              "{{dp:sales_use}}"
+            ],
+            [
+              "社内ヘルプデスク",
+              50.9,
+              "{{dp:help_use}}"
+            ],
+            [
+              "経理・財務",
+              44.7,
+              "{{dp:acc_use}}"
+            ],
+            [
+              "人事",
+              41.0,
+              "{{dp:hr_use}}"
+            ]
+          ],
+          "max_value": 100,
+          "evidence": [
+            "minutes_use",
+            "sales_use",
+            "help_use",
+            "acc_use",
+            "hr_use"
+          ]
+        },
+        {
+          "type": "lead_in",
+          "x": 6.75,
+          "y": 1.2,
+          "w": 2.75,
+          "text": "経理・財務は{{dp:acc_none}}が「未導入」と答えた"
+        },
+        {
+          "type": "list",
+          "x": 6.75,
+          "y": 2.25,
+          "w": 2.75,
+          "items": [
+            "活用＝AI中心・部署内・個人のいずれかで使っている",
+            "全業務の中でも、経理はまだ使う企業が少ない側にある"
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-oneperson",
+      "title": "売上1千万円以下の事業者の{{dp:one_person}}は、経理を1人で回している",
+      "figures": [
+        {
+          "type": "metric",
+          "x": 0.5,
+          "y": 1.2,
+          "w": 2.85,
+          "h": 1.75,
+          "value": "{{dp:one_person}}",
+          "caption": "経理を1人で行う"
+        },
+        {
+          "type": "metric",
+          "x": 3.575,
+          "y": 1.2,
+          "w": 2.85,
+          "h": 1.75,
+          "value": "{{dp:kenmu}}",
+          "caption": "代表者や営業担当が兼務"
+        },
+        {
+          "type": "metric",
+          "x": 6.65,
+          "y": 1.2,
+          "w": 2.85,
+          "h": 1.75,
+          "value": "{{dp:no_trial}}",
+          "caption": "試算表を作っていない"
+        },
+        {
+          "type": "so_what",
+          "x": 0.5,
+          "y": 3.3,
+          "w": 9.0,
+          "h": 0.75,
+          "text": "経理に割ける時間も知識も乏しい。AIは「使いこなす道具」ではなく「代わりにやる機能」として届ける必要がある"
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-systems",
+      "title": "会計システムの導入率は、売上1千万円以下で{{dp:sys_1}}にとどまる",
+      "figures": [
+        {
+          "type": "vbars",
+          "x": 0.5,
+          "y": 1.15,
+          "w": 5.8,
+          "h": 3.3,
+          "items": [
+            [
+              "1千万円以下",
+              49.8,
+              "{{dp:sys_1}}"
+            ],
+            [
+              "5千万円以下",
+              58.6,
+              "{{dp:sys_2}}"
+            ],
+            [
+              "1億円以下",
+              67.9,
+              "{{dp:sys_3}}"
+            ],
+            [
+              "1億円超",
+              85.8,
+              "{{dp:sys_4}}"
+            ]
+          ],
+          "evidence": [
+            "sys_1",
+            "sys_2",
+            "sys_3",
+            "sys_4"
+          ]
+        },
+        {
+          "type": "lead_in",
+          "x": 6.75,
+          "y": 1.15,
+          "w": 2.75,
+          "text": "売上1千万円以下の{{dp:sys_none}}は、経理のシステムを何も入れていない"
+        },
+        {
+          "type": "list",
+          "x": 6.75,
+          "y": 2.25,
+          "w": 2.75,
+          "items": [
+            "売上規模は年商の区分",
+            "小さい層ほど導入の余地が大きい"
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-shortage",
+      "title": "従業員20人以下は、デジタル省力化（{{dp:dig_20}}）より事業縮小（{{dp:cut_20}}）を選ぶ",
+      "figures": [
+        {
+          "type": "vbars_grouped",
+          "x": 0.5,
+          "y": 1.15,
+          "w": 5.8,
+          "h": 3.3,
+          "categories": [
+            "20人以下",
+            "21〜100人",
+            "101〜300人",
+            "301人以上"
+          ],
+          "series": [
+            [
+              "デジタル・AI等で省力化",
+              [
+                25.3,
+                43.7,
+                57.8,
+                63.0
+              ]
+            ],
+            [
+              "事業の縮小・外注化",
+              [
+                31.6,
+                16.9,
+                14.4,
+                17.8
+              ]
+            ]
+          ],
+          "unit": "%",
+          "evidence": [
+            "dig_20",
+            "dig_100",
+            "dig_300",
+            "dig_301",
+            "cut_20",
+            "cut_100",
+            "cut_300",
+            "cut_301"
+          ]
+        },
+        {
+          "type": "lead_in",
+          "x": 6.75,
+          "y": 1.15,
+          "w": 2.75,
+          "text": "301人以上では{{dp:dig_301}}がデジタルで省力化している"
+        },
+        {
+          "type": "list",
+          "x": 6.75,
+          "y": 2.25,
+          "w": 2.75,
+          "items": [
+            "人手不足と答えた企業の対策（複数回答）",
+            "小さな会社ほど、自分で導入する余力がない"
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-competitors",
+      "title": "大手のAIは自律実行に向かい、有償の機能は士業と中堅企業から始まった",
+      "figures": [
+        {
+          "type": "table",
+          "x": 0.5,
+          "y": 1.1,
+          "w": 9.0,
+          "headers": [
+            "会社",
+            "時期",
+            "発表",
+            "主な対象"
+          ],
+          "rows": [
+            [
+              "freee",
+              "2026年6月",
+              "「AIアシスタント」提供開始",
+              "有料ユーザー{{dp:freee_users}}"
+            ],
+            [
+              "freee",
+              "2026年9月",
+              "顧問先管理のAIエージェント（有償）",
+              "税理士事務所"
+            ],
+            [
+              "マネーフォワード",
+              "2026年4月",
+              "帳票作成エージェント（有料）",
+              "中堅・上場企業"
+            ],
+            [
+              "マネーフォワード",
+              "2026年7月",
+              "「AI Cowork」（予定）",
+              "クラウド利用者"
+            ]
+          ],
+          "col_widths": [
+            1.8,
+            1.1,
+            3.7,
+            2.4
+          ],
+          "size": 9.5,
+          "evidence": [
+            "freee_users"
+          ]
+        },
+        {
+          "type": "so_what",
+          "x": 0.5,
+          "y": 3.35,
+          "w": 9.0,
+          "h": 0.7,
+          "text": "有償と明示した記帳・帳票のAIは士業と中堅向け。残る2つは料金を発表に書いていない"
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto",
+          "cite": [
+            "freee_assist",
+            "freee_agent_paid",
+            "mf_plus_paid",
+            "mf_plus_target",
+            "mf_cowork_plan",
+            "mf_cowork_target"
+          ]
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-options",
+      "title": "選択肢3つのうち、全プラン標準だけが顧客の実態と競合の空白に合う",
+      "figures": [
+        {
+          "type": "rating_matrix",
+          "x": 0.5,
+          "y": 1.15,
+          "w": 9.0,
+          "columns": [
+            "顧客が使いこなせる",
+            "大手と重ならない",
+            "収益への寄与",
+            "原価の読みやすさ"
+          ],
+          "rows": [
+            [
+              "全プランに標準で入れる",
+              [
+                4,
+                4,
+                3,
+                2
+              ]
+            ],
+            [
+              "有償オプションで出す",
+              [
+                2,
+                1,
+                3,
+                4
+              ]
+            ],
+            [
+              "今期は見送る",
+              [
+                1,
+                2,
+                1,
+                4
+              ]
+            ]
+          ],
+          "label_w": 2.6
+        },
+        {
+          "type": "lead_in",
+          "x": 0.5,
+          "y": 3.0,
+          "w": 9.0,
+          "text": "標準提供の弱みは原価の読みにくさ。次のページで、どこまでなら黒字かを確かめる"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-economics",
+      "title": "解約率が{{dp:churn_base}}から{{dp:churn_ai}}に下がれば、原価を引いても年{{dp:net}}が残る",
+      "figures": [
+        {
+          "type": "waterfall",
+          "x": 0.5,
+          "y": 1.15,
+          "w": 5.8,
+          "h": 2.9,
+          "items": [
+            [
+              "守れる売上",
+              2505.6,
+              "total"
+            ],
+            [
+              "AI原価",
+              -1440
+            ],
+            [
+              "純効果",
+              1065.6,
+              "total"
+            ]
+          ],
+          "unit": "万円",
+          "evidence": [
+            "retained",
+            "ai_cost_year",
+            "net"
+          ]
+        },
+        {
+          "type": "lead_in",
+          "x": 6.75,
+          "y": 1.15,
+          "w": 2.75,
+          "text": "解約率{{dp:churn_base}}→{{dp:churn_ai}}、顧客{{dp:customers}}、月額{{dp:price}}、原価は1社月{{dp:ai_cost}}"
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-threshold",
+      "title": "AI原価が1社月{{dp:breakeven}}を超えると、標準提供は赤字になる",
+      "figures": [
+        {
+          "type": "metric",
+          "x": 0.5,
+          "y": 1.2,
+          "w": 2.85,
+          "h": 1.75,
+          "value": "{{dp:breakeven}}",
+          "caption": "損益分岐のAI原価（1社・月）"
+        },
+        {
+          "type": "metric",
+          "x": 3.575,
+          "y": 1.2,
+          "w": 2.85,
+          "h": 1.75,
+          "value": "{{dp:min_drop}}",
+          "caption": "原価100円で必要な解約率の改善"
+        },
+        {
+          "type": "metric",
+          "x": 6.65,
+          "y": 1.2,
+          "w": 2.85,
+          "h": 1.75,
+          "value": "{{dp:net_stress}}",
+          "caption": "原価が月{{dp:cost_stress}}のときの年間効果"
+        },
+        {
+          "type": "lead_in",
+          "x": 0.5,
+          "y": 3.3,
+          "w": 9.0,
+          "text": "原価の上限を契約で固め、超えた処理は有償側へ移す仕組みを先に用意する"
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-gates",
+      "title": "3つの指標を四半期ごとに見て、標準のまま続けるかを決める",
+      "figures": [
+        {
+          "type": "cards",
+          "x": 0.5,
+          "y": 1.15,
+          "w": 9.0,
+          "h": 2.0,
+          "items": [
+            [
+              "年間解約率",
+              "{{dp:gate_churn}}以上なら有償オプションに切り替える"
+            ],
+            [
+              "AI原価（1社・月）",
+              "{{dp:gate_cost}}を超えたら重い処理を有償に移す"
+            ],
+            [
+              "記帳の自動化率",
+              "{{dp:gate_auto}}未満なら対象の取引を絞る"
+            ]
+          ],
+          "icons": [
+            "chart",
+            "coin",
+            "gear"
+          ]
+        },
+        {
+          "type": "lead_in",
+          "x": 0.5,
+          "y": 3.45,
+          "w": 9.0,
+          "text": "最初の判定は提供開始から半年後。それまでは全顧客に標準で提供する"
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "layout": "CLOSING"
+    }
+  ]
+}

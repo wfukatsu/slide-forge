@@ -80,6 +80,10 @@ extracted version on the slide**:
 .venv/bin/python scripts/drawio_export.py out/<account>.drawio --out out/<account>.png --scale 2
 ```
 
+Add `--design-system <name>` (the deck template's `designSystem`, e.g.
+`scalar-fy27`) so the graph takes the deck's colours
+(`references/design-system.md`); without it the graph keeps draw.io pastels.
+
 Extraction is done by `account_graph.extract()`. People/items that were
 dropped are printed to stdout, and their count must always be written into
 the template's `more` slot as "see the draw.io version for the other N."

@@ -21,7 +21,7 @@ intake → author (spec JSON or Python) → validate (offline, free) → generat
 - **マシンを用意する** — [動作要件](#動作要件) · [セットアップ](#セットアップ) · [Claude Code プラグインとしてのインストール](#claude-code-プラグインとしてのインストール) · [Codex での利用](#codex-での利用)
 - **デッキを作る** — [クイックスタート: テンプレート駆動](#クイックスタートテンプレート駆動) · [コードファースト](#クイックスタートコードファースト) · [スライドテンプレート](#クイックスタートスライドテンプレート) · [エンドツーエンドワークフロー](#エンドツーエンドワークフロー)
 - **何を作るか選ぶ** — [スキル](#スキル) · [スライドパターンカタログ](#スライドパターンカタログ) · [サンプル](#サンプル)
-- **挙動を知る** — [テキストの適合](#テキストの適合) · [リポジトリ構成](#リポジトリ構成) · [ライセンス](#ライセンス)
+- **挙動を知る** — [テキストの適合](#テキストの適合) · [出典のある数字](#出典のある数字) · [リポジトリ構成](#リポジトリ構成) · [ライセンス](#ライセンス)
 
 はじめての場合は [セットアップ](#セットアップ)から。
 [ガイド付きセットアップのプロンプト](#ガイド付きセットアップ--このプロンプトをコピーする)を
@@ -30,7 +30,7 @@ intake → author (spec JSON or Python) → validate (offline, free) → generat
 このファイルの外に 2 つの入口がある:
 [`references/commands.md`](references/commands.ja.md) は `/forge`・`/account`・
 `/visit` の 3 コマンド、[`references/README.md`](references/README.ja.md) は
-参照ドキュメント 48 本の索引である。
+参照ドキュメント 49 本の索引である。
 
 ## スキル
 
@@ -53,6 +53,7 @@ intake → author (spec JSON or Python) → validate (offline, free) → generat
 | スキル | 何をするか |
 |---|---|
 | `template-forge` | デザイン仕様 — ブランドカラー、フォント、ロゴ、フッター — から**新しいテンプレート（マスター）**を作成・登録する。Slides API はマスターを作れないため、ベースをコピーして再スタイルし、結果を `templates/<id>.json` に登録する。デザインプリセットを 3 つ同梱。 |
+| `design-system` | ブランドの**色・グラフの配色・書体**を DTCG のトークンファイルで 1 か所に持ち、テンプレート・スプレッドシートのグラフ・draw.io の図に適用する。コントラストと色覚の多様性での見分けやすさを検証し、テンプレートとのずれも確認する。 |
 | `slide-template-creator` | 意味づけされた入力スロット・作例・オフライン検証・カタログプレビューを備えた、再利用可能な**1 枚ものコンテンツテンプレート**を作成・登録する。`slide-templates/` 配下に置かれ、Slides のマスターからは独立している。 |
 | `current-state-analysis` | 提供された材料に**現状分析・課題特定のフレームワーク**を適用する: PEST、Five Forces、業務プロセスのペインポイント、ロジックツリー、KPI ツリー、なぜなぜ、フィッシュボーン、パレート、As-Is/To-Be ギャップ、インパクト×工数マトリクス。事実は図に、解釈は示唆に置き、出典は必須。 |
 | `pricing-strategy` | Nagle & Müller の価値ベースの方法で、根拠の数字が付いた価格の推奨を出す: セグメント別の経済的価値、価格変更の損益分岐、顧客規模別の価格構造、競合への対応、ギブ・ゲットの値引きポリシー。同梱の計算スクリプト（`scripts/pricing/`）は `pricing` テンプレートパック用のスロットデータも書き出す（計算ロジックのスライドは任意）。 |
@@ -454,7 +455,7 @@ AWS / Google Cloud / Azure のアイコンセットはベンダーの資産で�
 
 ### 5. スライドマスター（`copy` モードのテンプレート用）
 
-`scalar-fy27`（新規デッキの既定）、`scalar-2026`、`scalar-2026-boilerplate`、`corporate`、
+`scalar-technical`（新規デッキの既定）と `consulting-scalar-technical` は、リポジトリのレシピから組み立てる。`scripts/master_recipe.py build` がマスターを書き出し、自分の Drive に取り込み、2 つのテンプレートを登録する（`templates/masters/README.md`）。`scalar-fy27`、`scalar-2026`、`scalar-2026-boilerplate`、`corporate`、
 `aixdevops` は `generationMode: copy` のテンプレートで、生成は実在する Google Slides
 プレゼンテーションの複製として行われる。`templates/<id>.json` はそれを
 *指している*だけなので、フレッシュなクローンでは、マスターが自分の
@@ -618,6 +619,7 @@ Docs-editors ファイルのエクスポートを拒否する（`exportSizeLimit
 | `settings` | —（ローカル JSON の読み書きのみ） | — | — | — | — |
 | `nexus-report-slides` | ✔ | —（blank-16x9 は不要） | — | 構造図は mermaid（`mmdc`）、UI モックは Chrome | — |
 | `template-forge` | ✔ | コピーする場合はベースのマスター | — | — | — |
+| `design-system` | —（ローカルのファイルだけ。見本デッキの生成にだけ OAuth が必要） | — | — | — | — |
 | `slide-template-creator` | ✔（カタログ画像の生成時） | — | — | — | — |
 | `current-state-analysis` | ✔ | ✔ copy モードのテンプレートで必要 | — | — | — |
 | `pricing-strategy` | venv は常に、OAuth はスライド生成時のみ | — | — | — | — |
@@ -687,10 +689,15 @@ scripts/      共有エンジン — 1 つのインポート可能なパッケ�
   build_model.py  デッキと連携する計画モデル（入力・シナリオ・グラフ）
   sheets_link.py  {{sheet:名前}} のバインド数値と sheetsChart 図
   sync_deck.py    リンクグラフとバインド数値をシートからデッキへ反映
+  evidence.py storyline_audit.py audit_evidence.py   出典つきの {{dp:ID}} 数字、ストーリーと反論チェック
+  build_sources.py verify_sources.py   出典ワークブック（-sources.xlsx）、Web の出典の再確認
   deckkit.py render_deck.py validate_layout.py      コードファーストパス (オフライン検証)
   drawio_export.py drive_folder.py snapshot_version.py   draw.io 書き出し、Drive フォルダ、バージョンスナップショット
+  design_system.py render_snapshot.py   デザインシステム（作成・検証・適用・ずれ検出・書き出し）、オフラインのリクエストスナップショット
   scalar/         Scalar デッキビルダー
-templates/    登録済みマスター (scalar-fy27 = 新規デッキの既定, scalar-2026*, aixdevops, corporate) + blank-16x9 + themes/ + presets/ (template-forge のデザインプリセット)
+templates/    登録済みマスター (scalar-technical = 新規デッキの既定・recipes/ から組み立て, scalar-fy27, scalar-2026*, aixdevops, corporate) + blank-16x9 + themes/ + presets/ (template-forge のデザインプリセット)
+design-systems/  ブランドの色・グラフの配色・書体を DTCG トークンで持つ。テンプレートは "designSystem" で 1 つを指す (references/design-system.ja.md)
+formats/      資料の型 (consulting = 読む資料、presentation = 投影用)。テンプレートは "format" で 1 つを指す
   masters/        マスター .pptx をここに置いてインポートする (gitignored。同ディレクトリの README 参照)
   sales/ nurture/ marketing/   Markdown 様式: 段階記録とヒアリングシート、ナーチャリングトラックとセグメント、コンテンツブリーフとイベント計画 (各ディレクトリに README あり。スライドテンプレートではなく記入様式)
 slide-templates/ 再利用可能な 1 枚ものコンテンツテンプレート + レジストリ (15 パック 116 種、manifest.json)
@@ -728,6 +735,26 @@ Slides API では Slides 自身の「はみ出す場合はテキストを縮小�
 
 詳細は [`references/api-notes.ja.md`](references/api-notes.ja.md) §14b と
 [`references/validation.ja.md`](references/validation.ja.md)。
+
+## 出典のある数字
+
+人が判断に使うデッキ（提案・価格・取締役会の判断）は、すべての数字を出どころに
+結びつけ、話の筋を検査にかけられる。どれも spec で指定したときだけ働く。
+
+- **データポイント。** `{{dp:ID}}` は、出典・原文の引用・出典内の位置と一緒に
+  記録した数字を表示する。計算した数字は式を持つ。`"source": "auto"` の
+  `source_note` がそれらを出典として書き、出典のない数字は推測ではなく「?」と
+  「データ未確定」のシールになる。
+- **ストーリーと反論チェック。** 統括メッセージ、全スライドがどれかに属する
+  3〜5 章、アクションタイトル、推奨への反論チェック（最も強い代案・崩れる閾値・
+  ベースとストレス・判断ゲート）。数字や話がずれたデッキは `--dry-run --strict`
+  で失敗する。
+- **出典ワークブック**（`build_sources.py`）: ページごとのシート、生きた Excel
+  数式の計算、推計の感度シート。`verify_sources.py` は Web の出典を開き直して
+  引用を探し直す。
+
+手引き: [`references/evidence.md`](references/evidence.ja.md) · 実例:
+`examples/evidence-demo.json`。
 
 ## スライドパターンカタログ
 
@@ -787,6 +814,9 @@ business-plan、nexus、hearing、case-studies、proposal、marketing、partner�
 | `slide-pattern-index.json` | 71 | 1 パターン 1 ページの索引 — 52 枚がパターン、残りは表紙・章扉・区切り †|
 | `cloud-architecture.json` | 6 | クラウドアーキテクチャ図 †|
 | `b2b-account-review.json` | 13 | `b2b-sales` の 8 テンプレートすべてで組んだアカウントレビューの実例 — 表紙、エグゼクティブサマリー、2 軸/MEDDPICC 形式と構造形式の両マップ、それらを支えるページ |
+| `evidence-demo.json` | 6 | 出典のある数字・ストーリー・反論チェック（架空データ）。`build_sources.py` で出典ワークブックになる |
+| `evidence-research-demo.json` | 13 | 同じ仕組みで、hire-your-mck の作例のように調べて作った実例。架空の会社と日本の公開データ（白書・商工会議所の調査・プレスリリース）。Web の引用はすべて再確認済み |
+| `evidence-manufacturing-demo.json` | 14 | 調べて作った実例その 2。製造業の人手不足と技能継承。2026年版ものづくり白書（図ごとの Excel を行単位で引用）と架空の部品メーカー |
 | `estimate-sample.json` | 2 シート | `spreadsheets` スキル用の明細見積もり ‡|
 
 † `cloud_icon*` / `cloud_zone` の図を描くため、先にベンダーアイコンが必要 —

@@ -42,7 +42,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import calendars as cal  # noqa: E402
 from _i18n import t, register  # noqa: E402
-from slide_templates import (DEFAULT_LANG, load_template, render_template,  # noqa: E402
+from slide_templates import (DEFAULT_LANG, _apply_density, load_template, render_template,  # noqa: E402
                              resolve_label, validate_input)
 
 GANTT_MAX_ROWS = 12
@@ -317,6 +317,10 @@ def build_slides(data: dict) -> list[dict]:
         raise ValueError(t("'titles' has {given} entries but there are {pages} pages",
                            given=len(titles), pages=len(pages)))
     template, _ = load_template(name)
+    # The page's limits depend on its density ("consulting" on the consulting
+    # template): validate against the resolved values, render with the same
+    density = data.get("density")
+    resolved = _apply_density(template, density)
     slides = []
     for i, page in enumerate(pages, 1):
         if titles is not None:
@@ -328,12 +332,13 @@ def build_slides(data: dict) -> list[dict]:
                                        data.get("lang") or DEFAULT_LANG).format(
                                            i=i, n=len(pages))
         values = {"title": title, "source": _require(data, "source", name), **page}
-        problems = validate_input(template, values)
+        problems = validate_input(resolved, values)
         if problems:
             raise ValueError(t("page {i}: {problems}", i=i, problems="; ".join(problems)))
         # Pass the language on, or the page suffix would be translated while
         # the labels inside the slide stayed in the default language.
-        slides.append(render_template(template, values, lang=data.get("lang")))
+        slides.append(render_template(template, values, density=density,
+                                      lang=data.get("lang")))
     return slides
 
 

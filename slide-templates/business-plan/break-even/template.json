@@ -23,20 +23,44 @@
     "lead": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 100,
+          "consulting": 140
+        }
+      }
     },
     "labels": {
       "type": "string[]",
       "required": true,
       "minItems": 3,
-      "maxItems": 5,
-      "maxLength": 5
+      "maxItems": {
+        "$density": {
+          "print": 5,
+          "presentation": 5,
+          "consulting": 9
+        }
+      },
+      "maxLength": {
+        "$density": {
+          "print": 5,
+          "presentation": 5,
+          "consulting": 6
+        }
+      }
     },
     "series": {
       "type": "array",
       "required": true,
       "minItems": 2,
-      "maxItems": 3,
+      "maxItems": {
+        "$density": {
+          "print": 3,
+          "presentation": 3,
+          "consulting": 3
+        }
+      },
       "items": {
         "type": "tuple",
         "fields": [
@@ -60,7 +84,13 @@
     "bepValue": {
       "type": "string",
       "required": true,
-      "maxLength": 8
+      "maxLength": {
+        "$density": {
+          "print": 8,
+          "presentation": 8,
+          "consulting": 8
+        }
+      }
     },
     "bepLabel": {
       "type": "string",
@@ -84,7 +114,13 @@
     "source": {
       "type": "string",
       "required": true,
-      "maxLength": 80
+      "maxLength": {
+        "$density": {
+          "print": 80,
+          "presentation": 80,
+          "consulting": 160
+        }
+      }
     }
   },
   "guardrails": [
@@ -122,7 +158,13 @@
         "x": 0.5,
         "y": 1.6,
         "w": 6.0,
-        "h": 2.8,
+        "h": {
+          "$density": {
+            "print": 2.8,
+            "presentation": 2.8,
+            "consulting": 3.1
+          }
+        },
         "labels": {
           "$slot": "labels"
         },
@@ -135,7 +177,8 @@
         "size": {
           "$density": {
             "print": 9.5,
-            "presentation": 10.5
+            "presentation": 10.5,
+            "consulting": 8.5
           }
         }
       },
@@ -144,7 +187,13 @@
         "x": 6.8,
         "y": 1.6,
         "w": 2.7,
-        "h": 1.15,
+        "h": {
+          "$density": {
+            "print": 1.15,
+            "presentation": 1.15,
+            "consulting": 1.35
+          }
+        },
         "value": {
           "$slot": "bepValue"
         },
@@ -156,9 +205,21 @@
       {
         "type": "metric",
         "x": 6.8,
-        "y": 2.95,
+        "y": {
+          "$density": {
+            "print": 2.95,
+            "presentation": 2.95,
+            "consulting": 3.1
+          }
+        },
         "w": 2.7,
-        "h": 1.15,
+        "h": {
+          "$density": {
+            "print": 1.15,
+            "presentation": 1.15,
+            "consulting": 1.35
+          }
+        },
         "value": {
           "$slot": "marginValue"
         },
@@ -177,5 +238,8 @@
         }
       }
     ]
+  },
+  "examples": {
+    "consulting": "example-consulting.json"
   }
 }

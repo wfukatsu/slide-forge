@@ -70,6 +70,11 @@ company…" gets closed before anyone reads it.
 
 ## Conference Talks and Study Sessions (Technical Deep Dive)
 
+This section is for presented decks. Read-alone decks (analysis, handouts) follow
+[consulting-format.md](consulting-format.md) instead: 9–10pt body, two-level bullets,
+a bold-conclusion summary of up to 1,800 characters, and a Key insights panel beside
+each chart.
+
 Use Presentation-family layouts (`CONTENT_PRESENTATION` /
 `TITLE_ONLY_PRESENTATION`). **One message per slide.** This isn't meant to
 be read like a document, so keep body text to at most 3 bullet lines and

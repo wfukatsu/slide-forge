@@ -25,6 +25,8 @@ from _i18n import register, t
 from slide_templates import DEFAULT_LANG, resolve_label
 
 register({
+    "colour the graph from this design system (design-systems/<name>); the deck template's designSystem":
+        "このデザインシステムで図を塗る（design-systems/<名前>）。デッキのテンプレートの designSystem を指定する",
     "grouped: lay people out in a grid per people[].entity (use it when there "
     "are many roots and the tree layout stretches too wide)":
         "grouped: people[].entity ごとの枠に格子で並べる"
@@ -59,6 +61,31 @@ G_COLS = 4
 GUTTER = 210            # left margin; relationship lines between people run through here
 MARK = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫"
 LINK = "#B85450"
+
+
+def use_design_system(name: str) -> None:
+    """Repaint the graph from a design system's roles (references/design-system.md).
+
+    Without it the graph keeps its long-standing draw.io pastels. Stance fills
+    stay a warm/cool pair (highlight and primary, lightened); the three tiers
+    run primary -> highlight -> muted; lines and bands take muted, border and
+    surfaceAlt.
+    """
+    global BAND, LINE, LINE_SOFT, LINK
+    import design_system
+    from colors import lighten
+    r = design_system.load(name).roles
+    primary = r.get("primary", "#2673BB")
+    accent = r.get("highlight", primary)
+    muted = r.get("muted", LINE)
+    STANCE_FILL.update(close=lighten(accent, 0.82), opposed=lighten(primary, 0.85),
+                       neutral=r.get("page", "#FFFFFF"))
+    TIER_STROKE.update(goal=primary, strategy=accent, tactics=muted)
+    TIER_FILL.update({k: lighten(v, 0.85) for k, v in TIER_STROKE.items()})
+    BAND = r.get("surfaceAlt", BAND)
+    LINE = muted
+    LINE_SOFT = r.get("border", lighten(primary, 0.65))
+    LINK = r.get("negative", LINK)
 
 
 def _esc(s: str) -> str:
@@ -219,7 +246,7 @@ def build_grouped(graph: dict, title: str, lang: str = DEFAULT_LANG) -> str:
             met = p.get("met", True)
             dash = "dashed=1;" if not met else ""
             stroke = LINE if met else LINE_SOFT
-            fill = STANCE_FILL.get(p.get("stance", "neutral"), "#FFFFFF")
+            fill = STANCE_FILL.get(p.get("stance", "neutral"), STANCE_FILL["neutral"])
             d.group(cid, cx, cy, G_CARD_W, G_CARD_H, parent=fid)
             d.box(f"{cid}_r", cid, "/".join(p["roles"]),
                   f"rounded=0;html=1;fillColor={BAND};strokeColor={stroke};{dash}"
@@ -281,7 +308,7 @@ def build(graph: dict) -> str:
             met = p.get("met", True)
             dash = "dashed=1;" if not met else ""
             stroke = LINE if met else LINE_SOFT
-            fill = STANCE_FILL.get(p.get("stance", "neutral"), "#FFFFFF")
+            fill = STANCE_FILL.get(p.get("stance", "neutral"), STANCE_FILL["neutral"])
             d.group(cid, x, y, CARD_W, CARD_H)
             d.box(f"{cid}_r", cid, "/".join(p["roles"]),
                   f"rounded=0;html=1;fillColor={BAND};strokeColor={stroke};{dash}"
@@ -356,7 +383,12 @@ def main() -> int:
                     help=t("language of the labels drawn in the diagram, "
                            "from slide-templates/i18n/"))
     ap.add_argument("--title", default=None)
+    ap.add_argument("--design-system", default=None,
+                    help=t("colour the graph from this design system "
+                           "(design-systems/<name>); the deck template's designSystem"))
     args = ap.parse_args()
+    if args.design_system:
+        use_design_system(args.design_system)
     title = args.title or resolve_label("account_graph.default_title", args.lang)
 
     graph = ag.load(args.graph)

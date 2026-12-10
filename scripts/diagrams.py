@@ -71,9 +71,13 @@ from patterns import PatternMixin  # noqa: E402
 from pages import PageMixin  # noqa: E402
 from events import EventMixin  # noqa: E402
 from calendars import CalendarMixin  # noqa: E402
+from consulting import ConsultingMixin  # noqa: E402
 from sheets_link import SheetsChartMixin  # noqa: E402
 
 register({
+    "A word is wider than its box and will break inside it ({per:.1f} "
+    "characters per line): \"{text}\"":
+        "単語が枠より広く、途中で折り返されます（1 行 {per:.1f} 文字）: \"{text}\"",
     "cards: icons has {got} entries for {n} cards":
         "cards: カード {n} 枚に対して icons が {got} 個あります",
     "unknown text_fit '{mode}' (use one of: {modes})":
@@ -122,6 +126,8 @@ register({
     "\"{text}\" is covered by \"{cover}\"":
         "文字が後から描いた図形に隠れています（{area:.3f}in²）:"
         "「{text}」を「{cover}」が覆っている",
+    "Text sits on a table that runs into it ({area:.3f}in²): \"{text}\"":
+        "表が伸びて文字に重なっています（{area:.3f}in²）: 「{text}」",
     "Text labels collide ({area:.3f}in²): \"{a}\" and \"{b}\"":
         "文字どうしがぶつかっています（{area:.3f}in²）:「{a}」と「{b}」",
     "A line runs across text ({length:.2f}in inside): \"{text}\"":
@@ -215,9 +221,29 @@ def _line_count(e: float, per: float) -> int:
     full, tail = divmod(e, per)
     return max(1, int(full) + (1 if tail > _EM_EPS else 0))
 
+def _widest_word(text: str, em) -> str:
+    """The widest run of text Slides will not break: a space-free run of
+    ASCII (a number, a unit, a word). CJK breaks between any two
+    characters, so it never forms such a run."""
+    best, best_w = "", 0.0
+    for ln in str(text).split("\n"):
+        run = []
+        for ch in ln + " ":
+            if ch.isascii() and not ch.isspace():
+                run.append(ch)
+                continue
+            if run:
+                word = "".join(run)
+                w_ = em(word)
+                if w_ > best_w:
+                    best, best_w = word, w_
+                run = []
+    return best
+
+
 class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
              ChartMixin, PatternMixin, PageMixin, EventMixin, CalendarMixin,
-             SheetsChartMixin):
+             ConsultingMixin, SheetsChartMixin):
     """Thin wrapper for drawing shapes on a single slide."""
 
     _seq = 0
@@ -232,8 +258,14 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
         # content — table headers, axis ends, "Source:". Taken from the deck so
         # one spec sets it once; see _label().
         self.lang = getattr(deck, "lang", None) or DEFAULT_LABEL_LANG
+        import design_system
+        template = design_system.compile_template(template)
         self._template_colors = template.get("colors", {})
-        self.P = Palette(self._template_colors)
+        # The template's optional "style" block: how charts are painted and
+        # labelled (references/consulting-format.md). Absent, every part
+        # keeps its long-standing look.
+        self.style = dict(template.get("style") or {})
+        self.P = Palette(self._template_colors, self.style)
         page = template.get("pageSize", {})
         self.page_w = page.get("widthInches", 10.0)
         self.page_h = page.get("heightInches", 5.625)
@@ -282,6 +314,25 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
             return override
         from slide_templates import resolve_label
         return resolve_label(key, self.lang)
+
+    def default_font(self) -> str:
+        """The face for text a part draws without naming one.
+
+        A template's "style.fonts" maps a label language to a face, so an
+        English consulting deck sets in Arial while a Japanese one keeps a
+        face that has Japanese glyphs (Arial has none, and Slides would
+        substitute one of its own). Without the block, Noto Sans JP.
+        """
+        fonts = self.style.get("fonts") or {}
+        return fonts.get(self.lang) or fonts.get("default") or "Noto Sans JP"
+
+    def mono_font(self) -> str:
+        """The face for code: the design system's font.mono, else Roboto Mono."""
+        return self.style.get("monoFont") or "Roboto Mono"
+
+    def style_flag(self, key: str, default=None):
+        """A value from the template's "style" block (None when unset)."""
+        return self.style.get(key, default)
 
     def _oid(self, prefix: str) -> str:
         Canvas._seq += 1
@@ -359,7 +410,8 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
               font: str | None = None,
               text_margin: float | None = None,
               text_fit: str | None = None,
-              bullets: int | None = None) -> str:
+              bullets: int | None = None,
+              phrase_wrap: bool = True) -> str:
         """Draw a shape and return its objectId. fill=None means no fill.
 
         bullets makes the paragraphs from that character index on (0 = all)
@@ -408,7 +460,9 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
         if text:
             text, spans = self._bullet_spans(str(text), bullets, align)
         hang = self._bullet_hang(size) if spans else 0.0
-        if text and not spans and rotation % 360 == 0:
+        # A list's paragraphs are its items: a break inserted here would
+        # start a new item, so a caller that adds bullets later turns it off
+        if text and not spans and phrase_wrap and rotation % 360 == 0:
             text = self._phrase_wrap(text, w, h, size, inset, line_spacing)
         if hang:
             # Fitting must also leave room for the glyph's minimum inset
@@ -471,7 +525,7 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
             reqs.append({"updateTextStyle": {
                 "objectId": oid,
                 "style": {
-                    "fontFamily": font or "Noto Sans JP",
+                    "fontFamily": font or self.default_font(),
                     "fontSize": {"magnitude": size, "unit": "PT"},
                     "bold": bold,
                     "foregroundColor": {"opaqueColor": {"rgbColor": _auth.hex_to_rgb(fg)}},
@@ -676,7 +730,7 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
 
     def code_block(self, x, y, w, h, code, *, lang="java", size=7.5,
                    line_spacing=104, bg=None, fg=None,
-                   font="Roboto Mono") -> str:
+                   font=None) -> str:
         """Code panel with syntax highlighting.
 
         lang is a key into _CODE_RULES (java / graphql / json / bash). Unknown
@@ -689,7 +743,8 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
         oid = self.shape(x, y, w, h, kind="RECTANGLE",
                          fill=bg or self.CODE_BG, stroke=None, text=code,
                          size=size, color=fg or self.CODE_FG, align="START",
-                         valign="MIDDLE", line_spacing=line_spacing, font=font)
+                         valign="MIDDLE", line_spacing=line_spacing,
+                         font=font or self.mono_font())
         for start, end, color in self._highlight(code, lang):
             self.deck.requests.append({"updateTextStyle": {
                 "objectId": oid,
@@ -971,6 +1026,7 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
     # Break Japanese text between phrases rather than at any character
     PHRASE_WRAP = True
     TEXT_SLACK = 0.04       # allowance (in) against the text's required height
+    TABLE_GAP = 0.03        # in: clear space kept between text and a table
     LINE_EM = _LINE_EM      # measured line height at lineSpacing 100 (see _text.LINE_EM)
     # Sizing a value to a short box leaves room for the frame's top/bottom inset,
     # so it keeps the roomier font-metric factor rather than the bare line height
@@ -1281,6 +1337,32 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
                 record(t("Text labels collide ({area:.3f}in²): \"{a}\" and \"{b}\"",
                          area=area, a=ta, b=tb), ("hit", *sorted((ta, tb))))
 
+        # 2b. Text set on top of a table. A table grows with its text, so
+        # one that runs long ends under the source line or a caption placed
+        # where its declared bottom was. Neither is filled, so 1. and 2.
+        # don't see it; a table's own cells are keyed by its object id.
+        tables = [(oid, r) for oid, r in self.rects.items() if r[4] == "TABLE"]
+        for key, a in self.texts.items():
+            ra = self._glyph_rect(a)
+            for oid, r in tables:
+                if key.startswith(oid + "_"):
+                    continue
+                # Slides sets the glyphs a little lower than the model puts
+                # them, so text that only reaches the table's top edge in the
+                # model already sits on its header line: keep TABLE_GAP clear.
+                tx, ty, tw, th = r[:4]
+                across = min(ra[0] + ra[2], tx + tw) - max(ra[0], tx)
+                if across < 0.3:
+                    continue
+                if not (ra[1] + ra[3] > ty - self.TABLE_GAP
+                        and ra[1] < ty + th):
+                    continue
+                area = max(0.0, across) * max(
+                    0.0, min(ra[1] + ra[3], ty + th) - max(ra[1], ty - self.TABLE_GAP))
+                ta = a["text"].replace("\n", " ")[:20]
+                record(t("Text sits on a table that runs into it ({area:.3f}in²): "
+                         "\"{text}\"", area=area, text=ta), ("ontable", ta, oid))
+
         # 3. Lines/arrows running across text
         #
         # It's not uncommon to draw a line first and then place a filled shape on
@@ -1385,6 +1467,15 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
                 # axis label, say. Every line is a "stray character" there, so
                 # the rule below would fire on the design rather than a defect.
                 # Overflow above still covers a stack that runs past its box
+                continue
+            word = _widest_word(m["text"], self._em)
+            if word and self._em(word) > per + _EM_EPS:
+                # A word wider than its box breaks inside the word: "1,2 /
+                # 34" or digits stacked one per line. Slides wraps it
+                # silently, and the box can still be tall enough
+                out.append(t("A word is wider than its box and will break "
+                             "inside it ({per:.1f} characters per line): "
+                             "\"{text}\"", per=per, text=word[:22]))
                 continue
             for ln in m["text"].split("\n"):
                 e = self._em(ln)
@@ -1590,13 +1681,21 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
                         for _, body in pairs if body), default=0.0)
             h = min(h, body_top + need + 0.20 if need else body_top + 0.12)
         out = []
+        # The consulting format (formats/consulting.json) separates cards by
+        # white space and a thin rule on top, not by tinted boxes
+        flat = self.style_flag("parts") == "consulting" and fill is None and stroke is None
         for i, (head, body) in enumerate(pairs):
             cx = x + i * (cw + gap)
-            out.append(self.shape(cx, y, cw, h, kind="RECTANGLE",
-                                  fill=fill or self.P.surface,
-                                  stroke=stroke or self.P.border))
+            if flat:
+                out.append(self.shape(cx, y, cw, h, kind="RECTANGLE",
+                                      fill=self.P.page, stroke=None))
+            else:
+                out.append(self.shape(cx, y, cw, h, kind="RECTANGLE",
+                                      fill=fill or self.P.surface,
+                                      stroke=stroke or self.P.border))
             bar_c = accent[i] if isinstance(accent, (list, tuple)) else (accent or self.P.primary)
-            self.shape(cx, y, cw, 0.06, kind="RECTANGLE", fill=bar_c, stroke=None)
+            self.shape(cx, y, cw, 0.03 if flat else 0.06, kind="RECTANGLE",
+                       fill=bar_c, stroke=None)
             if icons and icons[i]:
                 self.icon(icons[i], cx + 0.14, y + 0.18, icon_size, color=bar_c)
             self.label(cx + 0.14, y + head_top, cw - 0.28, head_h, head,
@@ -1605,14 +1704,22 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
                 # Body text starts right below the heading. Subtracting a fixed
                 # 0.7 would nearly crush the body and clip its text when h is small
                 self.label(cx + 0.14, y + body_top, cw - 0.28, h - body_top - 0.08, body,
-                           size=body_size, align="START", color=self.P.muted,
+                           size=body_size, align="START",
+                           color=self.P.text if flat else self.P.muted,
                            line_spacing=130)
         return y + h        # stacking convention: return the bottom edge y of the drawn area
 
     def hbars(self, x, y, w, rows, *, row_h=0.46, gap=0.2, label_w=2.4,
-              value_w=1.5, max_value=None, colors=None):
+              value_w=1.5, max_value=None, colors=None, size=11,
+              value_size=12, min_size=7):
         """Horizontal bar chart. rows is a list of (label, value, display string).
         Returns the bottom edge y.
+
+        `size` / `value_size` set the label and value text. Both shrink
+        **together for every row** (down to `min_size`) until the longest
+        label fits the lines a row holds and the widest value fits on one
+        line: rows set at mixed sizes read as a mistake, and a value that
+        wraps stacks its digits vertically.
 
         Use only for values that have a cited source.
         """
@@ -1623,9 +1730,26 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
             mx = 1.0  # when every row is 0, draw only an empty track (avoids division by zero)
         track_x = x + label_w
         track_w = w - label_w - value_w
+        inner = 2 * self.TEXT_INSET_X
+
+        def fits_label(sz):
+            lines = max(1, int(row_h * 72 / (sz * self.LINE_EM * 1.0)))
+            per = (label_w - 0.12 - inner) * 72 / sz
+            return all(sum(_line_count(self._em(ln), per)
+                           for ln in str(r[0]).split("\n")) <= lines
+                       for r in rows)
+
+        def fits_value(sz):
+            per = (value_w - 0.12 - inner) * 72 / sz
+            return all(self._em(str(r[2])) <= per + _EM_EPS for r in rows)
+
+        while size > min_size and not fits_label(size):
+            size -= 0.5
+        while value_size > min_size and not fits_value(value_size):
+            value_size -= 0.5
         for i, (name, value, caption) in enumerate(rows):
             ry = y + i * (row_h + gap)
-            self.label(x, ry, label_w - 0.12, row_h, name, size=11,
+            self.label(x, ry, label_w - 0.12, row_h, name, size=size,
                        align="START", valign="MIDDLE", color=self.P.text)
             self.shape(track_x, ry + row_h * 0.18, track_w, row_h * 0.64,
                        kind="ROUND_RECTANGLE", fill=lighten(self.P.primary, 0.9), stroke=None)
@@ -1634,7 +1758,8 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
             self.shape(track_x, ry + row_h * 0.18, track_w * ratio, row_h * 0.64,
                        kind="ROUND_RECTANGLE", fill=fill, stroke=None)
             self.label(track_x + track_w + 0.12, ry, value_w - 0.12, row_h, caption,
-                       size=12, bold=True, align="START", valign="MIDDLE", color=fill)
+                       size=value_size, bold=True, align="START", valign="MIDDLE",
+                       color=fill)
         return y + len(rows) * (row_h + gap) - gap
 
     def metric(self, x, y, w, h, value, caption, *, color=None, value_size=26,

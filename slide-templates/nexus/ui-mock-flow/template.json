@@ -20,7 +20,8 @@
       "maxLength": {
         "$density": {
           "print": 38,
-          "presentation": 30
+          "presentation": 30,
+          "consulting": 64
         }
       }
     },
@@ -30,7 +31,8 @@
       "maxLength": {
         "$density": {
           "print": 140,
-          "presentation": 100
+          "presentation": 100,
+          "consulting": 224
         }
       }
     },
@@ -63,7 +65,8 @@
             "maxLength": {
               "$density": {
                 "print": 44,
-                "presentation": 34
+                "presentation": 34,
+                "consulting": 70
               }
             }
           }
@@ -111,7 +114,13 @@
         "x": 0.5,
         "y": 1.5,
         "w": 2.9,
-        "h": 2.05,
+        "h": {
+          "$density": {
+            "print": 2.05,
+            "presentation": 2.05,
+            "consulting": 2.05
+          }
+        },
         "source": {
           "$slot": "shot1"
         },
@@ -122,7 +131,13 @@
         "x": 3.55,
         "y": 1.5,
         "w": 2.9,
-        "h": 2.05,
+        "h": {
+          "$density": {
+            "print": 2.05,
+            "presentation": 2.05,
+            "consulting": 2.05
+          }
+        },
         "source": {
           "$slot": "shot2"
         },
@@ -133,7 +148,13 @@
         "x": 6.6,
         "y": 1.5,
         "w": 2.9,
-        "h": 2.05,
+        "h": {
+          "$density": {
+            "print": 2.05,
+            "presentation": 2.05,
+            "consulting": 2.05
+          }
+        },
         "source": {
           "$slot": "shot3"
         },
@@ -142,22 +163,36 @@
       {
         "type": "cards",
         "x": 0.5,
-        "y": 3.66,
+        "y": {
+          "$density": {
+            "print": 3.66,
+            "presentation": 3.66,
+            "consulting": 3.66
+          }
+        },
         "w": 9.0,
-        "h": 1.08,
+        "h": {
+          "$density": {
+            "print": 1.08,
+            "presentation": 1.08,
+            "consulting": 1.12
+          }
+        },
         "items": {
           "$slot": "steps"
         },
         "title_size": {
           "$density": {
             "print": 10,
-            "presentation": 11
+            "presentation": 11,
+            "consulting": 9
           }
         },
         "body_size": {
           "$density": {
             "print": 8.5,
-            "presentation": 9.5
+            "presentation": 9.5,
+            "consulting": 9
           }
         }
       },
@@ -172,5 +207,8 @@
       }
     ]
   },
-  "defaultDensity": "print"
+  "defaultDensity": "print",
+  "examples": {
+    "consulting": "example-consulting.json"
+  }
 }

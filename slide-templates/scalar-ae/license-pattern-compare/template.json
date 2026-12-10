@@ -16,7 +16,8 @@
   "example": "example.json",
   "examples": {
     "print": "example.json",
-    "presentation": "example.presentation.json"
+    "presentation": "example.presentation.json",
+    "consulting": "example-consulting.json"
   },
   "slots": {
     "title": {
@@ -43,13 +44,15 @@
       "maxItems": {
         "$density": {
           "print": 5,
-          "presentation": 4
+          "presentation": 4,
+          "consulting": 6
         }
       },
       "maxLength": {
         "$density": {
           "print": 20,
-          "presentation": 14
+          "presentation": 14,
+          "consulting": 26
         }
       }
     },
@@ -59,7 +62,8 @@
       "maxLength": {
         "$density": {
           "print": 55,
-          "presentation": 30
+          "presentation": 30,
+          "consulting": 90
         }
       }
     },
@@ -109,22 +113,36 @@
         "size": {
           "$density": {
             "print": 9,
-            "presentation": 10.5
+            "presentation": 10.5,
+            "consulting": 8
           }
         },
         "rowH": {
           "$density": {
             "print": 0.38,
-            "presentation": 0.48
+            "presentation": 0.48,
+            "consulting": 0.32
           }
         }
       },
       {
         "type": "so_what",
         "x": 0.5,
-        "y": 3.9,
+        "y": {
+          "$density": {
+            "print": 3.9,
+            "presentation": 3.9,
+            "consulting": 3.95
+          }
+        },
         "w": 9.0,
-        "h": 0.9,
+        "h": {
+          "$density": {
+            "print": 0.9,
+            "presentation": 0.9,
+            "consulting": 0.8
+          }
+        },
         "label": {
           "$t": "common.recommended"
         },

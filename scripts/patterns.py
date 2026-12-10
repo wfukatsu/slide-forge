@@ -555,11 +555,11 @@ class PatternMixin:
         self.shape(x, y, label_w, header_h, kind="RECTANGLE",
                    fill=P.primaryDark, stroke=None,
                    text=self._label("cjm.stage", corner), size=size,
-                   bold=True, color="#FFFFFF")
+                   bold=True, color=P.onDark)
         for i, s in enumerate(stages):
             self.shape(x0 + i * cw, y, cw, header_h, kind="RECTANGLE",
-                       fill=P.primary, stroke="#FFFFFF", text=s,
-                       size=stage_size, bold=True, color="#FFFFFF")
+                       fill=P.primary, stroke=P.page, text=s,
+                       size=stage_size, bold=True, color=P.onDark)
         ei = (len(rows) - 1) if emotion_index is None else emotion_index
         ei = max(0, min(ei, len(rows)))
         band_h = (h - header_h - curve_h) / max(1, len(rows))

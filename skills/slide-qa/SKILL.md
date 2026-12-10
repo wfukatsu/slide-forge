@@ -104,6 +104,11 @@ Minimum checklist (the full table with fixes is in `references/validation.md`):
       not words in boxes — no run of text-only pages, no "item / description"
       table, no page half-filled with words. Start from the pages the
       dry-run's visual-density advice named
+- [ ] **Consulting checks** (read-alone decks on `templates/consulting-16x9.json`; rules in `references/consulting-format.md`): no red/green deltas and no signed traffic-light colours; one hue with one accent per page
+- [ ] The unit appears once, in the chart header; value labels are bare numbers
+- [ ] Tracker top left, sticker top right, neither touching the title or the rule
+- [ ] Notes numbered (`1.`, `2.`) above a `Source:` line; no `※`
+- [ ] End labels legible: line names and reference-line labels not clipped or overlapping; forecasts dashed after the divider
 
 ## Phase 3: The fix loop
 

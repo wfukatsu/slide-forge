@@ -1,0 +1,129 @@
+{
+  "$description": "template-forge preset: dark tech look.",
+  "color": {
+    "$type": "color",
+    "role": {
+      "primary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0588,
+            0.0902,
+            0.1647
+          ],
+          "hex": "#0F172A"
+        }
+      },
+      "primaryDark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0078,
+            0.0235,
+            0.0902
+          ],
+          "hex": "#020617"
+        }
+      },
+      "highlight": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1333,
+            0.8275,
+            0.9333
+          ],
+          "hex": "#22D3EE"
+        }
+      },
+      "page": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#FFFFFF"
+        }
+      },
+      "surfaceAlt": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9451,
+            0.9608,
+            0.9765
+          ],
+          "hex": "#F1F5F9"
+        }
+      },
+      "title": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0588,
+            0.0902,
+            0.1647
+          ],
+          "hex": "#0F172A"
+        }
+      },
+      "text": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1176,
+            0.1608,
+            0.2314
+          ],
+          "hex": "#1E293B"
+        }
+      },
+      "muted": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3922,
+            0.4549,
+            0.5451
+          ],
+          "hex": "#64748B"
+        }
+      },
+      "onDark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9725,
+            0.9804,
+            0.9882
+          ],
+          "hex": "#F8FAFC"
+        }
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "heading": {
+      "default": {
+        "$value": "Montserrat"
+      }
+    },
+    "body": {
+      "default": {
+        "$value": "Noto Sans JP"
+      }
+    }
+  },
+  "$extensions": {
+    "dev.slide-forge": {
+      "name": "tech-dark",
+      "slidesFontMenu": [
+        "Montserrat",
+        "Noto Sans JP"
+      ]
+    }
+  }
+}

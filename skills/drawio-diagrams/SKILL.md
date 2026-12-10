@@ -69,6 +69,14 @@ Write the mxGraph XML directly, following `references/drawio.md`:
 - Aim the drawing bounds at the slide region's aspect ratio (16:9 to 2:1 for
   a full-body figure); PNG export crops to content, page size is irrelevant
 
+- Colours and font come from the deck's design system: run
+  `.venv/bin/python scripts/design_system.py drawio <name> [--lang en]` and
+  use its `node` / `nodePrimary` / `nodeAccent` / `group` / `edge` / `label`
+  style strings instead of draw.io's default blue and grey
+  (`references/design-system.md`). The name is the template's
+  `designSystem`; `neutral` when it has none. Vendor icons keep their own
+  colours.
+
 Save the file next to the deck's spec (e.g. `<deck-dir>/figures/arch.drawio`).
 
 ## Phase 2: Export to PNG

@@ -5,23 +5,97 @@
   "pack": "marketing-analysis",
   "category": "behavior",
   "description": "購買プロセスの段階別件数と最大の離脱点を示す",
-  "answers": ["どの段階の離脱を優先して改善すべきか"],
+  "answers": [
+    "どの段階の離脱を優先して改善すべきか"
+  ],
   "inferenceLevel": "diagnostic",
-  "compatibleLayouts": ["BLANK"],
+  "compatibleLayouts": [
+    "BLANK"
+  ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
   "slots": {
-    "title": {"type": "string", "required": true, "maxLength": 70},
-    "stages": {"type": "string[][]", "required": true, "minItems": 3, "maxItems": 6, "maxLength": 32},
-    "insight": {"type": "string", "required": true, "maxLength": 120},
-    "source": {"type": "string", "required": true, "maxLength": 160}
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 70
+    },
+    "stages": {
+      "type": "string[][]",
+      "required": true,
+      "minItems": 3,
+      "maxItems": 6,
+      "maxLength": 32
+    },
+    "insight": {
+      "type": "string",
+      "required": true,
+      "maxLength": {
+        "$density": {
+          "print": 120,
+          "presentation": 120,
+          "consulting": 150
+        }
+      }
+    },
+    "source": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    }
   },
   "slide": {
     "layout": "BLANK",
     "figures": [
-      {"type": "governing_message", "x": 0.5, "y": 0.42, "w": 9.0, "text": {"$slot": "title"}},
-      {"type": "funnel", "x": 0.8, "y": 1.1, "w": 4.7, "h": 3.45, "items": {"$slot": "stages"}, "valueW": 1.25, "size": 10.5},
-      {"type": "so_what", "x": 6.65, "y": 1.35, "w": 2.8, "h": 2.9, "text": {"$slot": "insight"}},
-      {"type": "source_note", "x": 0.5, "y": 4.85, "w": 9.0, "source": {"$slot": "source"}}
+      {
+        "type": "governing_message",
+        "x": 0.5,
+        "y": 0.42,
+        "w": 9.0,
+        "text": {
+          "$slot": "title"
+        }
+      },
+      {
+        "type": "funnel",
+        "x": 0.8,
+        "y": 1.1,
+        "w": 4.7,
+        "h": 3.45,
+        "items": {
+          "$slot": "stages"
+        },
+        "valueW": 1.25,
+        "size": {
+          "$density": {
+            "print": 10.5,
+            "presentation": 10.5,
+            "consulting": 9
+          }
+        }
+      },
+      {
+        "type": "so_what",
+        "x": 6.65,
+        "y": 1.35,
+        "w": 2.8,
+        "h": 2.9,
+        "text": {
+          "$slot": "insight"
+        }
+      },
+      {
+        "type": "source_note",
+        "x": 0.5,
+        "y": 4.85,
+        "w": 9.0,
+        "source": {
+          "$slot": "source"
+        }
+      }
     ]
-  }
+  },
+  "defaultDensity": "print"
 }

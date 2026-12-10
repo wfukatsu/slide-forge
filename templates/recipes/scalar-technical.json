@@ -1,0 +1,3063 @@
+{
+  "name": "scalar-technical",
+  "displayName": "Scalar Technical Master",
+  "page": {
+    "w": 10.0,
+    "h": 5.625
+  },
+  "theme": {
+    "colors": {
+      "dk1": "#0F172A",
+      "lt1": "#FFFFFF",
+      "dk2": "#004266",
+      "lt2": "#E6F1F9",
+      "accent1": "#0074C0",
+      "accent2": "#004266",
+      "accent3": "#78C540",
+      "accent4": "#CF0D1A",
+      "accent5": "#E8731A",
+      "accent6": "#6B7380",
+      "hlink": "#0074C0",
+      "folHlink": "#004266"
+    },
+    "fonts": {
+      "major": "M PLUS 1p",
+      "minor": "M PLUS 1p"
+    }
+  },
+  "images": {
+    "logo": "assets/scalar/logos/scalar-logo-horizontal.png"
+  },
+  "master": {
+    "background": "#FFFFFF",
+    "elements": [
+      {
+        "kind": "title",
+        "x": 0.5,
+        "y": 0.0556,
+        "w": 9.0,
+        "h": 0.4306,
+        "anchor": "ctr",
+        "align": "l",
+        "lineSpacing": 110,
+        "font": {
+          "face": "M PLUS 1p",
+          "size": 20,
+          "bold": true,
+          "color": "#0F172A"
+        }
+      },
+      {
+        "kind": "body",
+        "x": 0.5,
+        "y": 0.9722,
+        "w": 9.0,
+        "h": 3.6111,
+        "anchor": "t",
+        "align": "l",
+        "lineSpacing": 160,
+        "font": {
+          "face": "M PLUS 1p",
+          "size": 11,
+          "bold": false,
+          "color": "#004266"
+        }
+      },
+      {
+        "kind": "sldNum",
+        "x": 9.2222,
+        "y": 5.3889,
+        "w": 0.6111,
+        "h": 0.1389,
+        "anchor": "t",
+        "align": "r",
+        "lineSpacing": 130,
+        "font": {
+          "face": "M PLUS 1p",
+          "size": 7,
+          "bold": false,
+          "color": "#6B7585"
+        }
+      },
+      {
+        "kind": "image",
+        "x": 0.1944,
+        "y": 5.2083,
+        "w": 0.9804,
+        "h": 0.3333,
+        "image": "logo"
+      },
+      {
+        "kind": "text",
+        "x": 0.0,
+        "y": 5.3889,
+        "w": 10.0,
+        "h": 0.1389,
+        "anchor": "t",
+        "text": "© 2026 Scalar, Inc.",
+        "align": "ctr",
+        "lineSpacing": 100,
+        "font": {
+          "face": "M PLUS 1p",
+          "size": 7,
+          "bold": false,
+          "color": "#8C99A8"
+        }
+      }
+    ]
+  },
+  "layouts": [
+    {
+      "name": "01 表紙",
+      "showMaster": false,
+      "elements": [
+        {
+          "kind": "rect",
+          "x": 0.0,
+          "y": 4.2,
+          "w": 10.0,
+          "h": 1.425,
+          "fill": "#E6F1F9"
+        },
+        {
+          "kind": "image",
+          "x": 8.1667,
+          "y": 0.4167,
+          "w": 1.281,
+          "h": 0.4356,
+          "image": "logo"
+        },
+        {
+          "kind": "body",
+          "x": 0.7,
+          "y": 0.8056,
+          "w": 5.8333,
+          "h": 0.25,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.7,
+          "y": 1.2222,
+          "w": 7.7778,
+          "h": 0.2778,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 16,
+            "bold": true,
+            "color": "#0074C0"
+          }
+        },
+        {
+          "kind": "title",
+          "x": 0.7,
+          "y": 1.5556,
+          "w": 7.7778,
+          "h": 1.0833,
+          "anchor": "b",
+          "align": "l",
+          "lineSpacing": 110,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 40,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.7417,
+          "y": 2.6944,
+          "w": 8.3333,
+          "h": 0.5556,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 125,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 16,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.7417,
+          "y": 4.5833,
+          "w": 4.1667,
+          "h": 0.25,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": true,
+            "color": "#0074C0"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.7417,
+          "y": 4.8889,
+          "w": 6.1111,
+          "h": 0.3333,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 16,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 3.1944,
+          "y": 4.5972,
+          "w": 3.0556,
+          "h": 0.2222,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 9,
+            "bold": true,
+            "color": "#004266"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 扉（章）",
+      "showMaster": false,
+      "elements": [
+        {
+          "kind": "rect",
+          "x": 0.0,
+          "y": 0.0,
+          "w": 3.0,
+          "h": 4.95,
+          "fill": "#E6F1F9"
+        },
+        {
+          "kind": "text",
+          "x": 0.6431,
+          "y": 2.0139,
+          "w": 2.2222,
+          "h": 0.1944,
+          "anchor": "t",
+          "text": "SECTION",
+          "align": "l",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": true,
+            "color": "#0074C0"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.6431,
+          "y": 2.2778,
+          "w": 2.3333,
+          "h": 0.5556,
+          "anchor": "b",
+          "align": "l",
+          "lineSpacing": 105,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 24,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "title",
+          "x": 3.45,
+          "y": 1.5278,
+          "w": 6.1944,
+          "h": 1.3333,
+          "anchor": "b",
+          "align": "l",
+          "lineSpacing": 125,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 22,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 3.5444,
+          "y": 3.2222,
+          "w": 5.9722,
+          "h": 0.8333,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 135,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 14,
+            "bold": false,
+            "color": "#38526B"
+          }
+        },
+        {
+          "kind": "image",
+          "x": 0.1944,
+          "y": 5.2083,
+          "w": 0.9804,
+          "h": 0.3333,
+          "image": "logo"
+        },
+        {
+          "kind": "text",
+          "x": 0.0,
+          "y": 5.3889,
+          "w": 10.0,
+          "h": 0.1389,
+          "anchor": "t",
+          "text": "© 2026 Scalar, Inc.",
+          "align": "ctr",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#8C99A8"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 タイトルのみ（投影）",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "title",
+          "x": 0.5,
+          "y": 0.0833,
+          "w": 9.0,
+          "h": 0.5,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 110,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 24,
+            "bold": true,
+            "color": "#0F172A"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.6389,
+          "w": 9.0,
+          "h": 0.3056,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 15,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 2段（投影）",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "title",
+          "x": 0.5,
+          "y": 0.0833,
+          "w": 9.0,
+          "h": 0.5,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 110,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 24,
+            "bold": true,
+            "color": "#0F172A"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.6389,
+          "w": 9.0,
+          "h": 0.3056,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 15,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 1.1667,
+          "w": 4.4236,
+          "h": 3.4167,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "body",
+          "x": 0.6944,
+          "y": 1.3611,
+          "w": 4.0347,
+          "h": 0.5417,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 15,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.6944,
+          "y": 1.9583,
+          "w": 4.0347,
+          "h": 2.4306,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 155,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 16,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 5.0764,
+          "y": 1.1667,
+          "w": 4.4236,
+          "h": 3.4167,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "body",
+          "x": 5.2708,
+          "y": 1.3611,
+          "w": 4.0347,
+          "h": 0.5417,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 15,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 5.2708,
+          "y": 1.9583,
+          "w": 4.0347,
+          "h": 2.4306,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 155,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 16,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 4.7778,
+          "w": 9.0,
+          "h": 0.1528,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 9,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        },
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 最終",
+      "showMaster": false,
+      "elements": [
+        {
+          "kind": "rect",
+          "x": 0.0,
+          "y": 4.2,
+          "w": 10.0,
+          "h": 1.425,
+          "fill": "#E6F1F9"
+        },
+        {
+          "kind": "image",
+          "x": 8.1667,
+          "y": 0.4167,
+          "w": 1.281,
+          "h": 0.4356,
+          "image": "logo"
+        },
+        {
+          "kind": "body",
+          "x": 0.7,
+          "y": 1.2222,
+          "w": 7.7778,
+          "h": 0.2778,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 16,
+            "bold": true,
+            "color": "#0074C0"
+          }
+        },
+        {
+          "kind": "title",
+          "x": 0.7,
+          "y": 1.5556,
+          "w": 7.7778,
+          "h": 1.0833,
+          "anchor": "b",
+          "align": "l",
+          "lineSpacing": 110,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 40,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.7417,
+          "y": 2.6944,
+          "w": 8.3333,
+          "h": 0.5556,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 125,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 16,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.7417,
+          "y": 4.5833,
+          "w": 4.1667,
+          "h": 0.25,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": true,
+            "color": "#0074C0"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.7417,
+          "y": 4.8889,
+          "w": 6.1111,
+          "h": 0.3333,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 16,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 3.1944,
+          "y": 4.5972,
+          "w": 3.0556,
+          "h": 0.2222,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 9,
+            "bold": true,
+            "color": "#004266"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 タイトルのみ（配布）",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "title",
+          "x": 0.5,
+          "y": 0.0556,
+          "w": 9.0,
+          "h": 0.4306,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 110,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 20,
+            "bold": true,
+            "color": "#0F172A"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.5556,
+          "w": 9.0,
+          "h": 0.25,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 本文（投影）",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "title",
+          "x": 0.5,
+          "y": 0.0833,
+          "w": 9.0,
+          "h": 0.5,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 110,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 24,
+            "bold": true,
+            "color": "#0F172A"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.6389,
+          "w": 9.0,
+          "h": 0.3056,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 15,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 1.1667,
+          "w": 9.0,
+          "h": 3.4167,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 145,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 16,
+            "bold": false,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 4.7778,
+          "w": 9.0,
+          "h": 0.1528,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 9,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        },
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 本文（配布）",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "title",
+          "x": 0.5,
+          "y": 0.0556,
+          "w": 9.0,
+          "h": 0.4306,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 110,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 20,
+            "bold": true,
+            "color": "#0F172A"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.5556,
+          "w": 9.0,
+          "h": 0.25,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.9722,
+          "w": 9.0,
+          "h": 3.6111,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 160,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": false,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 4.7778,
+          "w": 9.0,
+          "h": 0.1528,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        },
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 2段（配布）",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "title",
+          "x": 0.5,
+          "y": 0.0556,
+          "w": 9.0,
+          "h": 0.4306,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 110,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 20,
+            "bold": true,
+            "color": "#0F172A"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.5556,
+          "w": 9.0,
+          "h": 0.25,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 0.9722,
+          "w": 4.4236,
+          "h": 3.6111,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "body",
+          "x": 0.6944,
+          "y": 1.1667,
+          "w": 4.0347,
+          "h": 0.4333,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.6944,
+          "y": 1.6556,
+          "w": 4.0347,
+          "h": 2.7333,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 155,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 5.0764,
+          "y": 0.9722,
+          "w": 4.4236,
+          "h": 3.6111,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "body",
+          "x": 5.2708,
+          "y": 1.1667,
+          "w": 4.0347,
+          "h": 0.4333,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 5.2708,
+          "y": 1.6556,
+          "w": 4.0347,
+          "h": 2.7333,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 155,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 4.7778,
+          "w": 9.0,
+          "h": 0.1528,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        },
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 図と示唆",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "title",
+          "x": 0.5,
+          "y": 0.0556,
+          "w": 9.0,
+          "h": 0.4306,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 110,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 20,
+            "bold": true,
+            "color": "#0F172A"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.5556,
+          "w": 9.0,
+          "h": 0.25,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.9722,
+          "w": 5.8333,
+          "h": 3.2778,
+          "fill": "#F7F9FC",
+          "outline": {
+            "color": "#9CA3AF",
+            "weight": 0.75,
+            "dash": "DASH"
+          },
+          "anchor": "ctr",
+          "align": "ctr",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 8,
+            "bold": false,
+            "color": "#8C99A8"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 6.4861,
+          "y": 0.9722,
+          "w": 3.0139,
+          "h": 3.2778,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "text",
+          "x": 6.6806,
+          "y": 1.1111,
+          "w": 1.6667,
+          "h": 0.1667,
+          "anchor": "t",
+          "text": "示唆",
+          "align": "l",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 9,
+            "bold": true,
+            "color": "#0074C0"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 6.6806,
+          "y": 1.3889,
+          "w": 2.6528,
+          "h": 2.6667,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 150,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 4.7778,
+          "w": 9.0,
+          "h": 0.1528,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        },
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 全幅図と結論帯",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "title",
+          "x": 0.5,
+          "y": 0.0556,
+          "w": 9.0,
+          "h": 0.4306,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 110,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 20,
+            "bold": true,
+            "color": "#0F172A"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.5556,
+          "w": 9.0,
+          "h": 0.25,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.9722,
+          "w": 9.0,
+          "h": 2.9583,
+          "fill": "#F7F9FC",
+          "outline": {
+            "color": "#9CA3AF",
+            "weight": 0.75,
+            "dash": "DASH"
+          },
+          "anchor": "ctr",
+          "align": "ctr",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 8,
+            "bold": false,
+            "color": "#8C99A8"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 4.0833,
+          "w": 9.0,
+          "h": 0.4167,
+          "fill": "#E6F1F9"
+        },
+        {
+          "kind": "body",
+          "x": 0.6944,
+          "y": 4.0833,
+          "w": 8.6111,
+          "h": 0.4167,
+          "anchor": "ctr",
+          "align": "ctr",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 14,
+            "bold": true
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 4.7778,
+          "w": 9.0,
+          "h": 0.1528,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        },
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 カード3枚",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "title",
+          "x": 0.5,
+          "y": 0.0556,
+          "w": 9.0,
+          "h": 0.4306,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 110,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 20,
+            "bold": true,
+            "color": "#0F172A"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.5556,
+          "w": 9.0,
+          "h": 0.25,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 0.9722,
+          "w": 2.8981,
+          "h": 2.9583,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "body",
+          "x": 0.6944,
+          "y": 1.2222,
+          "w": 2.5093,
+          "h": 0.4444,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 125,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.6944,
+          "y": 1.75,
+          "w": 2.5093,
+          "h": 2.0139,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 155,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 10.5,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 3.5509,
+          "y": 0.9722,
+          "w": 2.8981,
+          "h": 2.9583,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "body",
+          "x": 3.7454,
+          "y": 1.2222,
+          "w": 2.5093,
+          "h": 0.4444,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 125,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 3.7454,
+          "y": 1.75,
+          "w": 2.5093,
+          "h": 2.0139,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 155,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 10.5,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 6.6019,
+          "y": 0.9722,
+          "w": 2.8981,
+          "h": 2.9583,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "body",
+          "x": 6.7963,
+          "y": 1.2222,
+          "w": 2.5093,
+          "h": 0.4444,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 125,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 6.7963,
+          "y": 1.75,
+          "w": 2.5093,
+          "h": 2.0139,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 155,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 10.5,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 4.0833,
+          "w": 9.0,
+          "h": 0.4167,
+          "fill": "#E6F1F9"
+        },
+        {
+          "kind": "body",
+          "x": 0.6944,
+          "y": 4.0833,
+          "w": 8.6111,
+          "h": 0.4167,
+          "anchor": "ctr",
+          "align": "ctr",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 10.5,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 比較（Before／After）",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "title",
+          "x": 0.5,
+          "y": 0.0556,
+          "w": 9.0,
+          "h": 0.4306,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 110,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 20,
+            "bold": true,
+            "color": "#0F172A"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.5556,
+          "w": 9.0,
+          "h": 0.25,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 0.9722,
+          "w": 4.25,
+          "h": 0.3333,
+          "fill": "#6B7380"
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.9722,
+          "w": 4.25,
+          "h": 0.3333,
+          "anchor": "ctr",
+          "align": "ctr",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": true,
+            "color": "#FFFFFF"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 1.3056,
+          "w": 4.25,
+          "h": 2.625,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "body",
+          "x": 0.6944,
+          "y": 1.5,
+          "w": 3.8611,
+          "h": 2.2361,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 155,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 5.25,
+          "y": 0.9722,
+          "w": 4.25,
+          "h": 0.3333,
+          "fill": "#38801A"
+        },
+        {
+          "kind": "body",
+          "x": 5.25,
+          "y": 0.9722,
+          "w": 4.25,
+          "h": 0.3333,
+          "anchor": "ctr",
+          "align": "ctr",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": true,
+            "color": "#FFFFFF"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 5.25,
+          "y": 1.3056,
+          "w": 4.25,
+          "h": 2.625,
+          "fill": "#EEF7E6"
+        },
+        {
+          "kind": "body",
+          "x": 5.4444,
+          "y": 1.5,
+          "w": 3.8611,
+          "h": 2.2361,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 155,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": false,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "text",
+          "x": 4.75,
+          "y": 2.3681,
+          "w": 0.5,
+          "h": 0.5,
+          "anchor": "ctr",
+          "text": "›",
+          "align": "ctr",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 30,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 4.0833,
+          "w": 9.0,
+          "h": 0.4167,
+          "fill": "#E6F1F9"
+        },
+        {
+          "kind": "body",
+          "x": 0.6944,
+          "y": 4.0833,
+          "w": 8.6111,
+          "h": 0.4167,
+          "anchor": "ctr",
+          "align": "ctr",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 14,
+            "bold": true
+          }
+        },
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 ステップ（4段）",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "title",
+          "x": 0.5,
+          "y": 0.0556,
+          "w": 9.0,
+          "h": 0.4306,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 110,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 20,
+            "bold": true,
+            "color": "#0F172A"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.5556,
+          "w": 9.0,
+          "h": 0.25,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 0.9722,
+          "w": 2.1042,
+          "h": 2.9583,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "text",
+          "x": 0.6667,
+          "y": 1.1944,
+          "w": 1.7708,
+          "h": 0.1667,
+          "anchor": "t",
+          "text": "STEP 1",
+          "align": "l",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 8,
+            "bold": true,
+            "color": "#0074C0"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.6667,
+          "y": 1.4167,
+          "w": 1.7708,
+          "h": 0.4167,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.6667,
+          "y": 1.9167,
+          "w": 1.7708,
+          "h": 1.8472,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 155,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 10.5,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "text",
+          "x": 2.6042,
+          "y": 2.2847,
+          "w": 0.1944,
+          "h": 0.3333,
+          "anchor": "ctr",
+          "text": "›",
+          "align": "ctr",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 16,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 2.7986,
+          "y": 0.9722,
+          "w": 2.1042,
+          "h": 2.9583,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "text",
+          "x": 2.9653,
+          "y": 1.1944,
+          "w": 1.7708,
+          "h": 0.1667,
+          "anchor": "t",
+          "text": "STEP 2",
+          "align": "l",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 8,
+            "bold": true,
+            "color": "#0074C0"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 2.9653,
+          "y": 1.4167,
+          "w": 1.7708,
+          "h": 0.4167,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 2.9653,
+          "y": 1.9167,
+          "w": 1.7708,
+          "h": 1.8472,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 155,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 10.5,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "text",
+          "x": 4.9028,
+          "y": 2.2847,
+          "w": 0.1944,
+          "h": 0.3333,
+          "anchor": "ctr",
+          "text": "›",
+          "align": "ctr",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 16,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 5.0972,
+          "y": 0.9722,
+          "w": 2.1042,
+          "h": 2.9583,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "text",
+          "x": 5.2639,
+          "y": 1.1944,
+          "w": 1.7708,
+          "h": 0.1667,
+          "anchor": "t",
+          "text": "STEP 3",
+          "align": "l",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 8,
+            "bold": true,
+            "color": "#0074C0"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 5.2639,
+          "y": 1.4167,
+          "w": 1.7708,
+          "h": 0.4167,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 5.2639,
+          "y": 1.9167,
+          "w": 1.7708,
+          "h": 1.8472,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 155,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 10.5,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "text",
+          "x": 7.2014,
+          "y": 2.2847,
+          "w": 0.1944,
+          "h": 0.3333,
+          "anchor": "ctr",
+          "text": "›",
+          "align": "ctr",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 16,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 7.3958,
+          "y": 0.9722,
+          "w": 2.1042,
+          "h": 2.9583,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "text",
+          "x": 7.5625,
+          "y": 1.1944,
+          "w": 1.7708,
+          "h": 0.1667,
+          "anchor": "t",
+          "text": "STEP 4",
+          "align": "l",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 8,
+            "bold": true,
+            "color": "#0074C0"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 7.5625,
+          "y": 1.4167,
+          "w": 1.7708,
+          "h": 0.4167,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 7.5625,
+          "y": 1.9167,
+          "w": 1.7708,
+          "h": 1.8472,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 155,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 10.5,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 4.0833,
+          "w": 9.0,
+          "h": 0.4167,
+          "fill": "#E6F1F9"
+        },
+        {
+          "kind": "body",
+          "x": 0.6944,
+          "y": 4.0833,
+          "w": 8.6111,
+          "h": 0.4167,
+          "anchor": "ctr",
+          "align": "ctr",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 10.5,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 表",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "title",
+          "x": 0.5,
+          "y": 0.0556,
+          "w": 9.0,
+          "h": 0.4306,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 110,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 20,
+            "bold": true,
+            "color": "#0F172A"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.5556,
+          "w": 9.0,
+          "h": 0.25,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.9722,
+          "w": 9.0,
+          "h": 2.9583,
+          "fill": "#F7F9FC",
+          "outline": {
+            "color": "#9CA3AF",
+            "weight": 0.75,
+            "dash": "DASH"
+          },
+          "anchor": "ctr",
+          "align": "ctr",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 8,
+            "bold": false,
+            "color": "#8C99A8"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 4.0833,
+          "w": 9.0,
+          "h": 0.4167,
+          "fill": "#E6F1F9"
+        },
+        {
+          "kind": "body",
+          "x": 0.6944,
+          "y": 4.0833,
+          "w": 8.6111,
+          "h": 0.4167,
+          "anchor": "ctr",
+          "align": "ctr",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 10.5,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 4.7778,
+          "w": 9.0,
+          "h": 0.1528,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        },
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 数値（3つ）",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "title",
+          "x": 0.5,
+          "y": 0.0556,
+          "w": 9.0,
+          "h": 0.4306,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 110,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 20,
+            "bold": true,
+            "color": "#0F172A"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 0.5556,
+          "w": 9.0,
+          "h": 0.25,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 0.9722,
+          "w": 2.8981,
+          "h": 2.9583,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 1.6181,
+          "w": 2.8981,
+          "h": 0.6111,
+          "anchor": "ctr",
+          "align": "ctr",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 28,
+            "bold": true,
+            "color": "#0074C0"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.6667,
+          "y": 2.3125,
+          "w": 2.5648,
+          "h": 0.25,
+          "anchor": "t",
+          "align": "ctr",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.6667,
+          "y": 2.6458,
+          "w": 2.5648,
+          "h": 0.6389,
+          "anchor": "t",
+          "align": "ctr",
+          "lineSpacing": 150,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 9.5,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 3.5509,
+          "y": 0.9722,
+          "w": 2.8981,
+          "h": 2.9583,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "body",
+          "x": 3.5509,
+          "y": 1.6181,
+          "w": 2.8981,
+          "h": 0.6111,
+          "anchor": "ctr",
+          "align": "ctr",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 28,
+            "bold": true,
+            "color": "#0074C0"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 3.7176,
+          "y": 2.3125,
+          "w": 2.5648,
+          "h": 0.25,
+          "anchor": "t",
+          "align": "ctr",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 3.7176,
+          "y": 2.6458,
+          "w": 2.5648,
+          "h": 0.6389,
+          "anchor": "t",
+          "align": "ctr",
+          "lineSpacing": 150,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 9.5,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 6.6019,
+          "y": 0.9722,
+          "w": 2.8981,
+          "h": 2.9583,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "body",
+          "x": 6.6019,
+          "y": 1.6181,
+          "w": 2.8981,
+          "h": 0.6111,
+          "anchor": "ctr",
+          "align": "ctr",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 28,
+            "bold": true,
+            "color": "#0074C0"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 6.7685,
+          "y": 2.3125,
+          "w": 2.5648,
+          "h": 0.25,
+          "anchor": "t",
+          "align": "ctr",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 6.7685,
+          "y": 2.6458,
+          "w": 2.5648,
+          "h": 0.6389,
+          "anchor": "t",
+          "align": "ctr",
+          "lineSpacing": 150,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 9.5,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 4.0833,
+          "w": 9.0,
+          "h": 0.4167,
+          "fill": "#E6F1F9"
+        },
+        {
+          "kind": "body",
+          "x": 0.6944,
+          "y": 4.0833,
+          "w": 8.6111,
+          "h": 0.4167,
+          "anchor": "ctr",
+          "align": "ctr",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 10.5,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 4.7778,
+          "w": 9.0,
+          "h": 0.1528,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 120,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        },
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 引用",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "text",
+          "x": 0.9722,
+          "y": 1.2778,
+          "w": 0.8333,
+          "h": 0.5556,
+          "anchor": "t",
+          "text": "“",
+          "align": "l",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 48,
+            "bold": true,
+            "color": "#0074C0"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.9722,
+          "y": 1.8889,
+          "w": 7.7778,
+          "h": 1.3889,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 145,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 18,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.9722,
+          "y": 3.4444,
+          "w": 7.7778,
+          "h": 0.2222,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 10,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 アジェンダ",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "title",
+          "x": 0.5,
+          "y": 0.0556,
+          "w": 9.0,
+          "h": 0.4306,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 110,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 20,
+            "bold": true,
+            "color": "#0F172A"
+          }
+        },
+        {
+          "kind": "roundRect",
+          "x": 0.5,
+          "y": 0.9722,
+          "w": 0.6111,
+          "h": 0.6111,
+          "fill": "#004266"
+        },
+        {
+          "kind": "text",
+          "x": 0.5,
+          "y": 0.9722,
+          "w": 0.6111,
+          "h": 0.6111,
+          "anchor": "ctr",
+          "text": "01",
+          "align": "ctr",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 16,
+            "bold": true,
+            "color": "#FFFFFF"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 1.1944,
+          "y": 0.9722,
+          "w": 8.3056,
+          "h": 0.6111,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "body",
+          "x": 1.3889,
+          "y": 0.9722,
+          "w": 2.0833,
+          "h": 0.6111,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": true,
+            "color": "#2673BB"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 3.5556,
+          "y": 1.0694,
+          "w": 5.75,
+          "h": 0.2222,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 3.5556,
+          "y": 1.3194,
+          "w": 5.75,
+          "h": 0.1806,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 8.5,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "roundRect",
+          "x": 0.5,
+          "y": 1.7028,
+          "w": 0.6111,
+          "h": 0.6111,
+          "fill": "#004266"
+        },
+        {
+          "kind": "text",
+          "x": 0.5,
+          "y": 1.7028,
+          "w": 0.6111,
+          "h": 0.6111,
+          "anchor": "ctr",
+          "text": "02",
+          "align": "ctr",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 16,
+            "bold": true,
+            "color": "#FFFFFF"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 1.1944,
+          "y": 1.7028,
+          "w": 8.3056,
+          "h": 0.6111,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "body",
+          "x": 1.3889,
+          "y": 1.7028,
+          "w": 2.0833,
+          "h": 0.6111,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 3.5556,
+          "y": 1.8,
+          "w": 5.75,
+          "h": 0.2222,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 3.5556,
+          "y": 2.05,
+          "w": 5.75,
+          "h": 0.1806,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 8.5,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "roundRect",
+          "x": 0.5,
+          "y": 2.4333,
+          "w": 0.6111,
+          "h": 0.6111,
+          "fill": "#004266"
+        },
+        {
+          "kind": "text",
+          "x": 0.5,
+          "y": 2.4333,
+          "w": 0.6111,
+          "h": 0.6111,
+          "anchor": "ctr",
+          "text": "03",
+          "align": "ctr",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 16,
+            "bold": true,
+            "color": "#FFFFFF"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 1.1944,
+          "y": 2.4333,
+          "w": 8.3056,
+          "h": 0.6111,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "body",
+          "x": 1.3889,
+          "y": 2.4333,
+          "w": 2.0833,
+          "h": 0.6111,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": true,
+            "color": "#2673BB"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 3.5556,
+          "y": 2.5306,
+          "w": 5.75,
+          "h": 0.2222,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 3.5556,
+          "y": 2.7806,
+          "w": 5.75,
+          "h": 0.1806,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 8.5,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "roundRect",
+          "x": 0.5,
+          "y": 3.1639,
+          "w": 0.6111,
+          "h": 0.6111,
+          "fill": "#004266"
+        },
+        {
+          "kind": "text",
+          "x": 0.5,
+          "y": 3.1639,
+          "w": 0.6111,
+          "h": 0.6111,
+          "anchor": "ctr",
+          "text": "04",
+          "align": "ctr",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 16,
+            "bold": true,
+            "color": "#FFFFFF"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 1.1944,
+          "y": 3.1639,
+          "w": 8.3056,
+          "h": 0.6111,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "body",
+          "x": 1.3889,
+          "y": 3.1639,
+          "w": 2.0833,
+          "h": 0.6111,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 3.5556,
+          "y": 3.2611,
+          "w": 5.75,
+          "h": 0.2222,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 3.5556,
+          "y": 3.5111,
+          "w": 5.75,
+          "h": 0.1806,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 8.5,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "roundRect",
+          "x": 0.5,
+          "y": 3.8944,
+          "w": 0.6111,
+          "h": 0.6111,
+          "fill": "#004266"
+        },
+        {
+          "kind": "text",
+          "x": 0.5,
+          "y": 3.8944,
+          "w": 0.6111,
+          "h": 0.6111,
+          "anchor": "ctr",
+          "text": "05",
+          "align": "ctr",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 16,
+            "bold": true,
+            "color": "#FFFFFF"
+          }
+        },
+        {
+          "kind": "rect",
+          "x": 1.1944,
+          "y": 3.8944,
+          "w": 8.3056,
+          "h": 0.6111,
+          "fill": "#F7F9FC"
+        },
+        {
+          "kind": "body",
+          "x": 1.3889,
+          "y": 3.8944,
+          "w": 2.0833,
+          "h": 0.6111,
+          "anchor": "ctr",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 12,
+            "bold": true,
+            "color": "#2673BB"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 3.5556,
+          "y": 3.9917,
+          "w": 5.75,
+          "h": 0.2222,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 3.5556,
+          "y": 4.2417,
+          "w": 5.75,
+          "h": 0.1806,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 8.5,
+            "bold": false,
+            "color": "#4D6178"
+          }
+        },
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 白紙",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 本文（コンサルティング）",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "title",
+          "x": 0.5,
+          "y": 0.26,
+          "w": 9.0,
+          "h": 0.8,
+          "anchor": "b",
+          "align": "l",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 19,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 1.2,
+          "w": 9.0,
+          "h": 3.5,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 11,
+            "bold": false,
+            "color": "#0F172A"
+          }
+        },
+        {
+          "kind": "body",
+          "x": 0.5,
+          "y": 4.8,
+          "w": 7.9,
+          "h": 0.2,
+          "anchor": "t",
+          "align": "l",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        },
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 タイトルのみ（コンサルティング）",
+      "showMaster": true,
+      "elements": [
+        {
+          "kind": "title",
+          "x": 0.5,
+          "y": 0.26,
+          "w": 9.0,
+          "h": 0.8,
+          "anchor": "b",
+          "align": "l",
+          "lineSpacing": 100,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 19,
+            "bold": true,
+            "color": "#004266"
+          }
+        },
+        {
+          "kind": "sldNum",
+          "x": 9.2222,
+          "y": 5.3889,
+          "w": 0.6111,
+          "h": 0.1389,
+          "anchor": "t",
+          "align": "r",
+          "lineSpacing": 130,
+          "font": {
+            "face": "M PLUS 1p",
+            "size": 7,
+            "bold": false,
+            "color": "#6B7585"
+          }
+        }
+      ]
+    }
+  ],
+  "description": "Scalar technical master (19 layouts, M PLUS 1p, Scalar theme colours) as a recipe, plus two consulting-format layouts (20, 21). Build it with scripts/master_recipe.py build --upload; templates/scalar-technical.json and templates/consulting-scalar-technical.json register the result."
+}

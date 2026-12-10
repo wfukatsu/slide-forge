@@ -25,6 +25,7 @@
 | [composers/](composers/) | デッキ種別ごとのページ構成ガイド: [basic](composers/basic.ja.md)、[content](composers/content.ja.md)、[product](composers/product.ja.md)、[usecase](composers/usecase.ja.md)、[db-middleware](composers/db-middleware.ja.md)、[enterprise](composers/enterprise.ja.md) |
 | [slide-patterns.md](slide-patterns.ja.md) | 1 ページの組み方 — 骨格 × 中身、`PageMixin` の部品 |
 | [template-schema.md](template-schema.ja.md) | `template.json` とデッキ仕様の構造 |
+| [evidence.md](evidence.ja.md) | 出典のある数字と筋の通る話: データポイント、出典注、出典ワークブック、ストーリーと反論チェック |
 | [settings.md](settings.ja.md) | `config/settings.json` — 画像生成と成果物の出力先 |
 
 ## カタログ — 見てから選ぶ

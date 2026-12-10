@@ -51,6 +51,8 @@
 | 注意・条件付き | `d.P.warning` |
 | 本文・補足 | `d.P.text` / `d.P.muted` |
 
+コンサルティング形式のテンプレート（`templates/consulting-16x9.json`、`style.palette: "sequential"`）では、良い状態・悪い状態に成功の緑・危険の赤を使わない。1 色相（`d.P.primary` とその淡い色）に、そのページが言及する 1 項目だけアクセントを使い、どちらが良いかはタイトルで言う（[consulting-format.ja.md](consulting-format.ja.md)）。
+
 明度調整は `lighten(色, 0〜1)` / `darken(色, 0〜1)`。塗りの上の文字色は
 `readable_on(背景色)` でコントラストの高い方を選べる。
 

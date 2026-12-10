@@ -17,18 +17,26 @@ and Python engine through thin host adapters.
 3. **Approve** — show page count, layout, and every action title. Do not write
    the deck before explicit approval unless the user already supplied and
    approved that outline.
-4. **Author** — create the spec or deck module. Load only the references needed
+4. **Author** — create the spec or deck module. The template's design system
+   (`references/design-system.md`) sets colours and fonts; do not write hex
+   colours or faces into the spec when a role covers them. Load only the references needed
    by the chosen components; use the routing table in the generation skill.
    When the deck's numbers must follow a spreadsheet (plans, simulations),
    build the model first (`spreadsheets` skill, `build_model.py`): the spec
    binds to it with `{{sheet:NAME}}` and `sheetsChart`
-   (`sheets-link.md`).
+   (`sheets-link.md`). When the deck's numbers or its recommendation must
+   be defended (a proposal, a price, a board or steering decision), tie
+   every number to a source or a calculation and add the storyline and
+   decision audit (`evidence.md`); the skill that asks for it says so.
 5. **Validate** — run offline strict validation before any API write.
 6. **Generate** — create the Drive folder first, then generate and upload the
    editable sources. Remove a partial deck after a failed generation.
 7. **Verify** — when QA was selected, follow `slide-qa` and clean local QA files.
 8. **Deliver** — run optional PPTX or spreadsheet skills only after the deck is
-   final (a linked planning model is the exception: it was built in step 4). Report URLs, local deliverables, QA scope/results, and cleanup. Under
+   final (a linked planning model is the exception: it was built in step 4).
+   An evidence deck re-checks its web sources (`verify_sources.py`) before
+   generation and delivers its source workbook (`build_sources.py`) next to
+   the deck. Report URLs, local deliverables, QA scope/results, and cleanup. Under
    `output: local` the generator already exported the `.pptx` on its last run;
    report that path instead of exporting again.
 
@@ -67,9 +75,11 @@ Do not preload every file named by a skill. Read the complete selected
 |---|---|
 | Missing intake decision | Relevant sections of `interactive-intake.md` |
 | Spec schema or placeholders | `template-schema.md` |
+| Brand colours or fonts; a template's `designSystem` / `format` | `design-system.md` |
 | Canvas or connectors | `diagrams.md`; add `diagram-cookbook.md` only for a matching recipe |
 | Chart or table | Matching section of `charts.md` |
 | Numbers or charts linked to a spreadsheet | `sheets-link.md` |
+| Numbers that need a source; storyline, ghost deck or decision audit | `evidence.md` |
 | ELI5 / plain-language deck for newcomers (`readingLevel: eli5`) | `eli5.md` |
 | Business framework | Matching section of `patterns.md` |
 | Page skeleton | Matching section of `slide-patterns.md` |

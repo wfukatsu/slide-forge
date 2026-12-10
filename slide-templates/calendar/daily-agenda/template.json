@@ -5,14 +5,42 @@
   "pack": "calendar",
   "category": "agenda",
   "description": "1 行 1 タスクで日付を下方向に並べ、日ごとの担当・期日・状態を一覧で示す",
-  "answers": ["日ごとに誰が何をいつまでにやるか"],
+  "answers": [
+    "日ごとに誰が何をいつまでにやるか"
+  ],
   "inferenceLevel": "descriptive",
-  "compatibleLayouts": ["BLANK"],
+  "compatibleLayouts": [
+    "BLANK"
+  ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print",
   "slots": {
-    "title": {"type": "string", "required": true, "maxLength": 36},
-    "start": {"type": "string", "required": true, "minLength": 8, "maxLength": 10},
-    "end": {"type": "string", "required": true, "minLength": 8, "maxLength": 10},
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": {
+        "$density": {
+          "print": 36,
+          "presentation": 36,
+          "consulting": 64
+        }
+      }
+    },
+    "start": {
+      "type": "string",
+      "required": true,
+      "minLength": 8,
+      "maxLength": 10
+    },
+    "end": {
+      "type": "string",
+      "required": true,
+      "minLength": 8,
+      "maxLength": 10
+    },
     "items": {
       "type": "array",
       "required": true,
@@ -21,15 +49,43 @@
       "items": {
         "type": "tuple",
         "fields": [
-          {"type": "string", "minLength": 8, "maxLength": 10},
-          {"type": "string", "minLength": 1, "maxLength": 24},
-          {"type": "string", "maxLength": 6},
-          {"type": "string", "maxLength": 5},
-          {"type": "string", "minLength": 2, "maxLength": 9}
+          {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 10
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": {
+              "$density": {
+                "print": 24,
+                "presentation": 24,
+                "consulting": 32
+              }
+            }
+          },
+          {
+            "type": "string",
+            "maxLength": 6
+          },
+          {
+            "type": "string",
+            "maxLength": 5
+          },
+          {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 9
+          }
         ]
       }
     },
-    "today": {"type": "string", "default": "", "maxLength": 10},
+    "today": {
+      "type": "string",
+      "default": "",
+      "maxLength": 10
+    },
     "extraHolidays": {
       "type": "array",
       "default": [],
@@ -37,12 +93,24 @@
       "items": {
         "type": "tuple",
         "fields": [
-          {"type": "string", "minLength": 8, "maxLength": 10},
-          {"type": "string", "minLength": 1, "maxLength": 10}
+          {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 10
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          }
         ]
       }
     },
-    "source": {"type": "string", "required": true, "maxLength": 160}
+    "source": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    }
   },
   "guardrails": [
     "タイトル（結論）は 1 行・全角 36 字まで。2 行になるとカレンダーの見出しに重なる",
@@ -56,11 +124,52 @@
   "slide": {
     "layout": "BLANK",
     "figures": [
-      {"type": "governing_message", "x": 0.5, "y": 0.42, "w": 9.0, "text": {"$slot": "title"}},
-      {"type": "day_agenda", "x": 0.5, "y": 1.05, "w": 9.0, "h": 3.65,
-       "start": {"$slot": "start"}, "end": {"$slot": "end"}, "items": {"$slot": "items"},
-       "today": {"$slot": "today"}, "extraHolidays": {"$slot": "extraHolidays"}},
-      {"type": "source_note", "x": 0.5, "y": 4.85, "w": 9.0, "source": {"$slot": "source"}}
+      {
+        "type": "governing_message",
+        "x": 0.5,
+        "y": 0.42,
+        "w": 9.0,
+        "text": {
+          "$slot": "title"
+        }
+      },
+      {
+        "type": "day_agenda",
+        "x": 0.5,
+        "y": 1.05,
+        "w": 9.0,
+        "h": {
+          "$density": {
+            "print": 3.65,
+            "presentation": 3.65,
+            "consulting": 3.8
+          }
+        },
+        "start": {
+          "$slot": "start"
+        },
+        "end": {
+          "$slot": "end"
+        },
+        "items": {
+          "$slot": "items"
+        },
+        "today": {
+          "$slot": "today"
+        },
+        "extraHolidays": {
+          "$slot": "extraHolidays"
+        }
+      },
+      {
+        "type": "source_note",
+        "x": 0.5,
+        "y": 4.85,
+        "w": 9.0,
+        "source": {
+          "$slot": "source"
+        }
+      }
     ]
   }
 }

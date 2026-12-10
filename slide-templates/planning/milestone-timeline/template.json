@@ -5,12 +5,24 @@
   "pack": "planning",
   "category": "schedule",
   "description": "横一本の時間軸に節目を等間隔で並べ、次の引き返し点を示す",
-  "answers": ["節目がどう並んでいて、次に動くべき時点はいつか"],
+  "answers": [
+    "節目がどう並んでいて、次に動くべき時点はいつか"
+  ],
   "inferenceLevel": "descriptive",
-  "compatibleLayouts": ["BLANK"],
+  "compatibleLayouts": [
+    "BLANK"
+  ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print",
   "slots": {
-    "title": {"type": "string", "required": true, "maxLength": 70},
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 70
+    },
     "milestones": {
       "type": "array",
       "required": true,
@@ -19,13 +31,45 @@
       "items": {
         "type": "tuple",
         "fields": [
-          {"type": "string", "maxLength": 10},
-          {"type": "string", "maxLength": 16}
+          {
+            "type": "string",
+            "maxLength": {
+              "$density": {
+                "print": 10,
+                "presentation": 10,
+                "consulting": 12
+              }
+            }
+          },
+          {
+            "type": "string",
+            "maxLength": {
+              "$density": {
+                "print": 16,
+                "presentation": 16,
+                "consulting": 24
+              }
+            }
+          }
         ]
       }
     },
-    "insight": {"type": "string", "required": true, "maxLength": 160},
-    "source": {"type": "string", "required": true, "maxLength": 160}
+    "insight": {
+      "type": "string",
+      "required": true,
+      "maxLength": {
+        "$density": {
+          "print": 160,
+          "presentation": 160,
+          "consulting": 240
+        }
+      }
+    },
+    "source": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    }
   },
   "guardrails": [
     "節目は 6 件まで。時間軸は等間隔で、期間の長短は表現しない（長短を見せたい計画は gantt-schedule を使う）",
@@ -35,11 +79,65 @@
   "slide": {
     "layout": "BLANK",
     "figures": [
-      {"type": "governing_message", "x": 0.5, "y": 0.42, "w": 9.0, "text": {"$slot": "title"}},
-      {"type": "timeline", "x": 0.5, "y": 1.35, "w": 9.0, "rowH": 1.15,
-       "items": {"$slot": "milestones"}},
-      {"type": "so_what", "x": 0.5, "y": 3.1, "w": 9.0, "h": 1.4, "text": {"$slot": "insight"}},
-      {"type": "source_note", "x": 0.5, "y": 4.85, "w": 9.0, "source": {"$slot": "source"}}
+      {
+        "type": "governing_message",
+        "x": 0.5,
+        "y": 0.42,
+        "w": 9.0,
+        "text": {
+          "$slot": "title"
+        }
+      },
+      {
+        "type": "timeline",
+        "x": 0.5,
+        "y": 1.35,
+        "w": 9.0,
+        "rowH": 1.15,
+        "items": {
+          "$slot": "milestones"
+        },
+        "size": {
+          "$density": {
+            "print": 10,
+            "presentation": 10,
+            "consulting": 9
+          }
+        },
+        "size_title": {
+          "$density": {
+            "print": 11,
+            "presentation": 11,
+            "consulting": 10
+          }
+        }
+      },
+      {
+        "type": "so_what",
+        "x": 0.5,
+        "y": 3.1,
+        "w": 9.0,
+        "h": 1.4,
+        "text": {
+          "$slot": "insight"
+        },
+        "size": {
+          "$density": {
+            "print": 10.5,
+            "presentation": 10.5,
+            "consulting": 9.5
+          }
+        }
+      },
+      {
+        "type": "source_note",
+        "x": 0.5,
+        "y": 4.85,
+        "w": 9.0,
+        "source": {
+          "$slot": "source"
+        }
+      }
     ]
   }
 }

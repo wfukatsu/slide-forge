@@ -16,7 +16,8 @@
   "example": "example.json",
   "examples": {
     "print": "example.json",
-    "presentation": "example.presentation.json"
+    "presentation": "example.presentation.json",
+    "consulting": "example-consulting.json"
   },
   "slots": {
     "title": {
@@ -27,7 +28,13 @@
     "lead": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 100,
+          "consulting": 140
+        }
+      }
     },
     "formula": {
       "type": "string",
@@ -35,7 +42,8 @@
       "maxLength": {
         "$density": {
           "print": 110,
-          "presentation": 70
+          "presentation": 70,
+          "consulting": 130
         }
       }
     },
@@ -53,20 +61,28 @@
       "maxItems": {
         "$density": {
           "print": 6,
-          "presentation": 5
+          "presentation": 5,
+          "consulting": 5
         }
       },
       "maxLength": {
         "$density": {
           "print": 72,
-          "presentation": 40
+          "presentation": 40,
+          "consulting": 90
         }
       }
     },
     "source": {
       "type": "string",
       "required": true,
-      "maxLength": 170
+      "maxLength": {
+        "$density": {
+          "print": 170,
+          "presentation": 170,
+          "consulting": 170
+        }
+      }
     }
   },
   "guardrails": [
@@ -101,9 +117,21 @@
       {
         "type": "so_what",
         "x": 0.5,
-        "y": 1.5,
+        "y": {
+          "$density": {
+            "print": 1.5,
+            "presentation": 1.5,
+            "consulting": 1.45
+          }
+        },
         "w": 9.0,
-        "h": 0.75,
+        "h": {
+          "$density": {
+            "print": 0.75,
+            "presentation": 0.75,
+            "consulting": 0.8
+          }
+        },
         "label": {
           "$t": "pricing.formula"
         },
@@ -113,14 +141,21 @@
         "size": {
           "$density": {
             "print": 9,
-            "presentation": 10
+            "presentation": 10,
+            "consulting": 8.5
           }
         }
       },
       {
         "type": "table",
         "x": 0.5,
-        "y": 2.33,
+        "y": {
+          "$density": {
+            "print": 2.33,
+            "presentation": 2.33,
+            "consulting": 2.4
+          }
+        },
         "w": 9.0,
         "headers": {
           "$slot": "headers"
@@ -136,13 +171,15 @@
         "size": {
           "$density": {
             "print": 8.5,
-            "presentation": 10
+            "presentation": 10,
+            "consulting": 8
           }
         },
         "rowH": {
           "$density": {
             "print": 0.34,
-            "presentation": 0.38
+            "presentation": 0.38,
+            "consulting": 0.34
           }
         }
       },

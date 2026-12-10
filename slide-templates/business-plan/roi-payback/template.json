@@ -23,7 +23,13 @@
     "lead": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 100,
+          "consulting": 140
+        }
+      }
     },
     "roiValue": {
       "type": "string",
@@ -65,14 +71,32 @@
       "type": "string[]",
       "required": true,
       "minItems": 3,
-      "maxItems": 6,
-      "maxLength": 6
+      "maxItems": {
+        "$density": {
+          "print": 6,
+          "presentation": 6,
+          "consulting": 8
+        }
+      },
+      "maxLength": {
+        "$density": {
+          "print": 6,
+          "presentation": 6,
+          "consulting": 8
+        }
+      }
     },
     "series": {
       "type": "array",
       "required": true,
       "minItems": 2,
-      "maxItems": 3,
+      "maxItems": {
+        "$density": {
+          "print": 3,
+          "presentation": 3,
+          "consulting": 3
+        }
+      },
       "items": {
         "type": "tuple",
         "fields": [
@@ -96,7 +120,13 @@
     "source": {
       "type": "string",
       "required": true,
-      "maxLength": 80
+      "maxLength": {
+        "$density": {
+          "print": 80,
+          "presentation": 80,
+          "consulting": 160
+        }
+      }
     }
   },
   "guardrails": [
@@ -133,9 +163,21 @@
       {
         "type": "metric",
         "x": 0.5,
-        "y": 1.55,
+        "y": {
+          "$density": {
+            "print": 1.55,
+            "presentation": 1.55,
+            "consulting": 1.5
+          }
+        },
         "w": 2.6,
-        "h": 1.0,
+        "h": {
+          "$density": {
+            "print": 1.0,
+            "presentation": 1.0,
+            "consulting": 0.85
+          }
+        },
         "value": {
           "$slot": "roiValue"
         },
@@ -147,9 +189,21 @@
       {
         "type": "metric",
         "x": 3.7,
-        "y": 1.55,
+        "y": {
+          "$density": {
+            "print": 1.55,
+            "presentation": 1.55,
+            "consulting": 1.5
+          }
+        },
         "w": 2.6,
-        "h": 1.0,
+        "h": {
+          "$density": {
+            "print": 1.0,
+            "presentation": 1.0,
+            "consulting": 0.85
+          }
+        },
         "value": {
           "$slot": "paybackValue"
         },
@@ -161,9 +215,21 @@
       {
         "type": "metric",
         "x": 6.9,
-        "y": 1.55,
+        "y": {
+          "$density": {
+            "print": 1.55,
+            "presentation": 1.55,
+            "consulting": 1.5
+          }
+        },
         "w": 2.6,
-        "h": 1.0,
+        "h": {
+          "$density": {
+            "print": 1.0,
+            "presentation": 1.0,
+            "consulting": 0.85
+          }
+        },
         "value": {
           "$slot": "npvValue"
         },
@@ -175,9 +241,21 @@
       {
         "type": "linechart",
         "x": 0.5,
-        "y": 2.75,
+        "y": {
+          "$density": {
+            "print": 2.75,
+            "presentation": 2.75,
+            "consulting": 2.5
+          }
+        },
         "w": 9.0,
-        "h": 1.9,
+        "h": {
+          "$density": {
+            "print": 1.9,
+            "presentation": 1.9,
+            "consulting": 2.2
+          }
+        },
         "labels": {
           "$slot": "labels"
         },
@@ -190,7 +268,8 @@
         "size": {
           "$density": {
             "print": 9.0,
-            "presentation": 10.0
+            "presentation": 10.0,
+            "consulting": 8.5
           }
         }
       },
@@ -204,5 +283,8 @@
         }
       }
     ]
+  },
+  "examples": {
+    "consulting": "example-consulting.json"
   }
 }

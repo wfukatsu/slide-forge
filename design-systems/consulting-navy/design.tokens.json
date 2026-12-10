@@ -1,0 +1,259 @@
+{
+  "$description": "Navy single hue with one amber accent and a teal tracker: the read-alone consulting look (references/consulting-format.md).",
+  "color": {
+    "$type": "color",
+    "role": {
+      "primary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.2275,
+            0.3725
+          ],
+          "hex": "#1F3A5F"
+        }
+      },
+      "title": {
+        "$value": "{color.role.primary}"
+      },
+      "text": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.1608,
+            0.2157
+          ],
+          "hex": "#1F2937"
+        }
+      },
+      "muted": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4196,
+            0.4471,
+            0.502
+          ],
+          "hex": "#6B7280"
+        }
+      },
+      "page": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#FFFFFF"
+        }
+      },
+      "surfaceAlt": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9529,
+            0.9569,
+            0.9647
+          ],
+          "hex": "#F3F4F6"
+        }
+      },
+      "highlight": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8157,
+            0.549,
+            0.2275
+          ],
+          "hex": "#D08C3A"
+        }
+      },
+      "label": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0588,
+            0.4627,
+            0.4314
+          ],
+          "hex": "#0F766E"
+        }
+      },
+      "positive": {
+        "$value": "{color.role.label}"
+      },
+      "negative": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7255,
+            0.1098,
+            0.1098
+          ],
+          "hex": "#B91C1C"
+        }
+      },
+      "info": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3569,
+            0.5529,
+            0.7216
+          ],
+          "hex": "#5B8DB8"
+        }
+      },
+      "warning": {
+        "$value": "{color.role.highlight}"
+      }
+    },
+    "series": {
+      "categorical": {
+        "1": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1216,
+              0.2275,
+              0.3725
+            ],
+            "hex": "#1F3A5F"
+          }
+        },
+        "2": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0588,
+              0.4627,
+              0.4314
+            ],
+            "hex": "#0F766E"
+          }
+        },
+        "3": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3569,
+              0.5529,
+              0.7216
+            ],
+            "hex": "#5B8DB8"
+          }
+        },
+        "4": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7255,
+              0.1098,
+              0.1098
+            ],
+            "hex": "#B91C1C"
+          }
+        },
+        "5": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7804,
+              0.6471,
+              0.0
+            ],
+            "hex": "#C7A500"
+          }
+        }
+      },
+      "sequential": {
+        "1": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1216,
+              0.2275,
+              0.3725
+            ],
+            "hex": "#1F3A5F"
+          }
+        },
+        "2": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1843,
+              0.4275,
+              0.6392
+            ],
+            "hex": "#2F6DA3"
+          }
+        },
+        "3": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5608,
+              0.702,
+              0.851
+            ],
+            "hex": "#8FB3D9"
+          }
+        },
+        "4": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8627,
+              0.902,
+              0.9412
+            ],
+            "hex": "#DCE6F0"
+          }
+        }
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "heading": {
+      "default": {
+        "$value": "Arial"
+      }
+    },
+    "body": {
+      "en": {
+        "$value": "Arial"
+      },
+      "ja": {
+        "$value": "Noto Sans JP"
+      },
+      "default": {
+        "$value": "Arial"
+      }
+    },
+    "mono": {
+      "$value": "Roboto Mono"
+    }
+  },
+  "$extensions": {
+    "dev.slide-forge": {
+      "name": "consulting-navy",
+      "size": {
+        "title": 19,
+        "body": 10,
+        "note": 7.5,
+        "pageNumber": 8
+      },
+      "slidesFontMenu": [
+        "Arial",
+        "Noto Sans JP",
+        "Roboto Mono"
+      ]
+    }
+  }
+}

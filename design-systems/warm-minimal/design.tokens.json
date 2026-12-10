@@ -1,0 +1,129 @@
+{
+  "$description": "template-forge preset: warm minimal look.",
+  "color": {
+    "$type": "color",
+    "role": {
+      "primary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7608,
+            0.2549,
+            0.0471
+          ],
+          "hex": "#C2410C"
+        }
+      },
+      "primaryDark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4863,
+            0.1765,
+            0.0706
+          ],
+          "hex": "#7C2D12"
+        }
+      },
+      "highlight": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7608,
+            0.2549,
+            0.0471
+          ],
+          "hex": "#C2410C"
+        }
+      },
+      "page": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9804,
+            0.9686,
+            0.949
+          ],
+          "hex": "#FAF7F2"
+        }
+      },
+      "surfaceAlt": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9529,
+            0.9294,
+            0.8902
+          ],
+          "hex": "#F3EDE3"
+        }
+      },
+      "title": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2,
+            0.1882,
+            0.1686
+          ],
+          "hex": "#33302B"
+        }
+      },
+      "text": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2667,
+            0.251,
+            0.2353
+          ],
+          "hex": "#44403C"
+        }
+      },
+      "muted": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4706,
+            0.4431,
+            0.4235
+          ],
+          "hex": "#78716C"
+        }
+      },
+      "onDark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9804,
+            0.9686,
+            0.949
+          ],
+          "hex": "#FAF7F2"
+        }
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "heading": {
+      "default": {
+        "$value": "Zen Maru Gothic"
+      }
+    },
+    "body": {
+      "default": {
+        "$value": "Noto Sans JP"
+      }
+    }
+  },
+  "$extensions": {
+    "dev.slide-forge": {
+      "name": "warm-minimal",
+      "slidesFontMenu": [
+        "Noto Sans JP",
+        "Zen Maru Gothic"
+      ]
+    }
+  }
+}

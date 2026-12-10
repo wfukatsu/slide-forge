@@ -23,11 +23,23 @@
         "fields": [
           {
             "type": "string",
-            "maxLength": 10
+            "maxLength": {
+              "$density": {
+                "print": 10,
+                "presentation": 10,
+                "consulting": 14
+              }
+            }
           },
           {
             "type": "string",
-            "maxLength": 24
+            "maxLength": {
+              "$density": {
+                "print": 24,
+                "presentation": 24,
+                "consulting": 26
+              }
+            }
           }
         ]
       }
@@ -36,8 +48,20 @@
       "type": "string[][]",
       "required": true,
       "minItems": 3,
-      "maxItems": 4,
-      "maxLength": 46
+      "maxItems": {
+        "$density": {
+          "print": 4,
+          "presentation": 4,
+          "consulting": 7
+        }
+      },
+      "maxLength": {
+        "$density": {
+          "print": 46,
+          "presentation": 46,
+          "consulting": 36
+        }
+      }
     },
     "source": {
       "type": "string",
@@ -72,12 +96,24 @@
           "$slot": "headline"
         },
         "titleSize": 10,
-        "bodySize": 9.5
+        "bodySize": {
+          "$density": {
+            "print": 9.5,
+            "presentation": 9.5,
+            "consulting": 9
+          }
+        }
       },
       {
         "type": "table",
         "x": 0.5,
-        "y": 2.3,
+        "y": {
+          "$density": {
+            "print": 2.3,
+            "presentation": 2.3,
+            "consulting": 2.2
+          }
+        },
         "w": 9.0,
         "headers": [
           {
@@ -94,8 +130,20 @@
           2.2,
           6.8
         ],
-        "size": 9,
-        "rowH": 0.46
+        "size": {
+          "$density": {
+            "print": 9,
+            "presentation": 9,
+            "consulting": 8
+          }
+        },
+        "rowH": {
+          "$density": {
+            "print": 0.46,
+            "presentation": 0.46,
+            "consulting": 0.3
+          }
+        }
       },
       {
         "type": "source_note",
@@ -113,5 +161,9 @@
   "compatibleLayouts": [
     "BLANK"
   ],
-  "example": "example.json"
+  "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print"
 }

@@ -9,10 +9,12 @@
   "inferenceLevel": "diagnostic",
   "compatibleLayouts": ["BLANK"],
   "example": "example.json",
+  "examples": {"consulting": "example-consulting.json"},
+  "defaultDensity": "print",
   "slots": {
     "title": {"type": "string", "required": true, "maxLength": 70},
     "tree": {"type": "array", "required": true, "minItems": 2, "maxItems": 2},
-    "insight": {"type": "string", "required": true, "maxLength": 88},
+    "insight": {"type": "string", "required": true, "maxLength": {"$density": {"print": 88, "presentation": 88, "consulting": 130}}},
     "source": {"type": "string", "required": true, "maxLength": 160}
   },
   "guardrails": [
@@ -26,8 +28,8 @@
     "layout": "BLANK",
     "figures": [
       {"type": "governing_message", "x": 0.5, "y": 0.42, "w": 9.0, "text": {"$slot": "title"}},
-      {"type": "mece_tree", "x": 0.5, "y": 1.0, "w": 9.0, "h": 2.55, "nodeH": 0.46, "tree": {"$slot": "tree"}},
-      {"type": "so_what", "x": 0.5, "y": 3.66, "w": 9.0, "h": 1.1, "text": {"$slot": "insight"}},
+      {"type": "mece_tree", "x": 0.5, "y": 1.0, "w": 9.0, "h": 2.55, "nodeH": {"$density": {"print": 0.46, "presentation": 0.46, "consulting": 0.42}}, "size": {"$density": {"print": 10, "presentation": 10, "consulting": 9}}, "tree": {"$slot": "tree"}},
+      {"type": "so_what", "x": 0.5, "y": 3.66, "w": 9.0, "h": 1.1, "size": {"$density": {"print": 10.5, "presentation": 10.5, "consulting": 10}}, "text": {"$slot": "insight"}},
       {"type": "source_note", "x": 0.5, "y": 4.85, "w": 9.0, "source": {"$slot": "source"}}
     ]
   }

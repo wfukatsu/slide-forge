@@ -23,7 +23,13 @@
     "lead": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 100,
+          "consulting": 140
+        }
+      }
     },
     "items": {
       "type": "array",
@@ -32,7 +38,8 @@
       "maxItems": {
         "$density": {
           "print": 7,
-          "presentation": 6
+          "presentation": 6,
+          "consulting": 9
         }
       },
       "items": {
@@ -43,7 +50,8 @@
             "maxLength": {
               "$density": {
                 "print": 12,
-                "presentation": 10
+                "presentation": 10,
+                "consulting": 14
               }
             }
           },
@@ -101,7 +109,13 @@
     "source": {
       "type": "string",
       "required": true,
-      "maxLength": 170
+      "maxLength": {
+        "$density": {
+          "print": 170,
+          "presentation": 170,
+          "consulting": 170
+        }
+      }
     }
   },
   "guardrails": [
@@ -139,7 +153,13 @@
         "x": 0.5,
         "y": 1.6,
         "w": 6.1,
-        "h": 3.0,
+        "h": {
+          "$density": {
+            "print": 3.0,
+            "presentation": 3.0,
+            "consulting": 3.2
+          }
+        },
         "items": {
           "$slot": "items"
         },
@@ -149,16 +169,29 @@
         "size": {
           "$density": {
             "print": 9,
-            "presentation": 10
+            "presentation": 10,
+            "consulting": 8.5
           }
         }
       },
       {
         "type": "metric",
         "x": 6.9,
-        "y": 1.6,
+        "y": {
+          "$density": {
+            "print": 1.6,
+            "presentation": 1.6,
+            "consulting": 1.6
+          }
+        },
         "w": 2.6,
-        "h": 0.9,
+        "h": {
+          "$density": {
+            "print": 0.9,
+            "presentation": 0.9,
+            "consulting": 0.95
+          }
+        },
         "value": {
           "$slot": "priceValue"
         },
@@ -170,9 +203,21 @@
       {
         "type": "metric",
         "x": 6.9,
-        "y": 2.65,
+        "y": {
+          "$density": {
+            "print": 2.65,
+            "presentation": 2.65,
+            "consulting": 2.7
+          }
+        },
         "w": 2.6,
-        "h": 0.9,
+        "h": {
+          "$density": {
+            "print": 0.9,
+            "presentation": 0.9,
+            "consulting": 0.95
+          }
+        },
         "value": {
           "$slot": "incentiveValue"
         },
@@ -184,9 +229,21 @@
       {
         "type": "metric",
         "x": 6.9,
-        "y": 3.7,
+        "y": {
+          "$density": {
+            "print": 3.7,
+            "presentation": 3.7,
+            "consulting": 3.8
+          }
+        },
         "w": 2.6,
-        "h": 0.9,
+        "h": {
+          "$density": {
+            "print": 0.9,
+            "presentation": 0.9,
+            "consulting": 0.95
+          }
+        },
         "value": {
           "$slot": "shareValue"
         },
@@ -205,5 +262,8 @@
         }
       }
     ]
+  },
+  "examples": {
+    "consulting": "example-consulting.json"
   }
 }

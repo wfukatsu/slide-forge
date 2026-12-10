@@ -250,7 +250,7 @@ for msg in (d.audit_bounds() + d.audit_connectors()
 |---|---|
 | `audit_bounds()` | Shapes or line endpoints that fall outside the slide |
 | `audit_connectors()` | Arrows whose endpoints don't touch any shape, or are buried inside one |
-| `audit_overlaps()` | Text hidden by a later shape, colliding labels, and **lines running across text** |
+| `audit_overlaps()` | Text hidden by a later shape, colliding labels, **lines running across text**, and **text a table runs into**. A table is measured as Slides draws it: no row is shorter than its text line plus cell padding (about 0.34in at 8pt) and every wrapped line adds one, so a long table under-reserved in the layout is caught here |
 | `audit_text_fit()` | Text that overflows and is clipped by its box, and wrapped text leaving a single character on the last line |
 
 `audit_bounds()` matters for composite parts. Components like `pyramid` or

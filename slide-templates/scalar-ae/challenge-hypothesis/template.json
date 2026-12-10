@@ -32,7 +32,13 @@
           },
           {
             "type": "string",
-            "maxLength": 68
+            "maxLength": {
+              "$density": {
+                "print": 68,
+                "presentation": 68,
+                "consulting": 90
+              }
+            }
           }
         ]
       }
@@ -83,6 +89,20 @@
         "h": 1.72,
         "items": {
           "$slot": "steps"
+        },
+        "title_size": {
+          "$density": {
+            "print": 12,
+            "presentation": 12,
+            "consulting": 10.5
+          }
+        },
+        "body_size": {
+          "$density": {
+            "print": 10,
+            "presentation": 10,
+            "consulting": 9.5
+          }
         }
       },
       {
@@ -114,5 +134,9 @@
   "compatibleLayouts": [
     "BLANK"
   ],
-  "example": "example.json"
+  "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print"
 }

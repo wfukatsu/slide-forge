@@ -1,0 +1,222 @@
+{
+  "$description": "Extracted from templates/corporate.json (the master is the truth). Table, border and PPTX settings carried over from templates/themes/corporate.json, whose colours were older than the master's.",
+  "color": {
+    "$type": "color",
+    "role": {
+      "text": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0588,
+            0.0902,
+            0.1647
+          ],
+          "hex": "#0F172A"
+        }
+      },
+      "muted": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4196,
+            0.4471,
+            0.502
+          ],
+          "hex": "#6B7280"
+        }
+      },
+      "page": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#FFFFFF"
+        }
+      },
+      "surfaceAlt": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9765,
+            0.9804,
+            0.9843
+          ],
+          "hex": "#F9FAFB"
+        }
+      },
+      "positive": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3882,
+            0.7529,
+            0.2706
+          ],
+          "hex": "#63C045"
+        }
+      },
+      "negative": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9333,
+            0.1294,
+            0.3333
+          ],
+          "hex": "#EE2155"
+        }
+      },
+      "info": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0353,
+            0.5216,
+            0.9922
+          ],
+          "hex": "#0985FD"
+        }
+      },
+      "warning": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.9373,
+            0.1412
+          ],
+          "hex": "#FFEF24"
+        }
+      },
+      "primary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.149,
+            0.451,
+            0.7333
+          ],
+          "hex": "#2673BB"
+        }
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "heading": {
+      "ja": {
+        "$value": "Noto Sans JP"
+      },
+      "en": {
+        "$value": "Arial"
+      },
+      "default": {
+        "$value": "Noto Sans JP"
+      }
+    },
+    "body": {
+      "ja": {
+        "$value": "Noto Sans JP"
+      },
+      "en": {
+        "$value": "Arial"
+      },
+      "default": {
+        "$value": "Noto Sans JP"
+      }
+    },
+    "mono": {
+      "$value": "Courier New"
+    }
+  },
+  "$extensions": {
+    "dev.slide-forge": {
+      "name": "corporate",
+      "slidesFontMenu": [
+        "Arial",
+        "Courier New",
+        "Noto Sans JP"
+      ],
+      "size": {
+        "coverTitle": 30,
+        "contentTitle": 26,
+        "sectionTitle": 24,
+        "masterTitle": 20,
+        "bodyLevel1": 16,
+        "bodyLevel2": 14,
+        "bodyLevel3": 12,
+        "bodyLevel4": 10,
+        "bodyLevel5": 8,
+        "slideNumber": 7,
+        "copyright": 7,
+        "bodyTextPrimary": 10,
+        "bodyTextSecondary": 12,
+        "bodyTextSmall": 8,
+        "bodyTextCompact": 9,
+        "subtitle": 14,
+        "finePrint": 7
+      },
+      "tableStyle": {
+        "headerFill": "#1E3A5F",
+        "headerTextColor": "#FFFFFF",
+        "headerFontSize": 10,
+        "headerBold": true,
+        "dataCellFill": "#DBEAFE",
+        "rowHeaderFill": "#BFDBFE",
+        "altRowFill": "#EEEEEE",
+        "cellFont": "Arial",
+        "cellFontSize": 10,
+        "borderColor": "#6B7280",
+        "borderWeight": 0.75
+      },
+      "borders": {
+        "thin": {
+          "weight": 0.75,
+          "weightEMU": 9525
+        },
+        "medium": {
+          "weight": 1.5,
+          "weightEMU": 19050
+        },
+        "heavy": {
+          "weight": 2.25,
+          "weightEMU": 28575
+        },
+        "defaultColor": "#6B7280"
+      },
+      "lineSpacing": {
+        "title": 100,
+        "body": 115,
+        "bodyJapanese": 185
+      },
+      "fontWeights": {
+        "title": "bold",
+        "body": "normal"
+      },
+      "pptxScheme": {
+        "dk1": "1A2332",
+        "lt1": "FFFFFF",
+        "dk2": "6B7280",
+        "lt2": "F8FAFC",
+        "accent1": "0D9488",
+        "accent2": "DC2626",
+        "accent3": "2563EB",
+        "accent4": "D97706",
+        "accent5": "1E3A5F",
+        "accent6": "1E3A5F",
+        "hlink": "0000FF",
+        "folHlink": "FF00FF"
+      },
+      "pptxFonts": {
+        "majorLatin": "Noto Sans JP",
+        "majorEastAsia": "Noto Sans JP",
+        "minorLatin": "M PLUS 1p",
+        "minorEastAsia": "M PLUS 1p"
+      },
+      "themeFile": "templates/themes/corporate.json"
+    }
+  }
+}

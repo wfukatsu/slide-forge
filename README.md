@@ -22,7 +22,7 @@ intake → author (spec JSON or Python) → validate (offline, free) → generat
 - **Set up a machine** — [Requirements](#requirements) · [Setup](#setup) · [Install as a Claude Code plugin](#install-as-a-claude-code-plugin) · [Use with Codex](#use-with-codex)
 - **Make a deck** — [Quick start: template-driven](#quick-start-template-driven) · [code-first](#quick-start-code-first) · [slide templates](#quick-start-slide-templates) · [End-to-end workflow](#end-to-end-workflow)
 - **Choose what to build** — [Skills](#skills) · [Slide pattern catalog](#slide-pattern-catalog) · [Examples](#examples)
-- **How it behaves** — [Text fitting](#text-fitting) · [Repository layout](#repository-layout) · [License](#license)
+- **How it behaves** — [Text fitting](#text-fitting) · [Numbers with a source](#numbers-with-a-source) · [Repository layout](#repository-layout) · [License](#license)
 
 New here? [Setup](#setup) first — or paste the
 [guided setup prompt](#guided-setup--copy-this-prompt) into an agent session
@@ -31,7 +31,7 @@ and answer its four questions.
 Two pages sit outside this file:
 [`references/commands.md`](references/commands.md) for the `/forge`, `/account`
 and `/visit` commands, and [`references/README.md`](references/README.md), the
-index of all 48 reference documents.
+index of all 49 reference documents.
 
 ## Skills
 
@@ -54,6 +54,7 @@ makes it different.
 | Skill | What it does |
 |---|---|
 | `template-forge` | Create and register a **new template (master)** from a design spec — brand colours, fonts, logo, footer. The Slides API cannot create masters, so a base is copied and restyled; the result lands in `templates/<id>.json`. Ships 3 design presets. |
+| `design-system` | Keep a brand's **colours, chart series and fonts** once, as a DTCG token file, and apply it to templates, spreadsheet charts and draw.io diagrams. Validates contrast and colour-vision distinctness; checks that a template has not drifted from it. |
 | `slide-template-creator` | Create and register reusable **single-slide content templates** with semantic input slots, examples, offline validation and catalog previews. These live under `slide-templates/` and are independent of Slides masters. |
 | `current-state-analysis` | Run **current-state and problem-identification frameworks** on supplied material: PEST, Five Forces, process pain-points, logic and KPI trees, why-why, fishbone, Pareto, As-Is/To-Be gap analysis, impact-effort matrix. Facts go in the figure, interpretation in the insight, and sources are mandatory. |
 | `pricing-strategy` | Recommend a price with the numbers behind it, following Nagle & Müller's value-based method: economic value by segment, breakeven of a price change, price structure across customer sizes, competitor response, and give–get discount policy. Bundled calculators (`scripts/pricing/`) also write slot data for the `pricing` template pack, including optional calculation-logic slides. |
@@ -456,7 +457,10 @@ committed**; fetch them once:
 
 ### 5. Slide masters (for the `copy`-mode templates)
 
-`scalar-fy27` (the default for a new deck), `scalar-2026`,
+`scalar-technical` (the default for a new deck) and `consulting-scalar-technical`
+are built from a recipe in the repository: `scripts/master_recipe.py build`
+writes the master, uploads it to your Drive and registers both templates
+(`templates/masters/README.md`). `scalar-fy27`, `scalar-2026`,
 `scalar-2026-boilerplate`, `corporate` and `aixdevops` are
 `generationMode: copy` templates: generating duplicates a real Google Slides
 presentation. `templates/<id>.json` only *points* at one, so on a fresh clone
@@ -617,6 +621,7 @@ editable source. Details: `references/settings.md`.
 | `settings` | — (reads/writes a local JSON file) | — | — | — | — |
 | `nexus-report-slides` | ✔ | — (blank-16x9 needs none) | — | mermaid (`mmdc`) for structure diagrams, Chrome for UI mocks | — |
 | `template-forge` | ✔ | base master, if copying one | — | — | — |
+| `design-system` | — (local files; OAuth only to generate a specimen deck) | — | — | — | — |
 | `slide-template-creator` | ✔ (to render catalog previews) | — | — | — | — |
 | `current-state-analysis` | ✔ | ✔ for the copy-mode templates | — | — | — |
 | `pricing-strategy` | venv always; OAuth only to generate slides | — | — | — | — |
@@ -686,10 +691,15 @@ scripts/      shared engine — one importable package
   build_model.py  planning-model spreadsheets (inputs, scenarios, charts) a deck links to
   sheets_link.py  {{sheet:NAME}} bound numbers and the sheetsChart figure
   sync_deck.py    refresh a deck's linked charts and bound numbers from its sheet
+  evidence.py storyline_audit.py audit_evidence.py   {{dp:ID}} numbers with a source, storyline and decision audit
+  build_sources.py verify_sources.py   source workbook (-sources.xlsx), re-checking web sources
   deckkit.py render_deck.py validate_layout.py      code-first path (offline checks)
   drawio_export.py drive_folder.py snapshot_version.py   draw.io export, Drive folders, version snapshots
+  design_system.py render_snapshot.py   design systems (create, validate, bind, drift, export); offline request snapshots
   scalar/         Scalar deck builders
-templates/    registered masters (scalar-fy27 = default for a new deck, scalar-2026*, aixdevops, corporate) + blank-16x9 + themes/ + presets/ (template-forge design presets)
+templates/    registered masters (scalar-technical = default for a new deck, built from recipes/; scalar-fy27, scalar-2026*, aixdevops, corporate) + blank-16x9 + themes/ + presets/ (template-forge design presets)
+design-systems/  brand colours, chart series and fonts as DTCG tokens; a template names one with "designSystem" (references/design-system.md)
+formats/      kind of deck (consulting = read-alone, presentation = presented); a template names one with "format"
   masters/        drop a master .pptx here and import it (gitignored; see its README)
   sales/ nurture/ marketing/   Markdown forms: stage records and hearing sheet, nurture tracks and segments, content brief and event plan (each has its own README; these are forms, not slide templates)
 slide-templates/ reusable single-slide content templates + registry (116 in 15 packs; manifest.json)
@@ -728,6 +738,28 @@ written.
 
 Details: [`references/api-notes.md`](references/api-notes.md) §14b and
 [`references/validation.md`](references/validation.md).
+
+## Numbers with a source
+
+A deck someone will act on — a proposal, a price, a board decision — can tie
+every number to where it came from and have its argument checked, all
+opt-in through the spec:
+
+- **Data points.** `{{dp:ID}}` prints a number recorded with its source, a
+  verbatim excerpt and where in the source it is; a calculated number keeps
+  its formula. A `source_note` with `"source": "auto"` cites them, and a
+  number with no source prints "?" with a "data needed" sticker instead of a
+  guess.
+- **Storyline and decision audit.** A governing thought, 3–5 sections with
+  every slide under one, action titles, and an audit of the recommendation
+  (strongest alternative, failure threshold, base and stress case, decision
+  gates). `--dry-run --strict` fails a deck whose numbers or story drifted.
+- **A source workbook** (`build_sources.py`): one sheet per page, every
+  calculation as a live Excel formula, a sensitivity sheet for estimates; and
+  `verify_sources.py` re-opens web sources to find each excerpt again.
+
+Guide: [`references/evidence.md`](references/evidence.md) · worked example:
+`examples/evidence-demo.json`.
 
 ## Slide pattern catalog
 
@@ -785,6 +817,9 @@ declares no `CLOSING` role, so the same spec reports dozens of findings.
 | `slide-pattern-index.json` | 71 | One page per pattern — 52 are patterns, the rest are cover, section and divider pages †|
 | `cloud-architecture.json` | 6 | Cloud architecture figures †|
 | `b2b-account-review.json` | 13 | A worked account review built from all eight `b2b-sales` templates — cover, exec summary, both maps in their two-axis/MEDDPICC and structural forms, and their supporting pages |
+| `evidence-demo.json` | 6 | Numbers with a source, a storyline and a decision audit (fictional data); `build_sources.py` turns it into the source workbook |
+| `evidence-research-demo.json` | 13 | The same, researched like hire-your-mck's example: Japanese public data (white papers, chamber-of-commerce surveys, press releases) for a fictional company; every web excerpt re-checked |
+| `evidence-manufacturing-demo.json` | 14 | Another researched example: manufacturing labour shortage and skill transfer, from the 2026 Monozukuri White Paper (its per-figure Excel data quoted row by row) for a fictional parts maker |
 | `estimate-sample.json` | 2 sheets | Line-item estimate for the `spreadsheets` skill ‡|
 
 † Draws `cloud_icon*` / `cloud_zone` figures, so it needs the vendor icons

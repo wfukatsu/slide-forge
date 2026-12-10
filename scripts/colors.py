@@ -49,11 +49,31 @@ def readable_on(bg: str, dark: str = "#0F172A", light: str = "#FFFFFF") -> str:
     return dark if contrast_ratio(bg, dark) >= contrast_ratio(bg, light) else light
 
 
-class Palette:
-    """Build the diagram color set from the template's colorScheme."""
+# design-system role -> Palette attribute (positive/negative keep the old names)
+_ROLE_ATTR = {
+    "primary": "primary", "primaryDark": "primaryDark", "title": "title",
+    "text": "text", "muted": "muted", "page": "page", "surface": "surface",
+    "surfaceAlt": "surfaceAlt", "border": "border", "highlight": "highlight",
+    "label": "label", "positive": "success", "negative": "danger",
+    "info": "info", "warning": "warning", "onDark": "onDark",
+    "onDarkMuted": "onDarkMuted", "panel": "panel", "rowAlt": "rowAlt",
+    "mutedFill": "mutedFill",
+}
 
-    def __init__(self, colors: dict):
+
+class Palette:
+    """Build the diagram color set from the template's colorScheme.
+
+    `style` is the template's optional "style" block. Only its "palette" key
+    is read here: "sequential" paints chart series as one hue from dark to
+    light (the consulting format, references/consulting-format.md) instead
+    of the categorical order below. A template without the key keeps the
+    categorical order, so existing decks render exactly as before.
+    """
+
+    def __init__(self, colors: dict, style: dict | None = None):
         c = colors
+        self.style = dict(style or {})
         self.primary = c.get("accent5", "#2673BB")
         self.primaryDark = darken(self.primary, 0.35)
         self.success = c.get("accent1", "#63C045")
@@ -69,6 +89,38 @@ class Palette:
         # Slide background color. Using this color for panels placed behind text
         # blends naturally with both light and dark templates
         self.page = c.get("light1", "#FFFFFF")
+        # The one colour that marks the focal item (a bar, a column, a
+        # bubble). The consulting format uses a single accent against a
+        # monochrome chart; other templates fall back to the warning hue.
+        self.highlight = self.style.get("highlight") or c.get("accent4", "#D97706")
+        # The tracker (chapter label over a title). Teal in the consulting
+        # look; a template without a design system keeps the success slot,
+        # which is what drew it before roles existed.
+        self.label = self.success
+        self.title = self.text
+        # Text on a filled band, and the paler line under it
+        self.onDark = "#FFFFFF"
+        self.onDarkMuted = "#E8F1FA"
+        # Near-white fills: a panel behind a diagram, the alternate table row,
+        # a muted chip. Kept at their long-standing values unless a design
+        # system names them.
+        self.panel = "#FBFCFE"
+        self.rowAlt = "#F7F9FC"
+        self.mutedFill = "#F4F6F9"
+        # A design system names its colours by role (scripts/design_system.py).
+        # Each named role replaces the value guessed from the theme slots
+        # above; roles it leaves out keep that guess.
+        roles = self.style.get("roles") or {}
+        for role, attr in _ROLE_ATTR.items():
+            if roles.get(role):
+                setattr(self, attr, roles[role])
+        if roles.get("primary") and not roles.get("primaryDark"):
+            self.primaryDark = darken(self.primary, 0.35)
+        if roles.get("primary") and not roles.get("surface"):
+            self.surface = lighten(self.primary, 0.92)
+        if roles.get("primary") and not roles.get("border"):
+            self.border = lighten(self.primary, 0.65)
+        self._categorical = list(self.style.get("categorical") or [])
 
     def series(self, n: int) -> list[str]:
         """Return n series colors. Cycles through theme-derived colors in order,
@@ -84,11 +136,47 @@ class Palette:
         3:1 contrast ratio against a white background, so charts using them
         must always add a legend and direct labels.
         """
+        if self.style.get("palette") == "sequential":
+            return self.sequential(n)
         chart_yellow = "#C7A500"
-        base = [self.primary, self.success, self.info, self.danger, chart_yellow]
+        base = self._categorical or \
+            [self.primary, self.success, self.info, self.danger, chart_yellow]
         out = []
         for i in range(n):
             c = base[i % len(base)]
             round_ = i // len(base)
             out.append(c if round_ == 0 else lighten(c, min(0.55, 0.22 * round_)))
         return out
+
+    def shade(self, t: float) -> str:
+        """A point on the single-hue scale: 0 is the darkest, 1 the palest.
+
+        The scale is the template's "style.scale" (two or more stops, dark
+        to pale), else the primary blended toward white. Stops let a template
+        keep its blues blue: lightening a dark navy toward white alone turns
+        it grey.
+        """
+        t = max(0.0, min(1.0, float(t)))
+        stops = [c for c in (self.style.get("scale") or []) if isinstance(c, str)]
+        if len(stops) < 2:
+            return lighten(self.primary, 0.85 * t)
+        pos = t * (len(stops) - 1)
+        i = min(int(pos), len(stops) - 2)
+        return mix(stops[i], stops[i + 1], pos - i)
+
+    def sequential(self, n: int) -> list[str]:
+        """n shades of the single-hue scale, darkest first: an ordered scale.
+
+        For segments that have an order (size bands, stages, priority), or
+        for any series in the consulting format, where colour carries no
+        meaning of its own and one accent marks the focus. Few series stay
+        in the dark half of the scale, so a two-line chart is not one dark
+        line and one barely visible; pair it with a legend and direct
+        labels, as for any multi-series chart.
+        """
+        if n <= 0:
+            return []
+        if n == 1:
+            return [self.shade(0.0)]
+        end = min(1.0, 0.36 * (n - 1))
+        return [self.shade(end * i / (n - 1)) for i in range(n)]

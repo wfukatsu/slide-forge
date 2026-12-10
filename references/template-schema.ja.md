@@ -48,7 +48,10 @@
     "fontSize": 7,
     "color": "#666666",
     "align": "END",       // START | CENTER | END
-    "startAt": 1
+    "startAt": 1,
+    // 番号の文字列。{n} と {total} が置き換わる。既定は "{n}"。
+    // consulting-16x9 は "{n} / {total}"
+    "format": "{n} / {total}"
   },
 
   // マスターが全ページに敷く要素の記録。複製方式では自動継承されるので描画指示ではない
@@ -104,6 +107,31 @@
   }
 }
 ```
+
+### デザインシステムとフォーマット: `designSystem`、`format`
+
+`"designSystem": "<名前>"` は `design-systems/<名前>/design.tokens.json` を、
+`"format": "<名前>"` は `formats/<名前>.json` を指す。テンプレートを読み込むと、
+`design_system.compile_template()` がこれらを下の `style`・`chrome`・`pageNumber`
+（create 方式では `colors`・`textStyles` も）に書き込む。テンプレート自身に書いたキーは
+フォーマットより優先される。規則と役割の一覧は `references/design-system.ja.md`。
+
+### コンサルティング形式のキー: `style` と `chrome`
+
+読むための分析資料向けのテンプレートは、見た目をここで設定する。spec で書かなくてよい。
+どちらのブロックも任意で、無いテンプレートはこれまでどおりに描画される。
+ルールの詳細は `references/consulting-format.ja.md` にある。
+
+| キー | 設定内容 |
+|---|---|
+| `style.palette` | `"sequential"`: 系列を、パレットの代わりに `style.scale`（濃色から淡色）に沿って並べる |
+| `style.scale` | そのための順序つきの色 |
+| `style.highlight` | ページが言及する 1 項目のためのアクセント色 |
+| `style.waterfall` | `waterfall` の `good` の既定値: `"mono"`（合計は濃色、増減は中間の青、緑・赤なし）か `"up"`。未設定なら `"up"` |
+| `style.fonts` | `{en, ja, default}` の書体。ラベルの言語で選ぶ |
+| `style.density` | spec で指定しないときの密度（consulting-16x9 では `"print"`） |
+| `chrome.roles` | 装飾（タイトル下の罫線）を付けるロール |
+| `chrome.tracker` / `chrome.sticker` / `chrome.rule` | トラッカー、ステッカー、罫線の位置とサイズ |
 
 ### フィールドの読み方
 
@@ -169,8 +197,13 @@
   // 任意。デッキの用途。"print"（配布資料・紙で読む提案書）か "presentation"
   // （投影）。"print" ならテキストの適合で 8pt まで縮めてよい（紙なら 8/9/10pt も
   // 読める）。それ以外は元のサイズの 70% で止める。minFontSize を明示すれば
-  // そちらが優先。assemble_spec.py --density でも設定できる
+  // そちらが優先。assemble_spec.py --density でも設定できる。
+  // 省略時はテンプレートの style.density。consulting-16x9 は "print"
   "density": "print",
+  // 任意。ビルダーが書くラベル（"Source"、"Actual"、"Forecast" など）の言語。
+  // 省略時は spec の文言から検出: 漢字かな等の CJK 文字が 5% 未満なら "en"、
+  // 30% を超えれば "ja"。--dry-run は検出結果を表示する
+  "lang": "en",
   // 任意。デッキの読み手の水準。"standard"（既定）か "eli5"（はじめての人向け）。
   // "eli5" なら --dry-run でやさしい言葉になっているかを検査する（略語は最初に
   // 出たところで説明、短いタイトルと文、本文の項目は 3 つまで。references/eli5.ja.md）。
@@ -178,6 +211,11 @@
   "readingLevel": "eli5",
   // 任意（"eli5" のとき）。この聞き手がすでに知っている略語（検査しない）
   "plainTerms": ["AI"],
+  // 任意。出典に結びついた数字と、筋の通るストーリー: "sources"、
+  // "dataPoints"（{{dp:ID}} で表示）、"storyline"、"decisionAudit"、
+  // "plainNumbers"。各スライドには参照用の "id" を付けられる。
+  // --dry-run が検査する（references/evidence.md）
+  "dataPoints": [],
   "slides": [
     {
       "layout": "CONTENT",        // 必須。ロール名またはレイアウトキー
@@ -193,6 +231,13 @@
         "足すのは簡単で、消すのは難しい。この **非対称性** が基本的な制約です。"
       ],
       "notes": "スピーカーノート",
+      // 任意。読むための資料向け（references/consulting-format.ja.md）。
+      // "tracker": 左上の節名。"sticker": 右上の枠つきの注記。"rule": false で
+      // タイトル下の罫線を外す。"chrome": false で装飾をすべて外す。
+      // "summary": true で配布用の要約の上限を 1,800 文字にする（既定は 320 文字）
+      "tracker": "需要のベースライン",
+      "sticker": "試算",
+      "summary": true,
       // 任意。この本文ページを文字だけにする理由（承認済みの例外。定義や文字の
       // 部品の見本など）。ないと、図のない本文ページは --strict で失敗する。
       // spec の "visualFirst": false は図中心の指摘をすべて助言に変える
@@ -314,11 +359,18 @@ API はリンクを付けても色を変えないため、これが無いとク�
 | 表・グラフ | `table` `vbars` `vbars_grouped` `vbars_stacked` `linechart` `pie` `pareto` |
 | フレームワーク図 | `posmap` `gantt` `orgchart` `lean_canvas` `nested_circles` `testimonial` `fishbone` `journey_map` |
 | イベント案内 | `event_mode_badge` `event_overview` `event_timetable` `event_speakers` `event_access` |
-| ページ部品 | `governing_message` `lead_in` `so_what` `source_note` `exhibit_frame` `list` |
+| ページ部品 | `governing_message` `lead_in` `so_what` `source_note` `data_needed` `exhibit_frame` `list` |
 | 分析図・設計図 | `mece_tree` `waterfall` `rating_matrix` `exec_summary` `storyline` `ghost` |
+| コンサルティング形式 | `tracker` `sticker` `chart_header` `badge` `delta_arrow` `heatmap` `table_bars` `bubble_matrix` `box` `text` `rule` |
 | コード | `code_block` |
 | 画像 | `image` `aiImage` |
 | スプレッドシートのリンクグラフ | `sheetsChart`（`chart` は build_model のグラフ ID、タイトル、または chartId。`references/sheets-link.ja.md` 参照） |
+
+コンサルティング形式の型は `templates/consulting-16x9.json` で作る読むための資料で使う。
+`tracker` と `sticker` は、テンプレートの `chrome`（またはスライド自身のキー）で配置される。
+`chart_header` は単位を図の上に 1 回だけ書く。`badge` と `delta_arrow` は変化を示す注釈。
+`heatmap`、`table_bars`、`bubble_matrix` は表形式の図。`box`、`text`、`rule` は注記用の基本部品。
+それぞれの引数と、収まるページの文法は `references/consulting-format.ja.md` にある。
 
 ページ部品と分析図・設計図（`scripts/pages.py`）の各型:
 
@@ -326,14 +378,15 @@ API はリンクを付けても色を変えないため、これが無いとク�
 |---|---|
 | `governing_message` | アクションタイトルを左端の帯つきで描く。BLANK レイアウトで自前のタイトルを組むときに使う（TITLE プレースホルダが使えるならそちらを優先） |
 | `lead_in` | タイトル直下の導入 1〜2 行。「この図を何のために見るか」を渡す。配布・提出資料向けで、登壇用では通常不要 |
-| `so_what` | 図から読み取れる示唆のボックス。使いすぎない（全体の 2 割以下が目安）。タイトルの焼き直しと図に無い新情報は書かない |
-| `source_note` | ページ下端の出典・注記行。数値を載せたスライドには必須（出典を書けない数字は載せない） |
-| `list` | Slides **ネイティブ**の箇条書き・番号付きリスト（`createParagraphBullets`）。文字として「・」を書くのではないので、Slides 上で編集しても PowerPoint に書き出しても記号が保たれる。`style` は `bullet`（既定）か `numbered`、`preset` で API のプリセット名を直接指定できる。項目は文字列、`{"text": …, "items": [...]}`（入れ子。3 階層まで）、`{"text": …, "level": n}` のいずれか。`size` / `lineSpacing` / `itemGapPt` / `indentIn` / `hangingIn` は任意。`indentIn` / `hangingIn` はプリセットのインデントを全階層で上書きするので、入れ子のときは指定しない。この型はテキストの自動適合を行わない（縮小のインデントがリストのインデントと衝突するため）。枠は文字量に合わせて取り、残りははみ出し検査で拾う |
+| `so_what` | 図から読み取れる示唆のボックス。登壇用の資料では使いすぎない（全体の 2 割以下が目安）。読むための（`print`）資料では、グラフの横に主要な示唆のパネルを置く（`consulting-format.ja.md`）。タイトルの焼き直しと図に無い新情報は書かない |
+| `source_note` | ページ下端の出典・注記行。数値を載せたスライドには必須（出典を書けない数字は載せない）。出典つきの spec では `"source": "auto"` でスライドのデータポイントから組み立てる（[evidence.md](evidence.ja.md)） |
+| `data_needed` | まだ「?」を表示しているスライドに貼る「試算用・データ未確定」のシール（[evidence.md](evidence.ja.md)）。`x`・`y`。`w`・`h`・`text` は任意。読むための資料では、スライドのキー `sticker` が図を使わずに同じ役目を果たす（コンサルティング形式の `sticker` の項を参照） |
+| `list` | Slides **ネイティブ**の箇条書き・番号付きリスト（`createParagraphBullets`）。文字として「・」を書くのではないので、Slides 上で編集しても PowerPoint に書き出しても記号が保たれる。`style` は `bullet`（既定）か `numbered`、`preset` で API のプリセット名を直接指定できる。項目は文字列、`{"text": …, "items": [...]}`（入れ子。3 階層まで）、`{"text": …, "level": n}` のいずれか。`size` / `lineSpacing` / `itemGapPt` / `indentIn` / `hangingIn` は任意。`indentIn` / `hangingIn` はプリセットのインデントを全階層で上書きするので、入れ子のときは指定しない。項目に `"bold": true`（太字の結論行）を付けられる。`groupGapPt`（既定 6）は入れ子リストの各トップレベル項目の上の間隔。この型はテキストの自動適合を行わない（縮小のインデントがリストのインデントと衝突するため）。枠は文字量に合わせて取り、残りははみ出し検査で拾う |
 | `exhibit_frame` | 図表番号つきの枠。描画関数は中身用の内側領域を返すが JSON からは受け取れないため、中身は内側座標（`x`+0.2 / ヘッダー下 +0.45 目安）を手で合わせて別の図で描く |
 | `mece_tree` | 左から右へ広がるロジックツリー（論点の分解）。縦の体制図は `orgchart` を使う。深さは 4 層まで |
-| `waterfall` | 増減の橋渡し（ウォーターフォール）。`good` で増加・減少どちらを緑にするか選ぶ。最後の合計が積算と合わないと `ValueError` |
+| `waterfall` | 増減の橋渡し（ウォーターフォール）。`good` は `up`・`down`・`mono`（符号つきの色、または 1 色相）。未設定なら、テンプレートの `style.waterfall` に従う（consulting-16x9 では `mono`、それ以外は `up`）。`highlight`（インデックス・ラベル・リスト）で注目する棒を強調する。種類 `"reference"` の項目は、積み上げの外に 0 から伸びる棒になる。最後の合計が積算と合わないと `ValueError` |
 | `rating_matrix` | 行 × 列の評価を塗り分けたドットの数で示す（ハーヴェイボールの代替）。白黒印刷でも判別できる |
-| `exec_summary` | 状況 → 課題 → 答え の 3 段で結論を先に置く（ピラミッド原則の入口）。支える論点 `points` は 5 個まで |
+| `exec_summary` | 任意の SCR の枠組み。状況 → 課題 → 答え の 3 段で結論を先に置く（ピラミッド原則の入口）。支える論点 `points` は 5 個まで。読むための資料の既定の要約ではない。そこでは太字の結論と下位項目の `list`（`"bold": true`、スライドに `"summary": true`。`consulting-format.ja.md`）を使う |
 | `storyline` | アクションタイトルを左の縦罫で連ね、読むと論旨になることを確かめる図。目次・章扉・設計の検証に |
 | `ghost` | 骨子だけのスライドを並べたゴーストデッキ。各カードに状態（`confirmed` / `wip` / `missing`）を付ける。清書前の設計の道具 |
 

@@ -105,6 +105,10 @@ description: >-
 ```
 
 監査指摘（はみ出し・重なり・折り返し）は**データ側を短く**して直す。
+分析が数字で事実を述べる（件数・コスト・エラー率など）ときは、束ねた spec に
+`sources` と `dataPoints` を加え、数字を `{{dp:ID}}` で書く。利用者が渡した資料が
+出典で、まだ誰も測っていない値は推測ではなくプレースホルダにする。推奨で
+締めるときは `storyline` と `decisionAudit` も加える（`references/evidence.md`）。
 テンプレートやプリミティブを変えたくなったら `analysis-template-creator` へ。
 
 ### 4. 生成と QA

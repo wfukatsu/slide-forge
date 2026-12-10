@@ -1,0 +1,316 @@
+{
+  "name": "consulting-16x9",
+  "displayName": "Consulting 16:9 (read-alone, navy monochrome)",
+  "__note": "Read-alone consulting format (references/consulting-format.md). Navy single-hue charts with one amber accent, a tracker above the title, a rule under it, notes and source bottom-left, page 'n / N'. Labels in Arial for English, Noto Sans JP for Japanese. Colours and faces come from design-systems/consulting-navy; tracker, rule, density and the mono waterfall from formats/consulting.json.",
+  "generationMode": "create",
+  "designSystem": "consulting-navy",
+  "format": "consulting",
+  "pageSize": {
+    "widthInches": 10.0,
+    "heightInches": 5.625,
+    "aspectRatio": "1.778:1"
+  },
+  "existingSlideIds": [],
+  "colors": {
+    "dark1": "#1F2937",
+    "dark2": "#6B7280",
+    "light1": "#FFFFFF",
+    "light2": "#F3F4F6",
+    "accent1": "#0F766E",
+    "accent2": "#B91C1C",
+    "accent3": "#5B8DB8",
+    "accent4": "#D08C3A",
+    "accent5": "#1F3A5F",
+    "accent6": "#1F3A5F"
+  },
+  "pageNumber": {
+    "font": "Arial",
+    "fontSize": 8,
+    "color": "#6B7280",
+    "align": "END",
+    "startAt": 1
+  },
+  "masterDecorations": [],
+  "roles": {
+    "COVER": "PREDEF_TITLE",
+    "SECTION": "PREDEF_SECTION",
+    "CONTENT": "PREDEF_TITLE_AND_BODY",
+    "TITLE_ONLY": "PREDEF_TITLE_ONLY",
+    "BLANK": "PREDEF_BLANK",
+    "CLOSING": "PREDEF_BLANK"
+  },
+  "layouts": {
+    "PREDEF_TITLE": {
+      "predefinedLayout": "BLANK",
+      "displayName": "Title (predefined)",
+      "placeholders": [],
+      "hasPageNumber": false,
+      "elements": {
+        "title": {
+          "x": 0.7,
+          "y": 2.0,
+          "w": 8.6,
+          "h": 0.95,
+          "align": "START"
+        },
+        "subtitle": {
+          "x": 0.7,
+          "y": 3.05,
+          "w": 8.6,
+          "h": 0.8,
+          "align": "START"
+        },
+        "body": {
+          "x": 0.7,
+          "y": 4.0,
+          "w": 8.6,
+          "h": 0.9,
+          "align": "START"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "Arial",
+          "fontSize": 30,
+          "bold": true
+        },
+        "subtitle": {
+          "fontFamily": "Arial",
+          "fontSize": 12.5,
+          "bold": false
+        },
+        "body": {
+          "fontFamily": "Arial",
+          "fontSize": 11,
+          "bold": false
+        }
+      },
+      "decorations": [],
+      "drawText": {
+        "title": {
+          "x": 0.7,
+          "y": 2.0,
+          "w": 8.6,
+          "h": 0.95,
+          "size": 30,
+          "bold": true,
+          "align": "START",
+          "valign": "MIDDLE",
+          "color": "#1F3A5F"
+        },
+        "subtitle": {
+          "x": 0.7,
+          "y": 3.05,
+          "w": 8.6,
+          "h": 0.8,
+          "size": 12.5,
+          "bold": false,
+          "align": "START",
+          "valign": "TOP",
+          "color": "#6B7280",
+          "lineSpacing": 125
+        },
+        "body": {
+          "x": 0.7,
+          "y": 4.0,
+          "w": 8.6,
+          "h": 0.9,
+          "size": 11,
+          "bold": false,
+          "align": "START",
+          "valign": "TOP",
+          "color": "#6B7280",
+          "lineSpacing": 120
+        }
+      }
+    },
+    "PREDEF_SECTION": {
+      "predefinedLayout": "BLANK",
+      "displayName": "Section title and description (predefined)",
+      "placeholders": [],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.7,
+          "y": 2.3,
+          "w": 8.6,
+          "h": 0.6,
+          "align": "START"
+        },
+        "body": {
+          "x": 0.7,
+          "y": 3.0,
+          "w": 8.6,
+          "h": 0.7,
+          "align": "START"
+        },
+        "slideNumber": {
+          "x": 8.6,
+          "y": 5.26,
+          "w": 0.9,
+          "h": 0.22,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "Arial",
+          "fontSize": 24,
+          "bold": true
+        },
+        "body": {
+          "fontFamily": "Arial",
+          "fontSize": 12,
+          "bold": false
+        }
+      },
+      "decorations": [],
+      "drawText": {
+        "title": {
+          "x": 0.7,
+          "y": 2.3,
+          "w": 8.6,
+          "h": 0.6,
+          "size": 24,
+          "bold": true,
+          "align": "START",
+          "valign": "MIDDLE",
+          "color": "#1F3A5F"
+        },
+        "body": {
+          "x": 0.7,
+          "y": 3.0,
+          "w": 8.6,
+          "h": 0.7,
+          "size": 12,
+          "bold": false,
+          "align": "START",
+          "valign": "TOP",
+          "color": "#6B7280",
+          "lineSpacing": 125
+        }
+      }
+    },
+    "PREDEF_TITLE_AND_BODY": {
+      "predefinedLayout": "BLANK",
+      "displayName": "Title and body (predefined)",
+      "placeholders": [],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.36,
+          "w": 9.0,
+          "h": 0.82,
+          "align": "START"
+        },
+        "body": {
+          "x": 0.5,
+          "y": 1.4,
+          "w": 9.0,
+          "h": 3.5,
+          "align": "START"
+        },
+        "slideNumber": {
+          "x": 8.6,
+          "y": 5.26,
+          "w": 0.9,
+          "h": 0.22,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "Arial",
+          "fontSize": 19,
+          "bold": true
+        },
+        "body": {
+          "fontFamily": "Arial",
+          "fontSize": 10,
+          "bold": false
+        }
+      },
+      "decorations": [],
+      "drawText": {
+        "title": {
+          "x": 0.5,
+          "y": 0.36,
+          "w": 9.0,
+          "h": 0.82,
+          "size": 19,
+          "bold": true,
+          "align": "START",
+          "valign": "BOTTOM",
+          "color": "#1F3A5F",
+          "lineSpacing": 100
+        },
+        "body": {
+          "x": 0.5,
+          "y": 1.4,
+          "w": 9.0,
+          "h": 3.5,
+          "size": 10,
+          "bold": false,
+          "align": "START",
+          "valign": "TOP",
+          "color": "#1F2937",
+          "lineSpacing": 115
+        }
+      }
+    },
+    "PREDEF_TITLE_ONLY": {
+      "predefinedLayout": "BLANK",
+      "displayName": "Title only (predefined)",
+      "placeholders": [],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.36,
+          "w": 9.0,
+          "h": 0.82,
+          "align": "START"
+        },
+        "slideNumber": {
+          "x": 8.6,
+          "y": 5.26,
+          "w": 0.9,
+          "h": 0.22,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "Arial",
+          "fontSize": 19,
+          "bold": true
+        }
+      },
+      "decorations": [],
+      "drawText": {
+        "title": {
+          "x": 0.5,
+          "y": 0.36,
+          "w": 9.0,
+          "h": 0.82,
+          "size": 19,
+          "bold": true,
+          "align": "START",
+          "valign": "BOTTOM",
+          "color": "#1F3A5F",
+          "lineSpacing": 100
+        }
+      }
+    },
+    "PREDEF_BLANK": {
+      "predefinedLayout": "BLANK",
+      "displayName": "Blank (predefined)",
+      "placeholders": [],
+      "hasPageNumber": false,
+      "elements": {},
+      "textStyles": {},
+      "decorations": []
+    }
+  }
+}

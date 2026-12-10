@@ -158,8 +158,11 @@ any validation runs, so the resolved form is an ordinary template.
 
 Rules:
 
-- A token must carry exactly the keys `print` and `presentation`, and the
-  `$density` object may have no sibling keys (mirroring `$slot` strictness).
+- A token must carry the keys `print` and `presentation`, and may add
+  `consulting`: the read-alone page of `templates/consulting-16x9.json`
+  (references/consulting-format.md). A token without `consulting` resolves to
+  its `print` branch there. The `$density` object may have no sibling keys
+  (mirroring `$slot` strictness).
 - A branch value may only be a scalar or a flat array of scalars — never a
   `$slot` object, a figure object, or anything with a `type` key. Both
   densities share the identical figure skeleton and slot mapping; only sizes,
@@ -171,7 +174,7 @@ Rules:
 - Density selection is a silent no-op on templates without tokens, so a deck
   build can pass the chosen density to every templated slide uniformly.
 
-CLI: `render_slide_template.py --density print|presentation` picks the
+CLI: `render_slide_template.py --density print|presentation|consulting` picks the
 variant; `validate_slide_templates.py` renders and audits **both** variants of
 every template that declares them.
 
@@ -189,3 +192,8 @@ default-density canonical form):
 "example": "example.json",
 "examples": {"print": "example.json", "presentation": "example.presentation.json"}
 ```
+
+A template's consulting branch carries its own example,
+`"examples": {"consulting": "example-consulting.json"}`, filled to that
+density's caps. When it is missing, the consulting density uses the print
+example.

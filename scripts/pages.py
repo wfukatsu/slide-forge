@@ -146,6 +146,51 @@ def _depth(tree) -> int:
     return 1 + (max(_depth(c) for c in children) if children else 0)
 
 
+
+def _word_wrap(text: str, per: float) -> list[str] | None:
+    """*text* wrapped at spaces into lines of at most *per* em, or None when one
+    word alone is wider than a line (Slides would then break inside it)."""
+    from _text import em
+    out: list[str] = []
+    for para in str(text).split("\n"):
+        line = ""
+        for word in para.split():
+            if em(word) > per:
+                return None
+            trial = f"{line} {word}" if line else word
+            if line and em(trial) > per:
+                out.append(line)
+                line = word
+            else:
+                line = trial
+        out.append(line)
+    return out
+
+
+def _fit_category_labels(labels, width_in: float, size: float,
+                         min_size: float = 7.0) -> tuple[float, list[str]]:
+    """One size for every category label, and the labels with their breaks.
+
+    Shrinks in 0.5pt steps until each word fits *width_in* and no label runs
+    past two lines. The breaks are written in as newlines so Slides breaks at
+    the same word the fit assumed. At *min_size* it keeps whatever fits, and
+    a word still too wide is left for Slides to break.
+    """
+    from _text import FIT_WIDTH
+
+    def wrap_at(sz):
+        per = max(width_in, 0.01) * FIT_WIDTH * 72.0 / sz
+        return [_word_wrap(lb, per) for lb in labels]
+
+    while size > min_size:
+        got = wrap_at(size)
+        if None not in got and max(map(len, got)) <= 2:
+            break
+        size -= 0.5
+    got = wrap_at(size)
+    return size, [("\n".join(g) if g is not None else str(lb))
+                  for g, lb in zip(got, labels)]
+
 class PageMixin:
     """Mixin that adds page components and analysis figures to `Canvas`."""
 
@@ -195,6 +240,8 @@ class PageMixin:
         """
         if not text or not text.strip():
             raise ValueError(t("lead_in: text is empty"))
+        if self.style_flag("parts") == "consulting":
+            rule = False    # the title already sits on the page's rule
         top = y
         if rule:
             self.shape(x, y, w, 0.012, kind="RECTANGLE",
@@ -228,10 +275,16 @@ class PageMixin:
         if not text or not text.strip():
             raise ValueError(t("so_what: text is empty"))
         c = accent or self.P.primary
-        self.shape(x, y, w, h, kind="RECTANGLE",
-                   fill=lighten(c, 0.93), stroke=lighten(c, 0.6))
-        self.shape(x, y, 0.055, h, kind="RECTANGLE", fill=c, stroke=None)
-        pad_l = 0.055 + 0.16
+        if self.style_flag("parts") == "consulting":
+            # The "Key insights" panel of references/consulting-format.md:
+            # a flat surface, no outline and no bar
+            self.shape(x, y, w, h, kind="RECTANGLE", fill=self.P.surface, stroke=None)
+            pad_l = 0.16
+        else:
+            self.shape(x, y, w, h, kind="RECTANGLE",
+                       fill=lighten(c, 0.93), stroke=lighten(c, 0.6))
+            self.shape(x, y, 0.055, h, kind="RECTANGLE", fill=c, stroke=None)
+            pad_l = 0.055 + 0.16
         head_h = 0.28
         self.label(x + pad_l, y + 0.12, w - pad_l - 0.16, head_h,
                    self._label("pages.so_what", label),
@@ -253,7 +306,8 @@ class PageMixin:
 
     def bullet_list(self, x, y, w, items, *, style="bullet", size=11, h=None,
                     color=None, font=None, line_spacing=115, item_gap_pt=3,
-                    indent_in=None, hanging_in=None, preset=None) -> float:
+                    indent_in=None, hanging_in=None, preset=None,
+                    group_gap_pt=6, bold_top=False) -> float:
         """A **native** Slides bullet / numbered list. Returns the bottom y.
 
         Real list paragraphs (`createParagraphBullets`), not "・" typed into
@@ -262,7 +316,12 @@ class PageMixin:
         preset name through directly.
 
         An item is a string, `{"text": …, "items": [...]}` (nested) or
-        `{"text": …, "level": n}`. Nesting is sent as leading tabs, which is
+        `{"text": …, "level": n}`; `"bold": true` sets that item in bold (an
+        executive summary's conclusion over its supporting sub-bullets). In a
+        nested list, `group_gap_pt` opens a gap above each top-level item
+        after the first, so the groups read apart. `bold_top` sets every
+        top-level item in bold, and an item may also be `[text, [sub-items]]`
+        (what a slide template's tuple slot carries). Nesting is sent as leading tabs, which is
         how the API decides the level (it strips them); three levels deep is
         the most the presets draw.
 
@@ -274,15 +333,25 @@ class PageMixin:
         for the text, and the overflow audit reports what does not fit.
         """
         flat: list[tuple[int, str]] = []
+        bold_rows: set[int] = set()
 
         def walk(seq, level):
             for it in seq:
+                if (isinstance(it, (list, tuple)) and len(it) == 2
+                        and isinstance(it[0], str) and isinstance(it[1], list)):
+                    # [text, [sub-items]]: the shape a slide template's
+                    # tuple slot can carry
+                    it = {"text": it[0], "items": it[1]}
                 if isinstance(it, str):
+                    if bold_top and level == 0:
+                        bold_rows.add(len(flat))
                     flat.append((level, it))
                     continue
                 if not isinstance(it, dict) or not str(it.get("text", "")).strip():
                     raise ValueError(t('bullet_list: an item must be a string '
                                        'or {"text": …}'))
+                if it.get("bold", bold_top and int(it.get("level", level)) == 0):
+                    bold_rows.add(len(flat))
                 flat.append((int(it.get("level", level)), it["text"]))
                 if it.get("items"):
                     walk(it["items"], int(it.get("level", level)) + 1)
@@ -305,13 +374,28 @@ class PageMixin:
         per_line = max(1.0, (w - margin * 2) * 72 / size)
         lines = sum(max(1, int(self._em(s) / per_line) + (1 if self._em(s) % per_line else 0))
                     for _, s in flat)
+        groups = (sum(1 for i, (lv, _) in enumerate(flat) if i and lv == 0)
+                  if group_gap_pt and any(lv for lv, _ in flat) else 0)
         height = h if h else (lines * size * self.LINE_EM * (line_spacing / 100) / 72
-                              + (len(flat) - 1) * item_gap_pt / 72 + 0.06)
+                              + (len(flat) - 1) * item_gap_pt / 72
+                              + groups * group_gap_pt / 72 + 0.06)
         oid = self.shape(x, y, w, height, kind="TEXT_BOX", fill=None, stroke=None,
                          text=text, size=size, color=color or self.P.text,
                          align="START", valign="TOP", font=font,
                          line_spacing=line_spacing, text_margin=margin,
-                         text_fit="none")
+                         text_fit="none", phrase_wrap=False)
+        # A bold item (the conclusion over its sub-bullets, as an executive
+        # summary sets it). Styled before the bullets are made, while the
+        # leading tabs are still in the text the ranges count
+        pos = 0
+        for i, (level, item) in enumerate(flat):
+            line = "\t" * level + str(item)
+            if i in bold_rows:
+                self.deck.requests.append({"updateTextStyle": {
+                    "objectId": oid, "style": {"bold": True},
+                    "textRange": self._api_range(text, pos + level, pos + len(line)),
+                    "fields": "bold"}})
+            pos += len(line) + 1
         self.deck.requests.append({"createParagraphBullets": {
             "objectId": oid, "textRange": {"type": "ALL"},
             "bulletPreset": preset or self.BULLET_PRESETS[style]}})
@@ -325,32 +409,73 @@ class PageMixin:
         self.deck.requests.append({"updateParagraphStyle": {
             "objectId": oid, "style": para, "textRange": {"type": "ALL"},
             "fields": ",".join(para)}})
+        # A nested list reads as groups: open a gap above each top-level item
+        # after the first. Counted on the text as it is now, the leading tabs
+        # gone (createParagraphBullets strips them)
+        if group_gap_pt and any(level for level, _ in flat):
+            plain = "\n".join(str(item) for _, item in flat)
+            pos = 0
+            for i, (level, item) in enumerate(flat):
+                if i and level == 0:
+                    self.deck.requests.append({"updateParagraphStyle": {
+                        "objectId": oid,
+                        "style": {"spaceAbove": {"magnitude": group_gap_pt,
+                                                 "unit": "PT"}},
+                        "textRange": self._api_range(plain, pos, pos + len(str(item))),
+                        "fields": "spaceAbove"}})
+                pos += len(str(item)) + 1
         return y + height
 
     # ---- 4. Source-note line ----
 
     def source_note(self, x, y, w, source, *, notes=None, size=7.5,
-                    rule=True, prefix=None) -> float:
+                    rule=True, prefix=None, grow_up=False) -> float:
         """The source-note line and footnotes at the bottom of the page. Returns the bottom y.
 
         **Always place this on a slide that shows numbers.** Never show a
         figure you can't source. `notes` is a list of footnotes corresponding
         to a "*1" marker in the body text, shown above the source line.
         """
-        if not source or not str(source).strip():
+        has_source = bool(source and str(source).strip())
+        # Notes alone are allowed: a page whose numbers are all proposals or
+        # assumptions states their basis, and has no document to cite
+        if not has_source and not notes:
             raise ValueError(
                 t("source_note: source is empty (never show numbers without a source)"))
+        line_h = size * self._LINE * 1.2 / 72
+        rows = list(notes or []) + (
+            [f"{self._label('pages.source', prefix)}: {source}"] if has_source else [])
+        # A long citation wraps: count the lines it takes, not the rows
+        per_line = max(1.0, (w - self.TEXT_INSET_X * 2) * 72 / size)
+        lines = sum(max(1, -(-self._em(r) // per_line)) for r in rows)
+        if grow_up:
+            # `y` is where a one-line note would sit; the lines added above
+            # it push the rule up instead of into the footer
+            y -= (lines - 1) * line_h
         top = y
         if rule:
             self.shape(x, y, w, 0.01, kind="RECTANGLE",
                        fill=self.P.border, stroke=None)
             top = y + 0.01 + 0.04
-        line_h = size * self._LINE * 1.2 / 72
-        rows = list(notes or []) + [f"{self._label('pages.source', prefix)}: {source}"]
-        h = len(rows) * line_h + 0.06
+        h = lines * line_h + 0.06
         self.label(x, top, w, h, "\n".join(rows), size=size,
                    color=self.P.muted, line_spacing=120)
         return top + h
+
+    def data_needed(self, x, y, w=2.4, h=0.3, *, text=None, size=8) -> float:
+        """The sticker on a slide that still shows "?" for a number. Returns the bottom y.
+
+        A number with no source is never guessed: the slide prints "?"
+        (an evidence placeholder, ``references/evidence.md``) and carries
+        this sticker until the data arrives, so nobody mistakes the page
+        for a finished one. Remove the sticker with the last "?".
+        """
+        c = self.P.danger
+        self.shape(x, y, w, h, kind="RECTANGLE", fill=lighten(c, 0.9),
+                   stroke=c, stroke_weight=1.0,
+                   text=self._label("pages.data_needed", text), size=size,
+                   bold=True, color=c)
+        return y + h
 
     # ---- 5. Exhibit frame ----
 
@@ -441,26 +566,39 @@ class PageMixin:
     # ---- 7. Waterfall ----
 
     def waterfall(self, x, y, w, h, items, *, unit="", size=9.5,
-                  bar_ratio=0.62, max_value=None, good="up") -> float:
+                  bar_ratio=0.62, max_value=None, good=None,
+                  highlight=None) -> float:
         """A bridge of increases and decreases (waterfall). Returns the bottom y.
 
         `items` is `(label, value)` or `(label, value, kind)`. `kind` is
-        `"total"` (a sum stacked from 0) or `"delta"` (a change floating from
-        the previous total; the default). Totals are colored primary. The
-        color of a delta is decided by `good`:
+        `"total"` (a sum stacked from 0), `"delta"` (a change floating from
+        the previous total; the default) or `"reference"` (a bar from 0
+        that stands beside the bridge for comparison -- a reference case, a
+        target -- and is not part of the running sum). The color of a delta
+        is decided by `good`:
 
-        - `good="up"` (default) -- an increase is success green (a
-          revenue/profit bridge)
+        - `good="up"` -- an increase is success green (a revenue/profit
+          bridge)
         - `good="down"` -- a decrease is success green (a cost/lead-time
           reduction bridge)
+        - `good="mono"` -- one hue: totals dark, deltas light, references
+          pale; colour carries no verdict (the consulting format)
 
-        Coloring purely by sign would flip the meaning in a cost-reduction
-        context, where "a reduction" would end up red.
+        Unset, `good` follows the template's `style.waterfall` ("mono" in
+        templates/consulting-16x9.json), else "up". Coloring purely by sign
+        would flip the meaning in a cost-reduction context, where "a
+        reduction" would end up red; mono sidesteps the question.
+
+        `highlight` is an index or a label (or a list of them): those bars
+        take the palette's single highlight colour -- the one bar the page
+        is about.
 
         **The last total must match the running sum.** A mismatch raises
         `ValueError` (catching a data mix-up right here).
         """
-        if good not in ("up", "down"):
+        if good is None:
+            good = "mono" if self.style_flag("waterfall") == "mono" else "up"
+        if good not in ("up", "down", "mono"):
             raise ValueError(t("waterfall: good must be 'up' or 'down' (got {good!r})",
                                good=good))
         if len(items) < 3:
@@ -471,12 +609,16 @@ class PageMixin:
                 label, value, kind = it
             else:
                 (label, value), kind = it, "delta"
-            if kind not in ("total", "delta"):
+            if kind not in ("total", "delta", "reference"):
                 raise ValueError(t("waterfall: unknown kind '{kind}' (use total or delta)",
                                    kind=kind))
             rows.append((label, float(value), kind))
         if rows[0][2] != "total":
             raise ValueError(t("waterfall: the first item must be a total (the starting sum)"))
+        marks = highlight if isinstance(highlight, list) else (
+            [] if highlight is None else [highlight])
+        marked = {i for i, (label, _, _) in enumerate(rows)
+                  if i in marks or label in marks}
 
         # Determine the running sum and each bar's top/bottom edges
         cum, bars = 0.0, []
@@ -489,6 +631,8 @@ class PageMixin:
                           label=label, value=value, cum=cum))
                 lo, hi = 0.0, value
                 cum = value
+            elif kind == "reference":
+                lo, hi = 0.0, value
             else:
                 lo, hi = (cum, cum + value) if value >= 0 else (cum + value, cum)
                 cum += value
@@ -501,12 +645,19 @@ class PageMixin:
             raise ValueError(t("waterfall: series that go negative cannot be drawn "
                                "(the baseline is fixed at zero)"))
 
-        val_h, cat_h = 0.24, 0.30
+        cell = w / len(bars)
+        # Category labels shrink together until every word fits the slot and
+        # no label needs more than two lines; a word wider than the slot
+        # broke mid-word ("Commercia|l") and a third line ran into the footnote
+        cat_size, cat_text = _fit_category_labels(
+            [b_[0] for b_ in bars], cell - 2 * self.TEXT_INSET_X, size - 0.5)
+        max_lines = max(tx.count("\n") + 1 for tx in cat_text)
+        val_h = 0.24
+        cat_h = max(0.30, max_lines * cat_size * 1.05 * 1.2 / 72.0 + 0.04)
         plot_h = h - val_h - cat_h
         if plot_h < 0.5:
             raise ValueError(t("waterfall: h={h} is too short (values and labels take {used}in)",
                                h=h, used=val_h + cat_h))
-        cell = w / len(bars)
         bw = cell * bar_ratio
         base_y = y + val_h + plot_h
 
@@ -516,20 +667,32 @@ class PageMixin:
             bx = cx - bw / 2
             y_hi = base_y - hi / top * plot_h
             y_lo = base_y - lo / top * plot_h
-            if kind == "total":
+            if i in marked:
+                fill = self.P.highlight
+            elif kind == "total":
                 fill = self.P.primary
+            elif kind == "reference":
+                fill = self.P.shade(0.9)
+            elif good == "mono":
+                fill = self.P.shade(0.45)
             else:
                 is_good = (value >= 0) if good == "up" else (value < 0)
                 fill = self.P.success if is_good else self.P.danger
             self.shape(bx, y_hi, bw, max(0.02, y_lo - y_hi), kind="RECTANGLE",
                        fill=fill, stroke=None)
             shown = f"{value:+,.0f}{unit}" if kind == "delta" else f"{value:,.0f}{unit}"
+            if good == "mono":
+                shown = shown.replace("-", "\u2212")   # a true minus sign
             self.label(cx - cell / 2, y_hi - val_h, cell, val_h, shown,
                        size=size, bold=True, align="CENTER", valign="BOTTOM",
                        color=self.P.text)
-            self.label(cx - cell / 2, base_y + 0.04, cell, cat_h, label,
-                       size=size - 0.5, align="CENTER", valign="TOP",
+            self.label(cx - cell / 2, base_y + 0.04, cell, cat_h, cat_text[i],
+                       size=cat_size, align="CENTER", valign="TOP",
                        color=self.P.muted, line_spacing=105)
+            if kind == "reference":
+                # A reference stands apart: no bridge into or out of it
+                prev_right = None
+                continue
             # Bridging dashed line. Connects the previous bar's top (or bottom) edge to the next one
             connect_y = base_y - (hi if value >= 0 or kind == "total" else lo) / top * plot_h
             if prev_right is not None:

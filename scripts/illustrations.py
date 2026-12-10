@@ -298,13 +298,13 @@ class IllustrationMixin:
     def _icon_check(self, x, y, s, c):
         col = c if c != self.P.primary else self.P.success
         self.shape(x + 0.04 * s, y + 0.04 * s, 0.92 * s, 0.92 * s, kind="ELLIPSE",
-                   fill=col, stroke=None, text="✓", color="#FFFFFF",
+                   fill=col, stroke=None, text="✓", color=self.P.onDark,
                    size=max(8, s * 46), bold=True, **_GLYPH)
 
     def _icon_cross(self, x, y, s, c):
         col = c if c != self.P.primary else self.P.danger
         self.shape(x + 0.04 * s, y + 0.04 * s, 0.92 * s, 0.92 * s, kind="ELLIPSE",
-                   fill=col, stroke=None, text="✕", color="#FFFFFF",
+                   fill=col, stroke=None, text="✕", color=self.P.onDark,
                    size=max(8, s * 40), bold=True, **_GLYPH)
 
     def _icon_warning(self, x, y, s, c):
@@ -352,7 +352,7 @@ class IllustrationMixin:
     def _icon_code(self, x, y, s, c):
         self.shape(x + 0.02 * s, y + 0.14 * s, 0.96 * s, 0.72 * s,
                    kind="ROUND_RECTANGLE", fill=c, stroke=None, text="</>",
-                   color="#FFFFFF", size=max(7, s * 20), bold=True, **_GLYPH)
+                   color=self.P.onDark, size=max(7, s * 20), bold=True, **_GLYPH)
 
     def _icon_stack(self, x, y, s, c):
         for i in range(3):
@@ -745,7 +745,7 @@ class IllustrationMixin:
                        size=size, color=self.P.text, line_spacing=110)
         self.shape(cx - cw / 2, cy - ch / 2, cw, ch, kind="ELLIPSE",
                    fill=self.P.primary, stroke=None, text=center, size=center_size,
-                   bold=True, color="#FFFFFF", line_spacing=110)
+                   bold=True, color=self.P.onDark, line_spacing=110)
         return y + h
 
     def matrix(self, x, y, w, h, quadrants, *, x_axis=None,
@@ -913,7 +913,7 @@ class IllustrationMixin:
                       color=self.P.primary, weight=1.4, free=True)
             self.shape(cx - bw / 2, by, bw, head_h, kind="ROUND_RECTANGLE",
                        fill=self.P.primary, stroke=None, text=head,
-                       size=size_title, bold=True, color="#FFFFFF")
+                       size=size_title, bold=True, color=self.P.onDark)
             if sub and sub_h > 0.16:
                 self.label(cx - bw / 2, sub_y, bw, sub_h, sub, size=size,
                            align="CENTER", valign="BOTTOM" if up else "TOP",

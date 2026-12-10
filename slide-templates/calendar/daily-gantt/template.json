@@ -5,14 +5,42 @@
   "pack": "calendar",
   "category": "schedule",
   "description": "日付の列にタスクの帯を置き、休日を挟んだ実際の稼働日数と節目を日単位で示す",
-  "answers": ["指定期間の作業が日単位でどう並行し、休日を挟んでいつ終わるか"],
+  "answers": [
+    "指定期間の作業が日単位でどう並行し、休日を挟んでいつ終わるか"
+  ],
   "inferenceLevel": "descriptive",
-  "compatibleLayouts": ["BLANK"],
+  "compatibleLayouts": [
+    "BLANK"
+  ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print",
   "slots": {
-    "title": {"type": "string", "required": true, "maxLength": 36},
-    "start": {"type": "string", "required": true, "minLength": 8, "maxLength": 10},
-    "end": {"type": "string", "required": true, "minLength": 8, "maxLength": 10},
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": {
+        "$density": {
+          "print": 36,
+          "presentation": 36,
+          "consulting": 64
+        }
+      }
+    },
+    "start": {
+      "type": "string",
+      "required": true,
+      "minLength": 8,
+      "maxLength": 10
+    },
+    "end": {
+      "type": "string",
+      "required": true,
+      "minLength": 8,
+      "maxLength": 10
+    },
     "rows": {
       "type": "array",
       "required": true,
@@ -21,16 +49,47 @@
       "items": {
         "type": "tuple",
         "fields": [
-          {"type": "string", "minLength": 4, "maxLength": 9},
-          {"type": "string", "minLength": 1, "maxLength": 14},
-          {"type": "string", "maxLength": 6},
-          {"type": "string", "maxLength": 10},
-          {"type": "string", "maxLength": 10},
-          {"type": "number", "minimum": 0, "maximum": 1}
+          {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 9
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": {
+              "$density": {
+                "print": 14,
+                "presentation": 14,
+                "consulting": 20
+              }
+            }
+          },
+          {
+            "type": "string",
+            "maxLength": 6
+          },
+          {
+            "type": "string",
+            "maxLength": 10
+          },
+          {
+            "type": "string",
+            "maxLength": 10
+          },
+          {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
         ]
       }
     },
-    "today": {"type": "string", "default": "", "maxLength": 10},
+    "today": {
+      "type": "string",
+      "default": "",
+      "maxLength": 10
+    },
     "extraHolidays": {
       "type": "array",
       "default": [],
@@ -38,12 +97,24 @@
       "items": {
         "type": "tuple",
         "fields": [
-          {"type": "string", "minLength": 8, "maxLength": 10},
-          {"type": "string", "minLength": 1, "maxLength": 10}
+          {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 10
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          }
         ]
       }
     },
-    "source": {"type": "string", "required": true, "maxLength": 160}
+    "source": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    }
   },
   "guardrails": [
     "タイトル（結論）は 1 行・全角 36 字まで。2 行になるとカレンダーの見出しに重なる",
@@ -57,11 +128,52 @@
   "slide": {
     "layout": "BLANK",
     "figures": [
-      {"type": "governing_message", "x": 0.5, "y": 0.42, "w": 9.0, "text": {"$slot": "title"}},
-      {"type": "day_gantt", "x": 0.5, "y": 1.05, "w": 9.0, "h": 3.65,
-       "start": {"$slot": "start"}, "end": {"$slot": "end"}, "rows": {"$slot": "rows"},
-       "today": {"$slot": "today"}, "extraHolidays": {"$slot": "extraHolidays"}},
-      {"type": "source_note", "x": 0.5, "y": 4.85, "w": 9.0, "source": {"$slot": "source"}}
+      {
+        "type": "governing_message",
+        "x": 0.5,
+        "y": 0.42,
+        "w": 9.0,
+        "text": {
+          "$slot": "title"
+        }
+      },
+      {
+        "type": "day_gantt",
+        "x": 0.5,
+        "y": 1.05,
+        "w": 9.0,
+        "h": {
+          "$density": {
+            "print": 3.65,
+            "presentation": 3.65,
+            "consulting": 3.8
+          }
+        },
+        "start": {
+          "$slot": "start"
+        },
+        "end": {
+          "$slot": "end"
+        },
+        "rows": {
+          "$slot": "rows"
+        },
+        "today": {
+          "$slot": "today"
+        },
+        "extraHolidays": {
+          "$slot": "extraHolidays"
+        }
+      },
+      {
+        "type": "source_note",
+        "x": 0.5,
+        "y": 4.85,
+        "w": 9.0,
+        "source": {
+          "$slot": "source"
+        }
+      }
     ]
   }
 }

@@ -34,7 +34,7 @@ B2B の商談で使う 2 つのグラフ。**どちらも 1 つの JSON から�
   "people": [
     {"id": "kaneko", "roles": ["F", "C"], "org": "CFO", "name": "金子",
      "influence": "high", "stance": "close", "met": true,
-     "reportsTo": "fukatsu", "note": "資金・経費についての相談役"}
+     "reportsTo": "omori", "note": "資金・経費についての相談役"}
   ],
   "links": [{"from": "a", "to": "b", "label": "二人で話し合って決めている"}]
 }

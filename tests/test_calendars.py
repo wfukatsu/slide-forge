@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_deck as bd  # noqa: E402
 import calendar_pages  # noqa: E402
 import calendars as cal  # noqa: E402
-from slide_templates import load_example, load_template, render_template  # noqa: E402
+from slide_templates import _apply_density, load_example, load_template, render_template  # noqa: E402
 
 D = dt.date
 BLANK = json.loads((ROOT / "templates" / "blank-16x9.json").read_text(encoding="utf-8"))
@@ -236,7 +236,9 @@ class TemplateRenderTest(unittest.TestCase):
             with self.subTest(template_id):
                 template, _ = load_template(template_id)
                 example, _ = load_example(template_id)
-                limit = template["slots"]["title"]["maxLength"]
+                # the default density's limit (the consulting one moves the
+                # title into the consulting template's two-line title slot)
+                limit = _apply_density(template, None)["slots"]["title"]["maxLength"]
                 slide = render_template(template, {**example, "title": "あ" * limit})
                 self.assertEqual(bd.audit_figures(BLANK, {"slides": [slide]}), [])
 

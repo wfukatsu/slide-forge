@@ -33,12 +33,24 @@
     "more": {
       "type": "string",
       "default": "",
-      "maxLength": 60
+      "maxLength": {
+        "$density": {
+          "print": 60,
+          "presentation": 60,
+          "consulting": 80
+        }
+      }
     },
     "insight": {
       "type": "string",
       "required": true,
-      "maxLength": 58
+      "maxLength": {
+        "$density": {
+          "print": 58,
+          "presentation": 58,
+          "consulting": 100
+        }
+      }
     },
     "source": {
       "type": "string",
@@ -100,5 +112,9 @@
         }
       }
     ]
-  }
+  },
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print"
 }

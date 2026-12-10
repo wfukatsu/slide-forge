@@ -30,6 +30,48 @@ def em(s: str) -> float:
     return sum(1.0 if unicodedata.east_asian_width(c) in _WIDE else 0.5 for c in s)
 
 
+# Advance widths of printable ASCII (U+0020-U+007E) in the bold faces titles
+# are set in, as a fraction of the em, measured from the font files. CJK
+# characters are a full em in both. Used where a few hundredths of an em
+# decide whether a title wraps; everywhere else em()'s half-width model holds.
+FACE_ASCII = {
+    "Noto Sans JP": (
+        0.227, 0.370, 0.574, 0.590, 0.590, 0.963, 0.740, 0.325, 0.378, 0.378, 0.507, 0.590,
+        0.325, 0.370, 0.325, 0.387, 0.590, 0.590, 0.590, 0.590, 0.590, 0.590, 0.590, 0.590,
+        0.590, 0.590, 0.325, 0.325, 0.590, 0.590, 0.590, 0.514, 1.007, 0.641, 0.681, 0.656,
+        0.714, 0.615, 0.585, 0.717, 0.757, 0.330, 0.568, 0.686, 0.578, 0.853, 0.749, 0.770,
+        0.667, 0.770, 0.682, 0.624, 0.625, 0.748, 0.619, 0.915, 0.627, 0.580, 0.613, 0.378,
+        0.387, 0.378, 0.590, 0.567, 0.626, 0.591, 0.644, 0.527, 0.644, 0.581, 0.372, 0.597,
+        0.640, 0.304, 0.306, 0.604, 0.315, 0.964, 0.641, 0.626, 0.644, 0.644, 0.437, 0.495,
+        0.421, 0.637, 0.576, 0.863, 0.562, 0.574, 0.511, 0.378, 0.296, 0.378, 0.590,
+    ),
+    "M PLUS 1p": (
+        0.304, 0.425, 0.478, 0.692, 0.625, 0.901, 0.753, 0.291, 0.426, 0.426, 0.536, 0.735,
+        0.351, 0.471, 0.338, 0.546, 0.640, 0.640, 0.640, 0.640, 0.640, 0.640, 0.640, 0.640,
+        0.640, 0.640, 0.418, 0.431, 0.681, 0.755, 0.681, 0.628, 0.818, 0.715, 0.620, 0.703,
+        0.696, 0.601, 0.586, 0.756, 0.735, 0.351, 0.558, 0.678, 0.600, 0.878, 0.735, 0.798,
+        0.628, 0.798, 0.651, 0.608, 0.668, 0.705, 0.715, 0.971, 0.678, 0.698, 0.651, 0.501,
+        0.546, 0.501, 0.695, 0.609, 0.336, 0.576, 0.606, 0.540, 0.606, 0.570, 0.543, 0.601,
+        0.605, 0.335, 0.378, 0.603, 0.335, 0.843, 0.600, 0.585, 0.601, 0.601, 0.485, 0.525,
+        0.533, 0.590, 0.581, 0.831, 0.585, 0.585, 0.568, 0.535, 0.381, 0.535, 0.705,
+    ),
+}
+
+
+def face_em(s: str, face: str | None = None) -> float:
+    """Width of *s* in ems as set in *face* (bold). Faces not in FACE_ASCII,
+    Arial among them, count as Noto Sans JP: Japanese text falls back to it."""
+    table = FACE_ASCII.get(face or "") or FACE_ASCII["Noto Sans JP"]
+    total = 0.0
+    for c in s:
+        o = ord(c)
+        if 32 <= o < 127:
+            total += table[o - 32]
+        else:
+            total += 1.0 if unicodedata.east_asian_width(c) in _WIDE else 0.5
+    return total
+
+
 def fit_em(text: str, budget: float, *, ellipsis: str = "…") -> str:
     """Truncate *text* to *budget* full-width equivalents, marking the cut.
 
@@ -97,6 +139,18 @@ FIT_STEP_INSET = 0.01
 # audits keep the plain formula; fitting plans against this narrower column
 # so what it declares fitted really does.
 FIT_WIDTH = 0.95
+
+
+def min_table_row_h(size: float) -> float:
+    """The minimum height (in inches) a Slides table row actually takes.
+
+    Setting `minRowHeight` below this value doesn't shrink the row. This is
+    the text line height plus cell padding, calibrated to measurements (about
+    0.35in at size 9, 0.335in at size 8, read off LARGE thumbnails of 12-row
+    tables). Each further wrapped line adds about size × LINE_EM / 72 (a
+    two-line 8pt row measured 0.47in).
+    """
+    return max(0.28, size * 1.45 / 72 + 0.175)
 
 
 def wrapped_lines(text: str, width_in: float, size: float) -> int:

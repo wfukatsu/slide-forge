@@ -2,13 +2,13 @@
   "title": "決裁は 2 名の CEO が握り、CFO 金子が資金面の相談役になっている",
   "people": [
     {
-      "id": "fukatsu",
+      "id": "omori",
       "roles": [
         "S",
         "T"
       ],
       "org": "CEO/COO",
-      "name": "深津",
+      "name": "大森",
       "influence": "champion",
       "stance": "neutral",
       "met": true,
@@ -38,7 +38,7 @@
       "influence": "high",
       "stance": "close",
       "met": true,
-      "reportsTo": "fukatsu",
+      "reportsTo": "omori",
       "note": "資金・経費についての相談役"
     },
     {
@@ -52,7 +52,7 @@
       "influence": "medium",
       "stance": "opposed",
       "met": true,
-      "reportsTo": "fukatsu"
+      "reportsTo": "omori"
     },
     {
       "id": "kuwana",
@@ -81,7 +81,7 @@
   ],
   "links": [
     {
-      "from": "fukatsu",
+      "from": "omori",
       "to": "yamada",
       "label": "社内システムの採用は二人で話し合って決めている"
     }

@@ -5,25 +5,75 @@
   "pack": "calendar",
   "category": "year",
   "description": "年度の 12 か月を小さな月カレンダーで並べ、繁忙期・休業・重要日を色と丸で示す",
-  "answers": ["年度の中で繁忙期と重要日がどこにあるか"],
+  "answers": [
+    "年度の中で繁忙期と重要日がどこにあるか"
+  ],
   "inferenceLevel": "descriptive",
-  "compatibleLayouts": ["BLANK"],
+  "compatibleLayouts": [
+    "BLANK"
+  ],
   "example": "example.json",
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print",
   "slots": {
-    "title": {"type": "string", "required": true, "maxLength": 36},
-    "startMonth": {"type": "string", "required": true, "minLength": 6, "maxLength": 7},
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": {
+        "$density": {
+          "print": 36,
+          "presentation": 36,
+          "consulting": 64
+        }
+      }
+    },
+    "startMonth": {
+      "type": "string",
+      "required": true,
+      "minLength": 6,
+      "maxLength": 7
+    },
     "marks": {
       "type": "array",
       "required": true,
       "minItems": 1,
-      "maxItems": 20,
+      "maxItems": {
+        "$density": {
+          "print": 20,
+          "presentation": 20,
+          "consulting": 28
+        }
+      },
       "items": {
         "type": "tuple",
         "fields": [
-          {"type": "string", "minLength": 8, "maxLength": 10},
-          {"type": "string", "maxLength": 10},
-          {"type": "string", "minLength": 1, "maxLength": 12},
-          {"type": "string", "minLength": 3, "maxLength": 4}
+          {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 10
+          },
+          {
+            "type": "string",
+            "maxLength": 10
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": {
+              "$density": {
+                "print": 12,
+                "presentation": 12,
+                "consulting": 16
+              }
+            }
+          },
+          {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 4
+          }
         ]
       }
     },
@@ -34,12 +84,24 @@
       "items": {
         "type": "tuple",
         "fields": [
-          {"type": "string", "minLength": 8, "maxLength": 10},
-          {"type": "string", "minLength": 1, "maxLength": 10}
+          {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 10
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          }
         ]
       }
     },
-    "source": {"type": "string", "required": true, "maxLength": 160}
+    "source": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    }
   },
   "guardrails": [
     "タイトル（結論）は 1 行・全角 36 字まで。2 行になると月の見出しに重なる",
@@ -53,11 +115,40 @@
   "slide": {
     "layout": "BLANK",
     "figures": [
-      {"type": "governing_message", "x": 0.5, "y": 0.42, "w": 9.0, "text": {"$slot": "title"}},
-      {"type": "year_calendar", "x": 0.5, "y": 1.05, "w": 9.0, "h": 3.65,
-       "startMonth": {"$slot": "startMonth"}, "marks": {"$slot": "marks"},
-       "extraHolidays": {"$slot": "extraHolidays"}},
-      {"type": "source_note", "x": 0.5, "y": 4.85, "w": 9.0, "source": {"$slot": "source"}}
+      {
+        "type": "governing_message",
+        "x": 0.5,
+        "y": 0.42,
+        "w": 9.0,
+        "text": {
+          "$slot": "title"
+        }
+      },
+      {
+        "type": "year_calendar",
+        "x": 0.5,
+        "y": 1.05,
+        "w": 9.0,
+        "h": 3.65,
+        "startMonth": {
+          "$slot": "startMonth"
+        },
+        "marks": {
+          "$slot": "marks"
+        },
+        "extraHolidays": {
+          "$slot": "extraHolidays"
+        }
+      },
+      {
+        "type": "source_note",
+        "x": 0.5,
+        "y": 4.85,
+        "w": 9.0,
+        "source": {
+          "$slot": "source"
+        }
+      }
     ]
   }
 }

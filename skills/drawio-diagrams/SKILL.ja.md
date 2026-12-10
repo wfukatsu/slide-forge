@@ -68,6 +68,13 @@ Python 側は他のスキルと同じく、slide-forge 共有の venv（`.venv`�
 - 描画範囲はスライド上の挿入領域のアスペクト比に合わせる（全面図なら
   16:9〜2:1）。PNG 書き出しはコンテンツでクロップされるため、ページサイズは無関係
 
+- 色と書体はデッキのデザインシステムから取る。
+  `.venv/bin/python scripts/design_system.py drawio <名前> [--lang en]` を実行し、
+  出力された `node` / `nodePrimary` / `nodeAccent` / `group` / `edge` / `label`
+  のスタイル文字列を、draw.io 既定の青と灰色の代わりに使う
+  （`references/design-system.ja.md`）。名前はテンプレートの `designSystem`。
+  ない場合は `neutral`。ベンダーアイコンは元の色のままにする。
+
 ファイルはデッキ仕様の隣に保存する（例: `<deck-dir>/figures/arch.drawio`）。
 
 ## Phase 2: PNG へ書き出す

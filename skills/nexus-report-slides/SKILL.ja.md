@@ -107,6 +107,8 @@ nexus-architect プロジェクトが**いまの時点で出しているもの**
 
 ### 6. 統合・検証・生成
 
+読み物として出す場合は `templates/blank-16x9.json` の代わりに `templates/consulting-16x9.json` を使ってよい（`references/consulting-format.ja.md`）。強制はしない。
+
 ```bash
 .venv/bin/python scripts/assemble_spec.py --out out/nexus/<p>/deck.json \
     --title "<タイトル>" out/nexus/<p>/pages/

@@ -47,6 +47,9 @@ empty image frames in an existing deck.
   page's figure before authoring, unless that outline was already approved.
 - Run strict offline validation before every API write.
 - Template decorations, logos, and footers are inherited. Do not redraw them.
+- Colours and fonts in figures come from the template's design system when it
+  names one (`"designSystem"`, `references/design-system.md`); otherwise from
+  the master's theme. Do not write brand hex colours or faces into the spec.
 - Fix the source spec and regenerate. Do not patch around a source defect only
   in the generated artifact.
 - API success is not visual QA. When QA is selected, follow `slide-qa`.
@@ -64,10 +67,11 @@ for the named topic before opening a large range.
 | Canvas, flows, connectors (arrows join boxes: `node()` + `vlink` / `hlink` / `elbow`, never typed coordinates) | Relevant section of `references/diagrams.md` |
 | Dense architecture diagram | `drawio-diagrams` skill; then its routed `drawio.md` section |
 | Chart/table | Matching component in `references/charts.md` |
-| Numbers/charts that follow a spreadsheet | `references/sheets-link.md` (build the model before the spec) |
+| Numbers/charts that follow a spreadsheet | `references/sheets-link.md` (build the model before the spec); numbers that need a source, storyline, ghost deck, decision audit: `references/evidence.md` |
 | Business framework | Matching component in `references/patterns.md` |
 | Page skeleton/density; ELI5 reading level | Matching skeleton in `references/slide-patterns.md`; for a newcomer audience (`"readingLevel": "eli5"`), `references/eli5.md` |
 | Image generation/placement | Matching sections in `references/images.md` |
+| Print (read-alone) deck on a master: titles, exhibits, notes | `references/consulting-format.md`; colours and fonts stay the master's |
 | Image generation on/off, deliverable destination | `references/settings.md` |
 | Scalar or cloud icons | `icons.md` or matching section of `cloud-icons.md` |
 | Code sample | `references/code-blocks.md` |
@@ -109,10 +113,17 @@ Write the chosen density into the deck spec as well (`"density": "print"`, or
 overflowing text down to 8pt — 8, 9 and 10pt read fine on paper — while a
 presentation deck stops at 70% of each size.
 
-No template named: a new deck uses the default, `scalar-fy27` (listed first
+A read-alone print deck on a master takes its titles, exhibits and notes from
+`references/consulting-format.md` (action titles, one exhibit per page, the unit
+once in the chart header, numbered notes with a `Source:` line). Its colours and
+fonts stay the master's.
+
+No template named: a new deck uses the default, `scalar-technical` (listed first
 by `list_templates.py --json`; read its `__layoutUse_note` — content layouts
 take `bodies` as `[lead, body, source]`). An existing deck keeps its own
-template, so `--into` always needs `--template`.
+template, so `--into` always needs `--template`. A read-alone analysis deck on
+the same master uses `consulting-scalar-technical` (consulting format, Scalar
+colours; `references/consulting-format.md`).
 
 Present the page count and every page's layout, action title and picture
 (by shape: "Show Before You Tell" in `slide-patterns.md`; text-only pages as
@@ -137,7 +148,7 @@ verified; do not guess role mappings from names alone.
 
 Write one spec against the selected `templates/<id>.json`: an action title on
 every content page, and a picture on it (diagram, chart, illustration, `aiImage`).
-Load only the routed reference for each figure family.
+Load only the routed reference for each figure family. A deck whose numbers or recommendation must be defended (proposal, price, board decision) also ties every number to a source and adds a storyline and decision audit: `references/evidence.md` (the same `--dry-run` audits it; deliver `build_sources.py`'s workbook with the deck).
 
 Validate before any API call:
 

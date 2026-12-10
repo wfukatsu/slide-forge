@@ -45,7 +45,7 @@ description: >-
 
 ## デッキと連携する計画モデル
 
-前提・シナリオ・グラフを持ち、デッキの数値を追従させたい計画モデル（事業計画など）は、`build_sheet.py` ではなく `scripts/build_model.py` を使う。Sheets API で直接書き込み（xlsx を経由しない）、再生成してもシートとグラフの ID を保ち、読み手が入力したセルの値も残す。デッキが `{{sheet:名前}}` と `sheetsChart` で参照する名前付き範囲とグラフもここで作る。後の変更は `scripts/sync_deck.py` でデッキに反映する。作る前に `references/sheets-link.ja.md` を読む。
+前提・シナリオ・グラフを持ち、デッキの数値を追従させたい計画モデル（事業計画など）は、`build_sheet.py` ではなく `scripts/build_model.py` を使う。Sheets API で直接書き込み（xlsx を経由しない）、再生成してもシートとグラフの ID を保ち、読み手が入力したセルの値も残す。デッキが `{{sheet:名前}}` と `sheetsChart` で参照する名前付き範囲とグラフもここで作る。後の変更は `scripts/sync_deck.py` でデッキに反映する。作る前に `references/sheets-link.ja.md` を読む。モデル仕様の先頭にデッキのテンプレートの `"designSystem"`（と `"lang"`）を書くと、グラフの系列色と書体がデッキと揃う（`references/design-system.ja.md`）。
 
 ## クイックリファレンス
 

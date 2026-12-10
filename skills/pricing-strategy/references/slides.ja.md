@@ -57,6 +57,8 @@ Google スライドまで生成する場合は、ユーザーの Google Drive �
 .venv/bin/python scripts/build_deck.py --template templates/blank-16x9.json --spec deck.json --dry-run --strict
 ```
 
+読み物として出す場合は `blank-16x9.json` の代わりに `templates/consulting-16x9.json` を使ってよい（`references/consulting-format.ja.md`）。強制はしない。
+
 注意:
 
 - 書き出されるデータは配布用の `print` 密度の文字数に合わせている。登壇用の `--density presentation` では上限が短いので、長い文言を縮める。

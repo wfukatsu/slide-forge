@@ -33,6 +33,15 @@ class BulletListTest(unittest.TestCase):
         self.assertEqual(bullets[0]["textRange"], {"type": "ALL"})
         self.assertGreater(bottom, 1.0)
 
+    def test_a_long_japanese_item_is_not_split_into_two_items(self):
+        # Phrase wrapping inserts line breaks; in a list each break is a new
+        # paragraph, so it drew a bullet on every wrapped line
+        c = canvas()
+        items = ["人手不足と答えた企業の対策（複数回答）", "小さな会社ほど、自分で導入する余力がない"]
+        c.bullet_list(6.75, 2.25, 2.75, items)
+        text = only(c.deck.requests, "insertText")[0]["text"]
+        self.assertEqual(text, "\n".join(items))
+
     def test_numbered_style_and_preset_passthrough(self):
         c = canvas()
         c.bullet_list(0.5, 1.0, 9.0, ["a"], style="numbered")

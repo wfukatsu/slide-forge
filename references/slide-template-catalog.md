@@ -1597,7 +1597,7 @@ Guardrails:
 
 ## Read-Alone Pack (`read-alone`)
 
-Pages of high-density slides that can be read to completion on a single page (consulting-firm-style handouts). Each fits a governing message, lead-in, evidence, implication, and source onto one slide. Every template carries $density variants, so the same file renders at two densities: print (handout) and presentation (stage).
+Pages of high-density slides that can be read to completion on a single page (consulting-firm-style handouts). Each fits a governing message, lead-in, evidence, implication, and source onto one slide. Every template carries $density variants, so the same file renders at two densities: print (handout) and presentation (stage). For a whole read-alone deck in this style, use `templates/consulting-16x9.json` and follow [consulting-format.md](consulting-format.md): the same page grammar (tracker, action title, one exhibit, numbered notes and a source line), a navy single-hue palette with one amber accent, and print density by default.
 
 ### Claim and Evidence Table (`claim-evidence-table`)
 
@@ -1668,6 +1668,8 @@ Guardrails:
 ![Executive Summary](images/slide-templates/exec-summary-readable.png)
 
 Situation, complication, and resolution in three tiers plus supporting points, so the first page alone enables a decision
+
+The consulting format's default summary is different: bold conclusions with sub-bullets (a `list` with `"bold": true`, slide `"summary": true`), up to 1,800 characters on print. Use this SCR template when that frame is asked for. See [consulting-format.md](consulting-format.md).
 
 **Answers**: What, in the end, is this document asking the reader to decide?
 

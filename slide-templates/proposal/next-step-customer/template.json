@@ -22,7 +22,13 @@
     "lead": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 100,
+          "consulting": 140
+        }
+      }
     },
     "steps": {
       "type": "array",
@@ -31,25 +37,49 @@
       "maxItems": 4,
       "items": {
         "type": "string",
-        "maxLength": 20
+        "maxLength": {
+          "$density": {
+            "print": 20,
+            "presentation": 20,
+            "consulting": 24
+          }
+        }
       }
     },
     "decide": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": {
+        "$density": {
+          "print": 100,
+          "presentation": 100,
+          "consulting": 140
+        }
+      }
     },
     "rows": {
       "type": "string[][]",
       "required": true,
       "minItems": 2,
       "maxItems": 3,
-      "maxLength": 30
+      "maxLength": {
+        "$density": {
+          "print": 30,
+          "presentation": 30,
+          "consulting": 40
+        }
+      }
     },
     "source": {
       "type": "string",
       "required": true,
-      "maxLength": 200
+      "maxLength": {
+        "$density": {
+          "print": 200,
+          "presentation": 200,
+          "consulting": 200
+        }
+      }
     }
   },
   "guardrails": [
@@ -82,9 +112,21 @@
       {
         "type": "flow",
         "x": 0.5,
-        "y": 1.45,
+        "y": {
+          "$density": {
+            "print": 1.45,
+            "presentation": 1.45,
+            "consulting": 1.4
+          }
+        },
         "w": 9.0,
-        "h": 0.9,
+        "h": {
+          "$density": {
+            "print": 0.9,
+            "presentation": 0.9,
+            "consulting": 0.7
+          }
+        },
         "items": {
           "$slot": "steps"
         }
@@ -92,9 +134,21 @@
       {
         "type": "so_what",
         "x": 0.5,
-        "y": 2.45,
+        "y": {
+          "$density": {
+            "print": 2.45,
+            "presentation": 2.45,
+            "consulting": 2.3
+          }
+        },
         "w": 9.0,
-        "h": 0.85,
+        "h": {
+          "$density": {
+            "print": 0.85,
+            "presentation": 0.85,
+            "consulting": 0.8
+          }
+        },
         "text": {
           "$slot": "decide"
         },
@@ -105,7 +159,13 @@
       {
         "type": "table",
         "x": 0.5,
-        "y": 3.35,
+        "y": {
+          "$density": {
+            "print": 3.35,
+            "presentation": 3.35,
+            "consulting": 3.3
+          }
+        },
         "w": 9.0,
         "headers": [
           {
@@ -126,8 +186,20 @@
           2.2,
           1.4
         ],
-        "size": 9,
-        "rowH": 0.34
+        "size": {
+          "$density": {
+            "print": 9,
+            "presentation": 9,
+            "consulting": 8
+          }
+        },
+        "rowH": {
+          "$density": {
+            "print": 0.34,
+            "presentation": 0.34,
+            "consulting": 0.34
+          }
+        }
       },
       {
         "type": "source_note",
@@ -139,5 +211,9 @@
         }
       }
     ]
-  }
+  },
+  "examples": {
+    "consulting": "example-consulting.json"
+  },
+  "defaultDensity": "print"
 }

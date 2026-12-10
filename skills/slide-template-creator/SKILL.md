@@ -64,6 +64,13 @@ Read [primitive-selection.md](references/primitive-selection.md) when choosing
 the drawing parts. Read [design-rules.md](references/design-rules.md) for page
 structure, density, sources, and master portability.
 
+Give every template a `consulting` density branch and an
+`example-consulting.json`, so its page fills a read-alone page of
+`templates/consulting-16x9.json` (9–10pt body, 7.5–8pt tables, more rows):
+see "Density variants" in
+[template-schema.md](references/template-schema.md) and "Pages from slide
+templates" in `references/consulting-format.md`.
+
 ### 3. Approve the template outline
 
 Before editing, present and obtain approval for:

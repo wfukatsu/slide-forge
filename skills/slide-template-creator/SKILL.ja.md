@@ -50,6 +50,11 @@ rg '<term>' slide-templates scripts references
 描画部品の選定は `references/primitive-selection.md`、ページ構造・密度・出典・
 マスター可搬性は `references/design-rules.md` を読む。
 
+どのテンプレートにも `consulting` の密度の値と `example-consulting.json` を用意する。
+`templates/consulting-16x9.json` の読む資料のページ（本文 9〜10pt、表 7.5〜8pt、行を多く）を
+埋められるようにするため。`references/template-schema.md` の「Density variants」と
+`references/consulting-format.ja.md` の「スライドテンプレートから作るページ」を参照。
+
 ### 3. 骨子を承認してもらう
 
 編集前に、ID と表示名、答える問いと推論レベル、ページの骨格と意味のあるスロット、

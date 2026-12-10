@@ -1,0 +1,1672 @@
+{
+  "title": "出典つきデッキの実例: カナメ精工（架空）の技能継承のデジタル化",
+  "lang": "ja",
+  "density": "print",
+  "plainNumbers": [
+    "2",
+    "49",
+    "50",
+    "99",
+    "100",
+    "299",
+    "300",
+    "34",
+    "65"
+  ],
+  "storyline": {
+    "mode": "full",
+    "governingThought": "技能継承を主要2工程からデジタル化し、独り立ち期間と不良率を半年ごとに見て広げるかを決める",
+    "frame": [
+      "s-summary"
+    ],
+    "sections": [
+      {
+        "message": "製造業は人が減り、小さい企業ほど中途でも採れない",
+        "slides": [
+          "s-labor",
+          "s-hiring"
+        ]
+      },
+      {
+        "message": "技能継承はほとんどの企業の不安で、熟練者の退職がその中心にある",
+        "slides": [
+          "s-transfer",
+          "s-worry"
+        ]
+      },
+      {
+        "message": "小さい企業ほどデジタル化が遅いが、使った企業は手順書と動画で効果を得ている",
+        "slides": [
+          "s-digital",
+          "s-tools",
+          "s-effect"
+        ]
+      },
+      {
+        "message": "主要2工程から始めれば費用を回収でき、崩れる条件と判断の時期も先に決められる",
+        "slides": [
+          "s-options",
+          "s-economics",
+          "s-threshold",
+          "s-gates"
+        ]
+      }
+    ],
+    "requireDecisionAudit": true
+  },
+  "sources": [
+    {
+      "id": "pr",
+      "title": "「令和７年度ものづくり基盤技術の振興施策」（ものづくり白書）を本日閣議決定",
+      "publisher": "厚生労働省",
+      "url": "https://www.mhlw.go.jp/stf/houdou/newpage_00229.html",
+      "accessed": "2026-12-10",
+      "published": "2026-05",
+      "tier": "T1"
+    },
+    {
+      "id": "gaiyo",
+      "title": "2026年版 ものづくり白書 概要（厚生労働省担当部分）",
+      "publisher": "厚生労働省",
+      "url": "https://www.mhlw.go.jp/content/001705160.pdf",
+      "accessed": "2026-12-10",
+      "published": "2026-05",
+      "tier": "T1"
+    },
+    {
+      "id": "data2",
+      "title": "2026年版ものづくり白書 第1部第2章 図表データ（Excel）",
+      "publisher": "経済産業省（調査：JILPT）",
+      "url": "https://www.meti.go.jp/report/whitepaper/mono/2026/data/honbun_1_2.xlsx",
+      "accessed": "2026-12-10",
+      "published": "2026-05",
+      "tier": "T1"
+    },
+    {
+      "id": "ch43",
+      "title": "2026年版ものづくり白書 第1部第4章第3節",
+      "publisher": "経済産業省",
+      "url": "https://www.meti.go.jp/report/whitepaper/mono/2026/pdf/honbun_1_4_3.pdf",
+      "accessed": "2026-12-10",
+      "published": "2026-05",
+      "tier": "T1"
+    },
+    {
+      "id": "hr",
+      "title": "人員・育成計画 2027年度（架空）",
+      "publisher": "カナメ精工 人事部",
+      "file": "research/hr-plan-2027.xlsx",
+      "published": "2026-11",
+      "tier": "T1"
+    },
+    {
+      "id": "qa",
+      "title": "品質損失の集計 2025年度（架空）",
+      "publisher": "カナメ精工 品質保証部",
+      "file": "research/quality-loss-2025.xlsx",
+      "published": "2026-10",
+      "tier": "T1"
+    },
+    {
+      "id": "quote",
+      "title": "技能継承システム 見積書（架空）",
+      "publisher": "カナメ精工 生産技術部",
+      "file": "research/vendor-quote.pdf",
+      "published": "2026-11",
+      "tier": "T1"
+    }
+  ],
+  "dataPoints": [
+    {
+      "id": "emp23",
+      "label": "製造業の就業者数（2023年）",
+      "value": 1055,
+      "suffix": "万人",
+      "sourceId": "pr",
+      "excerpt": "製造業の就業者数は、2023年の1,055万人から2025年の1,033万人と減少した",
+      "locator": "第1節のポイント",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "emp25",
+      "label": "製造業の就業者数（2025年）",
+      "value": 1033,
+      "suffix": "万人",
+      "sourceId": "pr",
+      "excerpt": "製造業の就業者数は、2023年の1,055万人から2025年の1,033万人と減少した",
+      "locator": "第1節のポイント",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "emp24",
+      "label": "製造業の就業者数（2024年）",
+      "value": 1046,
+      "suffix": "万人",
+      "sourceId": "gaiyo",
+      "excerpt": "2024年は1,046万人",
+      "locator": "参考資料 ものづくり人材の雇用と就業動向",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "emp_drop",
+      "label": "2年間の減少",
+      "value": 22,
+      "suffix": "万人",
+      "calc": "{emp23}-{emp25}"
+    },
+    {
+      "id": "young",
+      "label": "製造業の若年就業者（34歳以下、2025年）",
+      "value": 258,
+      "suffix": "万人",
+      "sourceId": "pr",
+      "excerpt": "2025年は258万人となっている",
+      "locator": "第1節のポイント",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "old",
+      "label": "製造業の高齢就業者（65歳以上、2025年）",
+      "value": 85,
+      "suffix": "万人",
+      "sourceId": "pr",
+      "excerpt": "2025年は85万人となっている",
+      "locator": "第1節のポイント",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "keep_old",
+      "label": "技能継承のため高年齢者に継続勤務してもらう企業",
+      "value": 54.8,
+      "suffix": "%",
+      "sourceId": "pr",
+      "excerpt": "継続勤務をしてもらう割合が最も高く、54.8％",
+      "locator": "第3節のポイント",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "script"
+      }
+    },
+    {
+      "id": "nohire_49",
+      "label": "中途採用：募集したが採用できなかった（従業員49 人以下(n=1,809)）",
+      "value": 12,
+      "display": "12.0%",
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "従業員49 人以下(n=1,809) 26.5 45.6 12 15 0.9",
+      "locator": "シート「図231-3」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "nohire_99",
+      "label": "中途採用：募集したが採用できなかった（従業員50 人～ 99 人(n=1,382)）",
+      "value": 7.9,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "従業員50 人～ 99 人(n=1,382) 27.7 54.6 7.9 9.1 0.7",
+      "locator": "シート「図231-3」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "nohire_299",
+      "label": "中途採用：募集したが採用できなかった（従業員100 人～299 人(n=904)）",
+      "value": 5.8,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "従業員100 人～299 人(n=904) 29 58.1 5.8 6.9 0.3",
+      "locator": "シート「図231-3」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "nohire_300",
+      "label": "中途採用：募集したが採用できなかった（従業員300 人以上(n=247)）",
+      "value": 4,
+      "display": "4.0%",
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "従業員300 人以上(n=247) 26.7 64.8 4 4.5 -",
+      "locator": "シート「図231-3」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "nohire_ratio",
+      "label": "49人以下と300人以上の比",
+      "value": 3,
+      "display": "3倍",
+      "calc": "{nohire_49}/{nohire_300}"
+    },
+    {
+      "id": "tr_bad1",
+      "label": "技能継承：あまりうまくいっていない",
+      "value": 55.6,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "規模計(n=4,262) 1.9 31.4 55.6 10 1",
+      "locator": "シート「図233-3」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "tr_bad2",
+      "label": "技能継承：うまくいっていない",
+      "value": 10,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "規模計(n=4,262) 1.9 31.4 55.6 10 1",
+      "locator": "シート「図233-3」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "tr_bad",
+      "label": "技能継承がうまくいっていない企業",
+      "value": 65.6,
+      "display": "65.6%",
+      "calc": "{tr_bad1}+{tr_bad2}"
+    },
+    {
+      "id": "fu1",
+      "label": "将来の技能継承：不安がある",
+      "value": 23.7,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "規模計(n=4,262) 23.7 61.8 12.7 0.9 0.9",
+      "locator": "シート「図233-5」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "fu2",
+      "label": "将来の技能継承：やや不安がある",
+      "value": 61.8,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "規模計(n=4,262) 23.7 61.8 12.7 0.9 0.9",
+      "locator": "シート「図233-5」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "fu",
+      "label": "将来の技能継承に不安がある企業",
+      "value": 85.5,
+      "display": "85.5%",
+      "calc": "{fu1}+{fu2}"
+    },
+    {
+      "id": "w_aging",
+      "label": "将来の不安：熟練技能者の高齢化・退職",
+      "value": 63,
+      "display": "63.0%",
+      "sourceId": "data2",
+      "excerpt": "規模計(n=3,641) 63 51.9 37.8 57 13.8 12.5 16",
+      "locator": "シート「図233-6」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "w_hire",
+      "label": "将来の不安：若手が採用できない",
+      "value": 57,
+      "display": "57.0%",
+      "sourceId": "data2",
+      "excerpt": "規模計(n=3,641) 63 51.9 37.8 57 13.8 12.5 16",
+      "locator": "シート「図233-6」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "w_mid",
+      "label": "将来の不安：中堅従業員が不足している",
+      "value": 51.9,
+      "display": "51.9%",
+      "sourceId": "data2",
+      "excerpt": "規模計(n=3,641) 63 51.9 37.8 57 13.8 12.5 16",
+      "locator": "シート「図233-6」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "w_stay",
+      "label": "将来の不安：若手従業員が定着しない",
+      "value": 37.8,
+      "display": "37.8%",
+      "sourceId": "data2",
+      "excerpt": "規模計(n=3,641) 63 51.9 37.8 57 13.8 12.5 16",
+      "locator": "シート「図233-6」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "w_digital",
+      "label": "将来の不安：デジタル技術の導入が進んでいない",
+      "value": 16,
+      "display": "16.0%",
+      "sourceId": "data2",
+      "excerpt": "規模計(n=3,641) 63 51.9 37.8 57 13.8 12.5 16",
+      "locator": "シート「図233-6」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "nodig_49",
+      "label": "デジタル技術を活用していない（従業員49 人以下(n=1,809)）",
+      "value": 30.6,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "従業員49 人以下(n=1,809) 17.5 38.8 37 23.7 32.3 38.8 46 24.9 30.6",
+      "locator": "シート「図233-7」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "digtr_49",
+      "label": "デジタル技術の目的：技能継承の円滑化（従業員49 人以下(n=1,809)）",
+      "value": 17.5,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "従業員49 人以下(n=1,809) 17.5 38.8 37 23.7 32.3 38.8 46 24.9 30.6",
+      "locator": "シート「図233-7」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "nodig_99",
+      "label": "デジタル技術を活用していない（従業員50 人～ 99 人(n=1,382)）",
+      "value": 21.6,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "従業員50 人～ 99 人(n=1,382) 21.9 46.6 47 27.3 39.8 48.6 55.2 29.1 21.6",
+      "locator": "シート「図233-7」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "digtr_99",
+      "label": "デジタル技術の目的：技能継承の円滑化（従業員50 人～ 99 人(n=1,382)）",
+      "value": 21.9,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "従業員50 人～ 99 人(n=1,382) 21.9 46.6 47 27.3 39.8 48.6 55.2 29.1 21.6",
+      "locator": "シート「図233-7」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "nodig_299",
+      "label": "デジタル技術を活用していない（従業員100 人～299 人(n=904)）",
+      "value": 14.4,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "従業員100 人～299 人(n=904) 25.8 51.7 53.2 34.3 50 59.5 68 36.6 14.4",
+      "locator": "シート「図233-7」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "digtr_299",
+      "label": "デジタル技術の目的：技能継承の円滑化（従業員100 人～299 人(n=904)）",
+      "value": 25.8,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "従業員100 人～299 人(n=904) 25.8 51.7 53.2 34.3 50 59.5 68 36.6 14.4",
+      "locator": "シート「図233-7」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "nodig_300",
+      "label": "デジタル技術を活用していない（従業員300 人以上(n=247)）",
+      "value": 6.5,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "従業員300 人以上(n=247) 36.4 63.2 63.6 44.1 65.2 70 78.9 48.2 6.5",
+      "locator": "シート「図233-7」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "digtr_300",
+      "label": "デジタル技術の目的：技能継承の円滑化（従業員300 人以上(n=247)）",
+      "value": 36.4,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "従業員300 人以上(n=247) 36.4 63.2 63.6 44.1 65.2 70 78.9 48.2 6.5",
+      "locator": "シート「図233-7」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "nodig_ratio",
+      "label": "49人以下と300人以上の比",
+      "value": 4.7,
+      "display": "約4.7倍",
+      "calc": "{nodig_49}/{nodig_300}",
+      "tolerance": 0.05
+    },
+    {
+      "id": "t_manual",
+      "label": "技能継承に使う技術：デジタル手順書・電子マニュアル（50～99人）",
+      "value": 54.5,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "従業員50 人～ 99 人(n=303) 3.3 33.7 28.1 1.7 54.5 39.9",
+      "locator": "シート「図233-8」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "t_video",
+      "label": "技能継承に使う技術：動画によるマニュアル（50～99人）",
+      "value": 39.9,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "従業員50 人～ 99 人(n=303) 3.3 33.7 28.1 1.7 54.5 39.9",
+      "locator": "シート「図233-8」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "t_ai",
+      "label": "技能継承に使う技術：AI（画像・言語認識、生成AI含む）（50～99人）",
+      "value": 33.7,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "従業員50 人～ 99 人(n=303) 3.3 33.7 28.1 1.7 54.5 39.9",
+      "locator": "シート「図233-8」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "t_sensor",
+      "label": "技能継承に使う技術：センサー（50～99人）",
+      "value": 28.1,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "従業員50 人～ 99 人(n=303) 3.3 33.7 28.1 1.7 54.5 39.9",
+      "locator": "シート「図233-8」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "t_vr",
+      "label": "技能継承に使う技術：VR／AR／MR／SR（50～99人）",
+      "value": 3.3,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "従業員50 人～ 99 人(n=303) 3.3 33.7 28.1 1.7 54.5 39.9",
+      "locator": "シート「図233-8」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "e_visible",
+      "label": "デジタル活用の効果：継承すべき技術の見える化・標準化",
+      "value": 77.8,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "規模計(n=943) 77.8 55.4 34 49.1 2.5",
+      "locator": "シート「図233-9」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "e_time",
+      "label": "デジタル活用の効果：教育にかかる時間の短縮",
+      "value": 55.4,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "規模計(n=943) 77.8 55.4 34 49.1 2.5",
+      "locator": "シート「図233-9」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "e_none",
+      "label": "デジタル活用の効果：あまり効果はみられない",
+      "value": 2.5,
+      "suffix": "%",
+      "sourceId": "data2",
+      "excerpt": "規模計(n=943) 77.8 55.4 34 49.1 2.5",
+      "locator": "シート「図233-9」の行",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    },
+    {
+      "id": "retire",
+      "label": "5年以内に定年を迎える熟練技能者",
+      "value": 12,
+      "suffix": "人",
+      "sourceId": "hr",
+      "excerpt": "熟練技能者の定年到達 2027〜2031年度 計12名",
+      "locator": "年齢構成シート"
+    },
+    {
+      "id": "trainees",
+      "label": "新人の受け入れ（年）",
+      "value": 6,
+      "suffix": "人",
+      "sourceId": "hr",
+      "excerpt": "新卒・中途の受け入れ計画 年6名",
+      "locator": "採用計画シート",
+      "range": [
+        4,
+        8
+      ]
+    },
+    {
+      "id": "solo_now",
+      "label": "新人が独り立ちするまでの期間（現状）",
+      "value": 24,
+      "suffix": "か月",
+      "sourceId": "hr",
+      "excerpt": "独り立ち（単独作業の認定）まで平均24か月",
+      "locator": "育成実績シート"
+    },
+    {
+      "id": "months_saved",
+      "label": "独り立ちまでの短縮",
+      "value": 8,
+      "suffix": "か月",
+      "assumption": true,
+      "range": [
+        4,
+        10
+      ],
+      "basis": "動画手順書と検索で、指導つきの期間を3分の1縮めると置いた"
+    },
+    {
+      "id": "coach_hours",
+      "label": "新人1人への指導時間（月）",
+      "value": 40,
+      "suffix": "時間",
+      "sourceId": "hr",
+      "excerpt": "熟練者の指導工数 新人1名あたり月40時間",
+      "locator": "育成実績シート",
+      "range": [
+        30,
+        50
+      ]
+    },
+    {
+      "id": "wage",
+      "label": "熟練者の時間単価",
+      "value": 4000,
+      "suffix": "円",
+      "sourceId": "hr",
+      "excerpt": "熟練技能者の時間単価 4,000円",
+      "locator": "人件費シート",
+      "range": [
+        3500,
+        4500
+      ]
+    },
+    {
+      "id": "coach_saving",
+      "label": "指導時間の削減（年）",
+      "value": 7680000,
+      "display": "768万円",
+      "calc": "{trainees}*{months_saved}*{coach_hours}*{wage}",
+      "estimate": true,
+      "basis": "受け入れ人数 × 短縮月数 × 指導時間 × 時間単価",
+      "assumptions": [
+        "短縮した期間の指導時間はすべて本来の作業に戻る"
+      ]
+    },
+    {
+      "id": "scrap_loss",
+      "label": "不良による損失（年）",
+      "value": 30000000,
+      "display": "3,000万円",
+      "sourceId": "qa",
+      "excerpt": "不良・手直しによる損失 年3,000万円",
+      "locator": "集計表",
+      "range": [
+        26000000,
+        34000000
+      ]
+    },
+    {
+      "id": "scrap_cut",
+      "label": "不良の削減率",
+      "value": 10,
+      "suffix": "%",
+      "assumption": true,
+      "range": [
+        5,
+        15
+      ],
+      "basis": "作業のばらつきが原因の不良を3分の1減らすと置いた"
+    },
+    {
+      "id": "scrap_saving",
+      "label": "不良の削減（年）",
+      "value": 3000000,
+      "display": "300万円",
+      "calc": "{scrap_loss}*{scrap_cut}/100",
+      "estimate": true,
+      "basis": "不良損失 × 削減率",
+      "assumptions": [
+        "不良の3割は作業のばらつきが原因"
+      ]
+    },
+    {
+      "id": "setup",
+      "label": "導入費用",
+      "value": 9000000,
+      "display": "900万円",
+      "sourceId": "quote",
+      "excerpt": "初期費用 合計 9,000,000円",
+      "locator": "見積明細",
+      "range": [
+        8000000,
+        11000000
+      ]
+    },
+    {
+      "id": "years",
+      "label": "償却年数",
+      "value": 3,
+      "suffix": "年",
+      "choice": true,
+      "range": [
+        2,
+        4
+      ],
+      "basis": "手順書と動画は3年で作り直す前提"
+    },
+    {
+      "id": "run",
+      "label": "運用費用（年）",
+      "value": 2400000,
+      "display": "240万円",
+      "sourceId": "quote",
+      "excerpt": "年間利用料 2,400,000円",
+      "locator": "見積明細",
+      "range": [
+        2000000,
+        3000000
+      ]
+    },
+    {
+      "id": "cost_year",
+      "label": "年間費用",
+      "value": 5400000,
+      "display": "540万円",
+      "calc": "{setup}/{years}+{run}"
+    },
+    {
+      "id": "benefit",
+      "label": "年間の効果",
+      "value": 10680000,
+      "display": "1,068万円",
+      "calc": "{coach_saving}+{scrap_saving}",
+      "estimate": true,
+      "basis": "指導時間の削減 ＋ 不良の削減",
+      "assumptions": [
+        "効果は導入2年目以降の平年度で数える"
+      ]
+    },
+    {
+      "id": "net",
+      "label": "純効果（年）",
+      "value": 5280000,
+      "display": "528万円",
+      "calc": "{benefit}-{cost_year}",
+      "estimate": true,
+      "basis": "年間の効果 − 年間費用",
+      "assumptions": [
+        "効果は導入2年目以降の平年度で数える"
+      ]
+    },
+    {
+      "id": "be_months",
+      "label": "損益分岐の短縮月数",
+      "value": 2.5,
+      "display": "2.5か月",
+      "calc": "({cost_year}-{scrap_saving})/({trainees}*{coach_hours}*{wage})",
+      "estimate": true,
+      "basis": "（年間費用 − 不良の削減）÷ 1か月短縮あたりの指導時間の削減",
+      "assumptions": [
+        "不良の削減率は基本ケースのまま"
+      ]
+    },
+    {
+      "id": "months_stress",
+      "label": "ストレス時の短縮月数",
+      "value": 4,
+      "suffix": "か月",
+      "choice": true,
+      "basis": "想定の幅の下限",
+      "range": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": "cut_stress",
+      "label": "ストレス時の不良削減率",
+      "value": 5,
+      "suffix": "%",
+      "choice": true,
+      "basis": "想定の幅の下限",
+      "range": [
+        3,
+        8
+      ]
+    },
+    {
+      "id": "net_stress",
+      "label": "両方が下限のときの純効果（年）",
+      "value": -60000,
+      "display": "約−6万円",
+      "calc": "{trainees}*{months_stress}*{coach_hours}*{wage}+{scrap_loss}*{cut_stress}/100-{cost_year}",
+      "estimate": true,
+      "basis": "短縮月数と不良削減率を、どちらも想定の下限に置いた",
+      "assumptions": [
+        "費用は見積どおり"
+      ]
+    },
+    {
+      "id": "gate_solo",
+      "label": "見直す独り立ち期間",
+      "value": 20,
+      "suffix": "か月",
+      "choice": true,
+      "basis": "短縮が4か月未満では、不良の削減が小さいと赤字に近づく"
+    },
+    {
+      "id": "gate_cover",
+      "label": "主要工程の手順書カバー率の目標",
+      "value": 80,
+      "suffix": "%",
+      "choice": true,
+      "basis": "指導の大半を占める工程を先に覆う"
+    },
+    {
+      "id": "gate_scrap",
+      "label": "見直す不良の削減率",
+      "value": 5,
+      "suffix": "%",
+      "choice": true,
+      "basis": "ストレス時の下限を下回ると赤字"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sme_strategy",
+      "sourceId": "ch43",
+      "locator": "デジタル技術活用戦略の策定状況",
+      "excerpt": "「策定しておらず、予定もない」と回答した事業者の割合が半数を超えた",
+      "verified": {
+        "status": "found",
+        "at": "2026-12-10",
+        "by": "agent"
+      }
+    }
+  ],
+  "decisionAudit": {
+    "constraints": [
+      "投資は年間の設備予算の範囲（1,000万円以内）",
+      "撮影と手順書づくりは、熟練者の通常業務の時間内で行う"
+    ],
+    "alternative": {
+      "option": "再雇用の延長だけで熟練者に残ってもらう",
+      "result": "費用は小さいが、退職を数年延ばすだけで、技能は人に残ったままになる",
+      "whyRecommendationWins": "5年で12人が定年を迎え、延長しても同じ時期に重なって抜ける"
+    },
+    "failureThreshold": {
+      "input": "months_saved",
+      "value": "2.5か月",
+      "effect": "指導時間と不良の削減が年間費用を下回り、赤字になる"
+    },
+    "cases": {
+      "base": "年528万円の黒字",
+      "stress": "短縮4か月・不良5%減なら年約6万円の赤字",
+      "holdsInStress": false
+    },
+    "closeTheGap": "初期費用を主要2工程分に絞り、残りの工程は効果を確かめてから広げる",
+    "gates": [
+      {
+        "metric": "独り立ちまでの期間",
+        "threshold": "20か月超",
+        "when": "半年ごと",
+        "action": "手順書の作り方を見直す",
+        "slide": "s-gates"
+      },
+      {
+        "metric": "主要工程の手順書カバー率",
+        "threshold": "80%未満",
+        "when": "半年ごと",
+        "action": "他の工程に広げない",
+        "slide": "s-gates"
+      },
+      {
+        "metric": "不良の削減率",
+        "threshold": "5%未満",
+        "when": "半年ごと",
+        "action": "動画の対象作業を入れ替える",
+        "slide": "s-gates"
+      }
+    ],
+    "findings": [
+      {
+        "text": "両方の想定が下限だとわずかに赤字",
+        "triage": "body",
+        "slides": [
+          "s-threshold"
+        ]
+      },
+      {
+        "text": "熟練者が撮影に協力するかで効果が変わる",
+        "triage": "drop",
+        "reason": "協力の度合いは現場で試すまで測れず、判断の基準は変わらない"
+      }
+    ]
+  },
+  "slides": [
+    {
+      "layout": "COVER",
+      "title": "カナメ精工（架空）は技能継承をどうデジタル化するか"
+    },
+    {
+      "id": "s-summary",
+      "title": "主要2工程から技能継承をデジタル化し、独り立ち期間と不良率で続けるかを決める",
+      "figures": [
+        {
+          "type": "exec_summary",
+          "x": 0.5,
+          "y": 0.95,
+          "w": 9.0,
+          "h": 3.2,
+          "situation": "製造業の就業者は2年で{{dp:emp_drop}}減り、2025年は{{dp:emp25}}になった",
+          "complication": "技能継承に不安がある企業は{{dp:fu}}。小さい企業ほどデジタル技術を使っていない",
+          "resolution": "動画手順書と検索を主要2工程から入れ、半年ごとに効果を確かめて広げる",
+          "points": [
+            "デジタル化した企業の{{dp:e_visible}}が見える化・標準化の効果を挙げた",
+            "カナメ精工では2031年度までに熟練技能者{{dp:retire}}が定年を迎える"
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-labor",
+      "title": "製造業の就業者は2年で{{dp:emp_drop}}減り、2025年は{{dp:emp25}}になった",
+      "figures": [
+        {
+          "type": "vbars",
+          "x": 0.5,
+          "y": 1.15,
+          "w": 5.8,
+          "h": 3.3,
+          "items": [
+            [
+              "2023年",
+              1055,
+              "{{dp:emp23}}"
+            ],
+            [
+              "2024年",
+              1046,
+              "{{dp:emp24}}"
+            ],
+            [
+              "2025年",
+              1033,
+              "{{dp:emp25}}"
+            ]
+          ],
+          "evidence": [
+            "emp23",
+            "emp24",
+            "emp25"
+          ]
+        },
+        {
+          "type": "lead_in",
+          "x": 6.75,
+          "y": 1.15,
+          "w": 2.75,
+          "text": "34歳以下は{{dp:young}}、65歳以上は{{dp:old}}"
+        },
+        {
+          "type": "list",
+          "x": 6.75,
+          "y": 2.2,
+          "w": 2.75,
+          "items": [
+            "若手の数は近年ほぼ横ばい",
+            "高齢の就業者は緩やかに減少"
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-hiring",
+      "title": "中途で採れなかった企業は、49人以下で{{dp:nohire_49}}と300人以上の{{dp:nohire_ratio}}",
+      "figures": [
+        {
+          "type": "vbars",
+          "x": 0.5,
+          "y": 1.15,
+          "w": 5.8,
+          "h": 3.3,
+          "items": [
+            [
+              "49人以下",
+              12,
+              "{{dp:nohire_49}}"
+            ],
+            [
+              "50〜99人",
+              7.9,
+              "{{dp:nohire_99}}"
+            ],
+            [
+              "100〜299人",
+              5.8,
+              "{{dp:nohire_299}}"
+            ],
+            [
+              "300人以上",
+              4,
+              "{{dp:nohire_300}}"
+            ]
+          ],
+          "evidence": [
+            "nohire_49",
+            "nohire_99",
+            "nohire_299",
+            "nohire_300"
+          ]
+        },
+        {
+          "type": "lead_in",
+          "x": 6.75,
+          "y": 1.15,
+          "w": 2.75,
+          "text": "2022〜2024年度に中途採用を募集して、誰も採れなかった企業の割合"
+        },
+        {
+          "type": "list",
+          "x": 6.75,
+          "y": 2.3,
+          "w": 2.75,
+          "items": [
+            "小さい企業は中途採用が中心",
+            "採れない分は今いる人の育成で補う"
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-transfer",
+      "title": "技能継承に不安がある企業は{{dp:fu}}、うまくいっていない企業は{{dp:tr_bad}}",
+      "figures": [
+        {
+          "type": "metric",
+          "x": 0.5,
+          "y": 1.2,
+          "w": 2.85,
+          "h": 1.75,
+          "value": "{{dp:fu}}",
+          "caption": "将来の技能継承に不安がある"
+        },
+        {
+          "type": "metric",
+          "x": 3.575,
+          "y": 1.2,
+          "w": 2.85,
+          "h": 1.75,
+          "value": "{{dp:tr_bad}}",
+          "caption": "技能継承がうまくいっていない"
+        },
+        {
+          "type": "metric",
+          "x": 6.65,
+          "y": 1.2,
+          "w": 2.85,
+          "h": 1.75,
+          "value": "{{dp:keep_old}}",
+          "caption": "高年齢者の継続勤務で対応"
+        },
+        {
+          "type": "so_what",
+          "x": 0.5,
+          "y": 3.3,
+          "w": 9.0,
+          "h": 0.75,
+          "text": "最も多い対策は熟練者に残ってもらうこと。退職を先に延ばすだけで、技能は人に残ったまま"
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-worry",
+      "title": "将来の不安で最も多いのは、熟練技能者の高齢化・退職（{{dp:w_aging}}）",
+      "figures": [
+        {
+          "type": "hbars",
+          "x": 0.5,
+          "y": 1.2,
+          "w": 5.9,
+          "max_value": 100,
+          "items": [
+            [
+              "熟練技能者の高齢化・退職",
+              63,
+              "{{dp:w_aging}}"
+            ],
+            [
+              "若手が採用できない",
+              57,
+              "{{dp:w_hire}}"
+            ],
+            [
+              "中堅従業員が不足",
+              51.9,
+              "{{dp:w_mid}}"
+            ],
+            [
+              "若手が定着しない",
+              37.8,
+              "{{dp:w_stay}}"
+            ],
+            [
+              "デジタル技術の導入が進まない",
+              16,
+              "{{dp:w_digital}}"
+            ]
+          ],
+          "evidence": [
+            "w_aging",
+            "w_hire",
+            "w_mid",
+            "w_stay",
+            "w_digital"
+          ]
+        },
+        {
+          "type": "lead_in",
+          "x": 6.75,
+          "y": 1.2,
+          "w": 2.75,
+          "text": "不安がある企業に、その中身を聞いた（複数回答）"
+        },
+        {
+          "type": "list",
+          "x": 6.75,
+          "y": 2.3,
+          "w": 2.75,
+          "items": [
+            "人の不足が上位を占める",
+            "デジタルの遅れを挙げる企業は少ない"
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-digital",
+      "title": "49人以下の{{dp:nodig_49}}はデジタル技術を使わず、300人以上の{{dp:nodig_ratio}}",
+      "figures": [
+        {
+          "type": "vbars_grouped",
+          "x": 0.5,
+          "y": 1.15,
+          "w": 5.8,
+          "h": 3.3,
+          "categories": [
+            "49人以下",
+            "50〜99人",
+            "100〜299人",
+            "300人以上"
+          ],
+          "series": [
+            [
+              "デジタル技術を使っていない",
+              [
+                30.6,
+                21.6,
+                14.4,
+                6.5
+              ]
+            ],
+            [
+              "目的に技能継承を挙げた",
+              [
+                17.5,
+                21.9,
+                25.8,
+                36.4
+              ]
+            ]
+          ],
+          "unit": "%",
+          "evidence": [
+            "nodig_49",
+            "nodig_99",
+            "nodig_299",
+            "nodig_300",
+            "digtr_49",
+            "digtr_99",
+            "digtr_299",
+            "digtr_300"
+          ]
+        },
+        {
+          "type": "lead_in",
+          "x": 6.75,
+          "y": 1.15,
+          "w": 2.75,
+          "text": "中小企業ではデジタル活用の戦略を「策定しておらず、予定もない」が半数を超える"
+        },
+        {
+          "type": "list",
+          "x": 6.75,
+          "y": 2.45,
+          "w": 2.75,
+          "items": [
+            "大きい企業ほど継承に使う"
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto",
+          "cite": [
+            "sme_strategy"
+          ]
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-tools",
+      "title": "50〜99人の企業の技能継承は、手順書（{{dp:t_manual}}）と動画（{{dp:t_video}}）が中心",
+      "figures": [
+        {
+          "type": "hbars",
+          "x": 0.5,
+          "y": 1.2,
+          "w": 5.9,
+          "max_value": 100,
+          "items": [
+            [
+              "デジタル手順書・電子マニュアル",
+              54.5,
+              "{{dp:t_manual}}"
+            ],
+            [
+              "動画によるマニュアル",
+              39.9,
+              "{{dp:t_video}}"
+            ],
+            [
+              "AI（画像・言語認識、生成AI）",
+              33.7,
+              "{{dp:t_ai}}"
+            ],
+            [
+              "センサー",
+              28.1,
+              "{{dp:t_sensor}}"
+            ],
+            [
+              "VR／AR／MR／SR",
+              3.3,
+              "{{dp:t_vr}}"
+            ]
+          ],
+          "evidence": [
+            "t_manual",
+            "t_video",
+            "t_ai",
+            "t_sensor",
+            "t_vr"
+          ]
+        },
+        {
+          "type": "lead_in",
+          "x": 6.75,
+          "y": 1.2,
+          "w": 2.75,
+          "text": "技能継承にデジタル技術を使う企業が、使っている技術（複数回答）"
+        },
+        {
+          "type": "list",
+          "x": 6.75,
+          "y": 2.3,
+          "w": 2.75,
+          "items": [
+            "高価な機器より文書と動画",
+            "当社の規模に近い層の値"
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-effect",
+      "title": "デジタル化した企業の{{dp:e_visible}}が見える化の効果を挙げ、効果なしは{{dp:e_none}}",
+      "figures": [
+        {
+          "type": "metric",
+          "x": 0.5,
+          "y": 1.2,
+          "w": 2.85,
+          "h": 1.75,
+          "value": "{{dp:e_visible}}",
+          "caption": "技術の見える化・標準化"
+        },
+        {
+          "type": "metric",
+          "x": 3.575,
+          "y": 1.2,
+          "w": 2.85,
+          "h": 1.75,
+          "value": "{{dp:e_time}}",
+          "caption": "教育にかかる時間の短縮"
+        },
+        {
+          "type": "metric",
+          "x": 6.65,
+          "y": 1.2,
+          "w": 2.85,
+          "h": 1.75,
+          "value": "{{dp:e_none}}",
+          "caption": "あまり効果はみられない"
+        },
+        {
+          "type": "lead_in",
+          "x": 0.5,
+          "y": 3.3,
+          "w": 9.0,
+          "text": "教育時間の短縮を挙げた企業は半数を超える。カナメ精工の試算もこの効果を中心に置く"
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-options",
+      "title": "選択肢3つのうち、主要2工程から始める案が費用と効果の釣り合いが良い",
+      "figures": [
+        {
+          "type": "rating_matrix",
+          "x": 0.5,
+          "y": 1.15,
+          "w": 9.0,
+          "columns": [
+            "技能が残る",
+            "効果が早く出る",
+            "初期費用の小ささ",
+            "現場の負担の小ささ"
+          ],
+          "rows": [
+            [
+              "主要2工程から段階的に入れる",
+              [
+                3,
+                3,
+                3,
+                3
+              ]
+            ],
+            [
+              "全工程に一斉に入れる",
+              [
+                4,
+                2,
+                1,
+                1
+              ]
+            ],
+            [
+              "再雇用の延長だけで対応する",
+              [
+                1,
+                2,
+                4,
+                4
+              ]
+            ]
+          ],
+          "label_w": 2.8
+        },
+        {
+          "type": "lead_in",
+          "x": 0.5,
+          "y": 3.0,
+          "w": 9.0,
+          "text": "再雇用の延長は今いちばん多い対策だが、退職を先に延ばすだけで技能は人に残る"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-economics",
+      "title": "独り立ちが{{dp:months_saved}}縮めば、費用を引いても年{{dp:net}}が残る",
+      "figures": [
+        {
+          "type": "waterfall",
+          "x": 0.5,
+          "y": 1.1,
+          "w": 5.8,
+          "h": 2.45,
+          "items": [
+            [
+              "年間の効果",
+              1068,
+              "total"
+            ],
+            [
+              "年間費用",
+              -540
+            ],
+            [
+              "純効果",
+              528,
+              "total"
+            ]
+          ],
+          "unit": "万円",
+          "evidence": [
+            "benefit",
+            "cost_year",
+            "net"
+          ]
+        },
+        {
+          "type": "lead_in",
+          "x": 6.75,
+          "y": 1.15,
+          "w": 2.75,
+          "text": "独り立ちを{{dp:solo_now}}から{{dp:months_saved}}縮める。新人は年{{dp:trainees}}"
+        },
+        {
+          "type": "list",
+          "x": 6.75,
+          "y": 2.3,
+          "w": 2.75,
+          "items": [
+            "指導時間の削減 {{dp:coach_saving}}",
+            "不良の削減 {{dp:scrap_saving}}"
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-threshold",
+      "title": "独り立ちの短縮が{{dp:be_months}}を下回ると、投資は赤字になる",
+      "figures": [
+        {
+          "type": "metric",
+          "x": 0.5,
+          "y": 1.2,
+          "w": 2.85,
+          "h": 1.75,
+          "value": "{{dp:be_months}}",
+          "caption": "損益分岐の短縮月数"
+        },
+        {
+          "type": "metric",
+          "x": 3.575,
+          "y": 1.2,
+          "w": 2.85,
+          "h": 1.75,
+          "value": "{{dp:retire}}",
+          "caption": "2031年度までに定年の熟練技能者"
+        },
+        {
+          "type": "metric",
+          "x": 6.65,
+          "y": 1.2,
+          "w": 2.85,
+          "h": 1.75,
+          "value": "{{dp:net_stress}}",
+          "caption": "短縮{{dp:months_stress}}・不良{{dp:cut_stress}}減のとき"
+        },
+        {
+          "type": "lead_in",
+          "x": 0.5,
+          "y": 3.3,
+          "w": 9.0,
+          "text": "両方が下限だとわずかに赤字。初期費用を主要2工程分に絞れば、下限でも黒字に戻る"
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "id": "s-gates",
+      "title": "3つの指標を半年ごとに見て、残りの工程に広げるかを決める",
+      "figures": [
+        {
+          "type": "cards",
+          "x": 0.5,
+          "y": 1.15,
+          "w": 9.0,
+          "h": 2.0,
+          "items": [
+            [
+              "独り立ちまでの期間",
+              "{{dp:gate_solo}}を超えたら手順書の作り方を見直す"
+            ],
+            [
+              "手順書のカバー率",
+              "主要工程で{{dp:gate_cover}}に届くまで他工程に広げない"
+            ],
+            [
+              "不良の削減率",
+              "{{dp:gate_scrap}}未満なら動画の対象作業を入れ替える"
+            ]
+          ],
+          "icons": [
+            "clock",
+            "document",
+            "chart"
+          ]
+        },
+        {
+          "type": "lead_in",
+          "x": 0.5,
+          "y": 3.45,
+          "w": 9.0,
+          "text": "最初の判定は導入から半年後。熟練者が退職する前に、撮るべき作業から撮る"
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.78,
+          "w": 9.0,
+          "source": "auto"
+        }
+      ],
+      "layout": "TITLE_ONLY"
+    },
+    {
+      "layout": "CLOSING"
+    }
+  ]
+}

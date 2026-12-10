@@ -1,0 +1,139 @@
+{
+  "$description": "Scalar FY27 master (templates/scalar-fy27.json): extracted from the master, which stays the truth. Bound to it: figure text is M PLUS 1p.",
+  "color": {
+    "$type": "color",
+    "role": {
+      "text": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0588,
+            0.0902,
+            0.1647
+          ],
+          "hex": "#0F172A"
+        }
+      },
+      "muted": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.302,
+            0.3804,
+            0.4706
+          ],
+          "hex": "#4D6178"
+        }
+      },
+      "page": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#FFFFFF"
+        }
+      },
+      "surfaceAlt": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.902,
+            0.9451,
+            0.9765
+          ],
+          "hex": "#E6F1F9"
+        }
+      },
+      "positive": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2196,
+            0.502,
+            0.102
+          ],
+          "hex": "#38801A"
+        }
+      },
+      "negative": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8118,
+            0.051,
+            0.102
+          ],
+          "hex": "#CF0D1A"
+        }
+      },
+      "info": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0,
+            0.4549,
+            0.7529
+          ],
+          "hex": "#0074C0"
+        }
+      },
+      "warning": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9098,
+            0.451,
+            0.102
+          ],
+          "hex": "#E8731A"
+        }
+      },
+      "primary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0,
+            0.2588,
+            0.4
+          ],
+          "hex": "#004266"
+        }
+      },
+      "secondary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4196,
+            0.451,
+            0.502
+          ],
+          "hex": "#6B7380"
+        }
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "heading": {
+      "default": {
+        "$value": "M PLUS 1p"
+      }
+    },
+    "body": {
+      "default": {
+        "$value": "M PLUS 1p"
+      }
+    }
+  },
+  "$extensions": {
+    "dev.slide-forge": {
+      "name": "scalar-fy27",
+      "slidesFontMenu": [
+        "M PLUS 1p"
+      ]
+    }
+  }
+}

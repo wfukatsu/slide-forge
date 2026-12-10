@@ -45,6 +45,11 @@ examples live in `examples/charts-demo.json` (a live demo of 5 of the 6 types, e
   CVD ΔE ≥ 9.2). Do not reorder or cycle it. A single-series bar chart uses primary alone.
 - **Text uses body colors** (text / muted). Series identification is carried by the legend's
   color swatches.
+- **Consulting template.** On a template with `style.palette: "sequential"`
+  (`templates/consulting-16x9.json`), the series run along one hue (`style.scale`,
+  dark to pale) instead of the list above, and the accent (`style.highlight`) marks
+  only the focal series; pass `colors` only to mark that series. See
+  [consulting-format.md](consulting-format.md).
 - Green and dark yellow have contrast under 3:1 against a white background, so **do not
   remove the legend and direct value labels** (they are on by default).
 - Only use charts for numbers that have a source. Do not place a chart purely for decoration.
@@ -94,6 +99,10 @@ d.vbars(x, y, w, h, items,      # items: (label, value) or (label, value, displa
 Values are labeled directly above each bar. Even for a time series, if there are only 3–4
 points, vertical bars read more easily than a line chart.
 
+On a read-alone deck, write the unit once in a `chart_header` above the chart
+(`"metric / unit"`) and keep the value labels bare numbers. Do not also pass
+`unit` here; `unit` stays for charts that have no header.
+
 ## vbars_grouped — grouped vertical bars
 
 ```python
@@ -125,6 +134,17 @@ d.vbars_stacked(x, y, w, h, categories, series,
   leaving the upper half empty due to `_nice_ceil`'s rounding up). Can also be set explicitly
   via `max_value`.
 
+## hbars — horizontal bars
+
+```python
+d.hbars(x, y, w, rows,          # rows: (label, value, display string)
+        size=11, value_size=12, min_size=7)
+```
+
+`size` and `value_size` set the label and value text. All rows shrink together (down
+to `min_size`) until the longest label fits its lines and the widest value fits on one
+line, so no value wraps and no row is set at a different size.
+
 ## linechart
 
 ```python
@@ -134,14 +154,26 @@ d.linechart(x, y, w, h, labels, series,
             grid=4,               # number of horizontal grid divisions
             unit="",              # attached only to the topmost tick ("ms", etc.)
             markers=True,
-            end_values=False,     # attach a value only at the last point of each series
-            axis_w=0.6)           # tick-label column width; widens automatically for long ticks
+            end_values=False,     # True | "name" | "both": labels at the line ends
+            axis_w=0.6,           # tick-label column width; widens automatically for long ticks
+            forecast_from=None,   # index from which the series are dashed (forecast)
+            divider_labels=None,  # the two labels of the Actual | Forecast divider
+            ref_lines=None,       # [{"value": v, "label": "..."}]: reference lines
+            label_every=None)     # thin the x-axis labels; automatic if omitted so none wraps
 ```
 
 - **A single axis only.** There is deliberately no API for overlaying two quantities with
   different scales (e.g., counts and dollars) on one chart. Either place two charts
   side-by-side or normalize to a common index.
 - Not every point gets a value label (only the endpoint, via `end_values`).
+- A value of `None` (JSON `null`) is a gap: the line breaks there. Do not invent a
+  value for a series that starts later.
+- `forecast_from=i` draws the points from index `i` on as dashed, with an Actual |
+  Forecast divider (labels from `divider_labels`).
+- `end_values=True` writes each series' last value; `"name"` writes the series name at
+  the line end instead, so no legend is needed; `"both"` writes name and value. The end
+  labels sit right of the plot and are pushed apart when they would collide.
+- `ref_lines` draws reference lines that carry their own label.
 
 ## pie
 
@@ -233,4 +265,5 @@ Keys can be either snake_case or camelCase (`colWidths` → `col_widths`).
 - A line chart's tick-label width (`axis_w`) automatically widens based on the tick strings,
   which narrows the plot area accordingly. For large-magnitude values, move the unit out via
   `unit` to cut digits (e.g., 12,000ms → 12s, ¥34,000,000 → use "millions of yen" as the
-  unit).
+  unit). On a read-alone deck the unit goes once into a `chart_header` (see the
+  `vbars` note) rather than into the value labels.

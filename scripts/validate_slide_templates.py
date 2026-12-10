@@ -54,7 +54,9 @@ def main() -> int:
         return 1
     if args.skip_layout:
         return 0
-    spec = {"title": "Slide template validation", "slides": rendered}
+    # A catalogue of every template, not a deck: the visual-first audit
+    # (pictures per page, text per page) judges a real deck's story.
+    spec = {"title": "Slide template validation", "visualFirst": False, "slides": rendered}
     with tempfile.TemporaryDirectory(prefix="slide-template-") as tmp:
         spec_path = Path(tmp) / "deck.json"
         spec_path.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n",
