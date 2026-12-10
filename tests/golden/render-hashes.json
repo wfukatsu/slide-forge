@@ -1,15 +1,15 @@
 {
-  "examples/charts-demo.json @ templates/blank-16x9.json": "16e013d0a06eb787727bf0185a8f6a68bfe57cbeaf4a19f0503bfd1932cd10e2",
+  "examples/charts-demo.json @ templates/blank-16x9.json": "3d0f5ccb2626b1b566d8fb8b9a8b13c4d9047e2b0c0a516cc331d04f00538d78",
   "examples/cloud-architecture.json @ templates/blank-16x9.json": "bdd546561edc57043588b64bb9ebf7450808965ce9f78058d0cdd44614a83df7",
   "examples/event-announcement.json @ templates/blank-16x9.json": "c437a5cb51aba50a077e1acd5b3d95bb88f56ccc55813d24430d8cf05d9eb834",
   "examples/code-blocks-demo.json @ templates/blank-16x9.json": "bcb695ed004a65268a3c76d4f7554517ef4b43ed682ee17ffa1c7d42b160faa0",
   "examples/evidence-manufacturing-demo.json @ templates/blank-16x9.json": "1e4d910490ff21fd296e48af3c9146f6e5afdbd458d90800422354e4822b10c8",
-  "examples/read-alone-guide.json @ templates/blank-16x9.json": "8988541c50d4cd5dc26d25493d492be519aafd80e7dd35dac78f000e6232d2d9",
+  "examples/read-alone-guide.json @ templates/blank-16x9.json": "e362fce10de484e80b5dfaa1fcebba92090d712d092557fd613afc3f2364c55e",
   "examples/evidence-demo.json @ templates/blank-16x9.json": "366dcb7f347908112440519c3ef1054b4c080af7e6cce2ec6e020791fd91266d",
-  "examples/consulting-format-demo.json @ templates/consulting-16x9.json": "60daa16fad5fc5eb7481cb9bfc73cbb96cc0ac2f2d71981803e89042256f86cb",
-  "examples/charts-demo.json @ templates/consulting-16x9.json": "c319eaf6d28f6fc3dc0cb901dd9d8d401654c3ed5e84d48e391d0817d602381f",
-  "examples/charts-demo.json @ templates/scalar-2026.json": "483596191099776aca61daa198bbab3a66ed610e73b30eab59beabbd431b65b9",
-  "examples/read-alone-guide.json @ templates/scalar-2026.json": "6cf7a6fbcdb8ecea1de4d699ae6d97dd71f1de284b0a1dc5239ea46c2fa687cd",
-  "examples/charts-demo.json @ templates/corporate.json": "66446ff94d1e04828a2d87403d23e969e29375179f87556be13f955a884d2164",
-  "examples/charts-demo.json @ templates/scalar-fy27.json": "fd9d38dbb1f47cdb0a69d5338d455b1ceebe5d1492f5361cf57527a1f1fe0903"
+  "examples/consulting-format-demo.json @ templates/consulting-16x9.json": "a96fa879cd815fd717f04b3a4fed123372cbb1379b46431c64b0300db5bda7d3",
+  "examples/charts-demo.json @ templates/consulting-16x9.json": "08286e8a7eb3ef3305ab72c0ce8d8de5e3181eb3197269fd70db3a22d99f439d",
+  "examples/charts-demo.json @ templates/scalar-2026.json": "458626bcfa1adcb0f51e4d64dd4e70656328be841e9ca3dccd8f4f90f2d65254",
+  "examples/read-alone-guide.json @ templates/scalar-2026.json": "50f3b94b27e84839fda4ade0cad612db6121ac61da6092c71cfb5305f46dd049",
+  "examples/charts-demo.json @ templates/corporate.json": "e733718599ed4e7dc01c89e84053d4020924208d4b38ee56a4ef24d2f7096ef8",
+  "examples/charts-demo.json @ templates/scalar-fy27.json": "bd47dccd3194fdb00f12b6a31bd45e6b43b007edc93665fd8893e41c1c7979f5"
 }

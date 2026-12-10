@@ -592,7 +592,9 @@ class ChartMixin:
                 if v is not None:
                     right_txt.append(end_text(name, v))
         right_txt += [str(r.get("label", "")) for r in (ref_lines or [])]
-        right_w = (max(self._em(s_) for s_ in right_txt) * 8.5 / 72.0 + 0.3
+        # The label box keeps a 0.1in inset each side, and bold digits run
+        # wider than the em estimate: without the margin "80ms" wrapped
+        right_w = (max(self._em(s_) for s_ in right_txt) * 8.5 / 72.0 * 1.15 + 0.4
                    if right_txt else 0.0)
         right_w = min(right_w, w * 0.3)
 
