@@ -34,7 +34,7 @@ This is distinct from `influence-map` (`slide-templates/b2b-sales/`), which plac
   "people": [
     {"id": "kaneko", "roles": ["F", "C"], "org": "CFO", "name": "金子",
      "influence": "high", "stance": "close", "met": true,
-     "reportsTo": "fukatsu", "note": "資金・経費についての相談役"}
+     "reportsTo": "omori", "note": "資金・経費についての相談役"}
   ],
   "links": [{"from": "a", "to": "b", "label": "二人で話し合って決めている"}]
 }

@@ -6,25 +6,25 @@
       "g2.goal-agreed 業務ゴール合意",
       "met",
       "6/12 議事録・部長の発言",
-      "深津"
+      "担当 AE"
     ],
     [
       "g2.requirements-agreed 要件合意",
       "partial",
       "機能要件のみ。非機能は未",
-      "深津 / SA"
+      "担当 AE / SA"
     ],
     [
       "g2.three-maps 3 マップ作成",
       "met",
       "8/05 作成・8/08 顧客確認",
-      "深津"
+      "担当 AE"
     ],
     [
       "g2.buying-process 購買プロセス",
       "unmet",
       "稟議ルート未確認",
-      "深津"
+      "担当 AE"
     ],
     [
       "g2.wps-done WPS 実施",
