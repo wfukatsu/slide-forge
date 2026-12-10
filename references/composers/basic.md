@@ -53,11 +53,14 @@ one-line description of what the section covers.
 ## Executive summary
 
 The conclusion, before the argument. This one is *not* a placeholder page: it
-carries structure, so it is a figure.
+carries structure.
 
-**Build it with**: the `exec_summary` figure (situation / complication /
-resolution plus supporting points), or the `exec-summary-readable` slide
-template for a read-alone document. See [slide-patterns.md](../slide-patterns.md).
+**Build it with**: on a read-alone deck, a `list` of bold conclusions, each with 1–3
+sub-bullets (`"bold": true`; slide `"summary": true`, up to 1,800 characters in print).
+This is the default ([consulting-format.md](../consulting-format.md)). The
+`exec_summary` figure (SCR: situation / complication / resolution plus supporting
+points) is the optional frame, used when asked for it. The `exec-summary-readable`
+slide template is in the read-alone pack. See [slide-patterns.md](../slide-patterns.md).
 
 ## Closing
 

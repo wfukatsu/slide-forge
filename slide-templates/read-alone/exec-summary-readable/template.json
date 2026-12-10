@@ -4,7 +4,7 @@
   "displayName": "エグゼクティブサマリー",
   "pack": "read-alone",
   "category": "summary",
-  "description": "状況→課題→答えの 3 段と支える論点で、最初の 1 枚だけで意思決定できる状態にする",
+  "description": "状況→課題→答えの 3 段と支える論点で、最初の 1 枚だけで意思決定できる状態にする。3 段の枠組みを求められたときに使う（既定のサマリーは exec-summary-bullets）",
   "answers": ["この資料は結局何を決めてほしいのか"],
   "inferenceLevel": "strategic",
   "compatibleLayouts": ["BLANK"],

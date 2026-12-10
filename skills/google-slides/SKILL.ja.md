@@ -18,7 +18,7 @@ Claude Code を主ホストとする。Codex と Antigravity も同じ共有ス�
 ## 重要事項
 
 - **スコープ**: 登録済みコーポレートマスターを使わずにデッキを構築する。パスは 2 つあり、どちらも本リポジトリの共有エンジン上で動く:
-  - **仕様パス** — `templates/blank-16x9.json` + `scripts/build_deck.py --spec deck.json`。テキスト・図表中心の典型的なデッキ向け
+  - **仕様パス** — `templates/blank-16x9.json` + `scripts/build_deck.py --spec deck.json`。テキスト・図表中心の典型的なデッキ向け。読むための分析資料・配布資料は `templates/consulting-16x9.json` を使う（`references/consulting-format.md` 参照）
   - **コードファーストパス** — デッキを Python モジュール（`deckkit.py`）として書き、座標をオフラインで検証してから `scripts/render_deck.py` でレンダリングする。図の多い素材向け
 - **ルーティング**:
   - ユーザーがテンプレート/マスターの URL を持っている、または既存のコーポレートレイアウトにテキストを流し込みたい → `google-slides-template` スキル
@@ -37,6 +37,7 @@ Claude Code を主ホストとする。Codex と Antigravity も同じ共有ス�
 | タスク | 場所 |
 |------|-------|
 | JSON 仕様からビルド | `scripts/build_deck.py` + `templates/blank-16x9.json` |
+| 読むための分析資料・配布資料（コーポレートマスターなし） | `scripts/build_deck.py` + `templates/consulting-16x9.json` + `references/consulting-format.md` |
 | デッキを Python で書く | `scripts/deckkit.py`（+ `examples/pattern-gallery/deck.py`、`examples/scalardb-scalardl/deck.py` — grep して使う。全文は読まない） |
 | レイアウトをオフラインで検証（API 不要） | `scripts/validate_layout.py` + [references/layout-contract.md](../../references/layout-contract.ja.md) |
 | Python デッキをレンダリング | `scripts/render_deck.py` |
@@ -115,7 +116,7 @@ Claude Code を主ホストとする。Codex と Antigravity も同じ共有ス�
 
 ### 仕様パス
 
-`templates/blank-16x9.json` に対して `deck.json` を書く。図表の機能はすべて仕様から使える: 図（`diagrams.py` の Canvas）、チャート/表（`charts.py`）、図形描画のピクトグラムとメタファー図（`illustrations.py`）、ビジネスフレームワーク図（`patterns.py`）、ページ骨格と分析図（`pages.py`）、Scalar ピクトグラム（`icons.py`）、クラウドアイコン（`cloud_icons.py`）、AI 画像（`images.py`）。仕様の書式は [references/template-schema.md](../../references/template-schema.ja.md) を、各部品は各モジュールのリファレンスを参照する。
+`templates/blank-16x9.json` に対して `deck.json` を書く。読むための分析資料・配布資料なら `templates/consulting-16x9.json` に対して書く（`references/consulting-format.md`）。`lang` は仕様の文言から自動判定される（CJK 文字が 5% 未満なら en、30% を超えれば ja）。dry-run が結果を表示する。図表の機能はすべて仕様から使える: 図（`diagrams.py` の Canvas）、チャート/表（`charts.py`）、図形描画のピクトグラムとメタファー図（`illustrations.py`）、ビジネスフレームワーク図（`patterns.py`）、ページ骨格と分析図（`pages.py`）、Scalar ピクトグラム（`icons.py`）、クラウドアイコン（`cloud_icons.py`）、AI 画像（`images.py`）。仕様の書式は [references/template-schema.md](../../references/template-schema.ja.md) を、各部品は各モジュールのリファレンスを参照する。
 
 ### コードファーストパス
 
@@ -139,7 +140,7 @@ grep -n "^def \|slide(\|plain(" examples/scalardb-scalardl/deck.py
 - **アクションタイトル**: すべてのコンテンツスライドのタイトルは、ラベルではなく結論の文にする
 - **語る前に見せる**: 各ページの図は中身の形から選ぶ（`references/slide-patterns.ja.md` の「語る前に見せる」）。並列の項目 → `icons` 付きの `cards`、絞り込み → `funnel`、手順 → `flow`、数値 → グラフ。表は 3 つ以上の属性を見比べるときだけ。詳細はスピーカーノートへ。`--strict` は図のない本文ページで失敗する。承認済みの文字のページだけ `"textOnly": "<理由>"` を付ける
 - **コネクタは図形に接続する**。自由座標の線として描かない — API は線の端点を検証しないため、外れた矢印は QA まで見えない
-- 本文 12pt 以上、タイトル 20pt 以上。WCAG AA コントラスト（4.5:1）。箇条書きは最大 6 個程度、1 スライド 1 メッセージ、60-30-10 の配色規則
+- 登壇用のデッキ: 本文 12pt 以上、タイトル 20pt 以上。WCAG AA コントラスト（4.5:1）。箇条書きは最大 6 個程度、1 スライド 1 メッセージ、60-30-10 の配色規則。読むための（`print`）デッキ: 本文 9〜10pt、注 7.5pt、箇条書きは 2 階層まで、1 色相とアクセント 1 色、番号付きの注と `Source:` 行（`references/consulting-format.ja.md`）
 - クラウドアイコン名を推測しない — `scripts/cloud_icons.py --search <term>` で検索する。ベンダーアイコンの再着色・回転・反転はライセンス条項で禁止されている
 - スライド種別ごとの指針: 合致する Composer とスライドパターンの節だけを読み込む
 
@@ -147,7 +148,7 @@ grep -n "^def \|slide(\|plain(" examples/scalardb-scalardl/deck.py
 
 ## Phase 3: 検証（あらゆる API 呼び出しの前に）
 
-仕様パス:
+仕様パス（読むための分析資料・配布資料では `--template templates/consulting-16x9.json` を使う。`references/consulting-format.md` 参照）:
 
 ```bash
 .venv/bin/python scripts/build_deck.py --template templates/blank-16x9.json \
@@ -178,7 +179,7 @@ dry-run が検査する（`references/evidence.md`）。コードファースト
 
 ## Phase 4: 生成
 
-仕様パス:
+仕様パス（読むための分析資料・配布資料では `--template templates/consulting-16x9.json` を使う。`references/consulting-format.md` 参照）:
 
 ```bash
 .venv/bin/python scripts/build_deck.py --template templates/blank-16x9.json \

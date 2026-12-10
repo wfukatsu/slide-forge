@@ -71,9 +71,13 @@ from patterns import PatternMixin  # noqa: E402
 from pages import PageMixin  # noqa: E402
 from events import EventMixin  # noqa: E402
 from calendars import CalendarMixin  # noqa: E402
+from consulting import ConsultingMixin  # noqa: E402
 from sheets_link import SheetsChartMixin  # noqa: E402
 
 register({
+    "A word is wider than its box and will break inside it ({per:.1f} "
+    "characters per line): \"{text}\"":
+        "単語が枠より広く、途中で折り返されます（1 行 {per:.1f} 文字）: \"{text}\"",
     "cards: icons has {got} entries for {n} cards":
         "cards: カード {n} 枚に対して icons が {got} 個あります",
     "unknown text_fit '{mode}' (use one of: {modes})":
@@ -215,9 +219,29 @@ def _line_count(e: float, per: float) -> int:
     full, tail = divmod(e, per)
     return max(1, int(full) + (1 if tail > _EM_EPS else 0))
 
+def _widest_word(text: str, em) -> str:
+    """The widest run of text Slides will not break: a space-free run of
+    ASCII (a number, a unit, a word). CJK breaks between any two
+    characters, so it never forms such a run."""
+    best, best_w = "", 0.0
+    for ln in str(text).split("\n"):
+        run = []
+        for ch in ln + " ":
+            if ch.isascii() and not ch.isspace():
+                run.append(ch)
+                continue
+            if run:
+                word = "".join(run)
+                w_ = em(word)
+                if w_ > best_w:
+                    best, best_w = word, w_
+                run = []
+    return best
+
+
 class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
              ChartMixin, PatternMixin, PageMixin, EventMixin, CalendarMixin,
-             SheetsChartMixin):
+             ConsultingMixin, SheetsChartMixin):
     """Thin wrapper for drawing shapes on a single slide."""
 
     _seq = 0
@@ -233,7 +257,11 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
         # one spec sets it once; see _label().
         self.lang = getattr(deck, "lang", None) or DEFAULT_LABEL_LANG
         self._template_colors = template.get("colors", {})
-        self.P = Palette(self._template_colors)
+        # The template's optional "style" block: how charts are painted and
+        # labelled (references/consulting-format.md). Absent, every part
+        # keeps its long-standing look.
+        self.style = dict(template.get("style") or {})
+        self.P = Palette(self._template_colors, self.style)
         page = template.get("pageSize", {})
         self.page_w = page.get("widthInches", 10.0)
         self.page_h = page.get("heightInches", 5.625)
@@ -282,6 +310,21 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
             return override
         from slide_templates import resolve_label
         return resolve_label(key, self.lang)
+
+    def default_font(self) -> str:
+        """The face for text a part draws without naming one.
+
+        A template's "style.fonts" maps a label language to a face, so an
+        English consulting deck sets in Arial while a Japanese one keeps a
+        face that has Japanese glyphs (Arial has none, and Slides would
+        substitute one of its own). Without the block, Noto Sans JP.
+        """
+        fonts = self.style.get("fonts") or {}
+        return fonts.get(self.lang) or fonts.get("default") or "Noto Sans JP"
+
+    def style_flag(self, key: str, default=None):
+        """A value from the template's "style" block (None when unset)."""
+        return self.style.get(key, default)
 
     def _oid(self, prefix: str) -> str:
         Canvas._seq += 1
@@ -474,7 +517,7 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
             reqs.append({"updateTextStyle": {
                 "objectId": oid,
                 "style": {
-                    "fontFamily": font or "Noto Sans JP",
+                    "fontFamily": font or self.default_font(),
                     "fontSize": {"magnitude": size, "unit": "PT"},
                     "bold": bold,
                     "foregroundColor": {"opaqueColor": {"rgbColor": _auth.hex_to_rgb(fg)}},
@@ -1389,6 +1432,15 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
                 # the rule below would fire on the design rather than a defect.
                 # Overflow above still covers a stack that runs past its box
                 continue
+            word = _widest_word(m["text"], self._em)
+            if word and self._em(word) > per + _EM_EPS:
+                # A word wider than its box breaks inside the word: "1,2 /
+                # 34" or digits stacked one per line. Slides wraps it
+                # silently, and the box can still be tall enough
+                out.append(t("A word is wider than its box and will break "
+                             "inside it ({per:.1f} characters per line): "
+                             "\"{text}\"", per=per, text=word[:22]))
+                continue
             for ln in m["text"].split("\n"):
                 e = self._em(ln)
                 if e <= per + _EM_EPS:
@@ -1613,9 +1665,16 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
         return y + h        # stacking convention: return the bottom edge y of the drawn area
 
     def hbars(self, x, y, w, rows, *, row_h=0.46, gap=0.2, label_w=2.4,
-              value_w=1.5, max_value=None, colors=None):
+              value_w=1.5, max_value=None, colors=None, size=11,
+              value_size=12, min_size=7):
         """Horizontal bar chart. rows is a list of (label, value, display string).
         Returns the bottom edge y.
+
+        `size` / `value_size` set the label and value text. Both shrink
+        **together for every row** (down to `min_size`) until the longest
+        label fits the lines a row holds and the widest value fits on one
+        line: rows set at mixed sizes read as a mistake, and a value that
+        wraps stacks its digits vertically.
 
         Use only for values that have a cited source.
         """
@@ -1626,9 +1685,26 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
             mx = 1.0  # when every row is 0, draw only an empty track (avoids division by zero)
         track_x = x + label_w
         track_w = w - label_w - value_w
+        inner = 2 * self.TEXT_INSET_X
+
+        def fits_label(sz):
+            lines = max(1, int(row_h * 72 / (sz * self.LINE_EM * 1.0)))
+            per = (label_w - 0.12 - inner) * 72 / sz
+            return all(sum(_line_count(self._em(ln), per)
+                           for ln in str(r[0]).split("\n")) <= lines
+                       for r in rows)
+
+        def fits_value(sz):
+            per = (value_w - 0.12 - inner) * 72 / sz
+            return all(self._em(str(r[2])) <= per + _EM_EPS for r in rows)
+
+        while size > min_size and not fits_label(size):
+            size -= 0.5
+        while value_size > min_size and not fits_value(value_size):
+            value_size -= 0.5
         for i, (name, value, caption) in enumerate(rows):
             ry = y + i * (row_h + gap)
-            self.label(x, ry, label_w - 0.12, row_h, name, size=11,
+            self.label(x, ry, label_w - 0.12, row_h, name, size=size,
                        align="START", valign="MIDDLE", color=self.P.text)
             self.shape(track_x, ry + row_h * 0.18, track_w, row_h * 0.64,
                        kind="ROUND_RECTANGLE", fill=lighten(self.P.primary, 0.9), stroke=None)
@@ -1637,7 +1713,8 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
             self.shape(track_x, ry + row_h * 0.18, track_w * ratio, row_h * 0.64,
                        kind="ROUND_RECTANGLE", fill=fill, stroke=None)
             self.label(track_x + track_w + 0.12, ry, value_w - 0.12, row_h, caption,
-                       size=12, bold=True, align="START", valign="MIDDLE", color=fill)
+                       size=value_size, bold=True, align="START", valign="MIDDLE",
+                       color=fill)
         return y + len(rows) * (row_h + gap) - gap
 
     def metric(self, x, y, w, h, value, caption, *, color=None, value_size=26,

@@ -39,7 +39,7 @@ Each pattern's **figures** line is the exact `type` name you write into `figures
 ## 1. 6 Skeletons
 
 The **layout** itself for a page. Before deciding which figure to use, decide which of these 6 skeletons to build with.
-The default is Skeleton A (one full-width figure); add the kicker of Skeleton B on at most 20% of pages. Coordinates you can use as-is are in "Skeleton standard coordinates" in [slide-patterns.md](slide-patterns.md).
+The default is Skeleton A (one full-width figure); add the kicker of Skeleton B on at most 20% of presented pages; on a read-alone deck, a Key insights panel beside the chart is the norm instead ([consulting-format.md](consulting-format.md)). Coordinates you can use as-is are in "Skeleton standard coordinates" in [slide-patterns.md](slide-patterns.md).
 
 ### Skeleton A | Full-width single figure
 
@@ -53,7 +53,7 @@ The default. No kicker; one figure uses the full width and proves the title. Tab
 
 ![Skeleton B | Figure left + kicker right](images/slide-patterns/skeleton-b-figure-left-kicker-right.png)
 
-Places the figure in the left 2/3 and the kicker in the right 1/3. Use it only for an implication the figure alone would let the reader miss — on at most 20% of pages.
+Places the figure in the left 2/3 and the kicker in the right 1/3. Use it only for an implication the figure alone would let the reader miss. On a presented deck, at most 20% of pages; on a read-alone deck, the Key insights panel beside the chart is the norm instead.
 
 **figures**: `governing_message` / `lead_in` / `vbars` / `so_what` / `source_note`
 
@@ -97,7 +97,7 @@ Pages that build the deck's overall framework. `storyline` and `ghost` are both 
 
 ![Executive summary](images/slide-patterns/exec-summary.png)
 
-Opening slide only. Use SCR (Situation → Complication → Resolution) so a decision can be made from this one slide alone. Keep it to at most 5 points.
+The default summary of a read-alone deck is a `list` of bold conclusions, each with 1–3 sub-bullets (`"bold": true`, slide `"summary": true`; up to 1,800 characters in print). Put it on the opening page so the whole argument reads from that one page. SCR (Situation → Complication → Resolution, `exec_summary`) is an optional frame, used when asked for it. Keep it to at most 5 points.
 
 Example heading: "Make the decision from this one slide"
 

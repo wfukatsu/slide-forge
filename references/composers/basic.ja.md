@@ -49,10 +49,12 @@ CLOSING。
 ## エグゼクティブサマリ
 
 議論の前に結論を置く。これだけはプレースホルダのページではない — 構造を
-持つので図になる。
+持つ。
 
-**作り方**: `exec_summary` 図（状況・複雑化・解決と、支える論点）、または
-読み物用途なら `exec-summary-readable` テンプレート。
+**作り方**: 読むための資料では、太字の結論（各 1〜3 の下位項目）の `list`（`"bold": true`、
+スライドに `"summary": true`、紙面で 1,800 文字まで）。これが既定（[consulting-format.ja.md](../consulting-format.ja.md)）。
+`exec_summary` 図（SCR: 状況・複雑化・解決と、支える論点）は任意の枠組みで、求められたときだけ使う。
+`exec-summary-readable` テンプレートは読み物パックにある。
 [slide-patterns.md](../slide-patterns.ja.md) を参照。
 
 ## 裏表紙

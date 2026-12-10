@@ -37,7 +37,7 @@ A page is the product of two choices. **There are only 6 skeletons.**
 | Skeleton | Composition | When to use it |
 |---|---|---|
 | A: One full-width figure | Title + intro + figure (full width) + source | **The default.** One picture that proves the title; also tables and large trees that become unreadable when shrunk |
-| B: Figure left + implication right | Figure on the left 2/3, `so_what` on the right 1/3 | Only when the figure hides an implication the reader would miss — kickers stay on ≤ 20% of pages |
+| B: Figure left + implication right | Figure on the left 2/3, `so_what` on the right 1/3 | Only when the figure hides an implication the reader would miss. Presented decks keep kickers on ≤ 20% of pages; on read-alone decks the Key insights panel beside the chart is the norm |
 | C: Two figures side by side | Two figures placed next to each other | Pairing two facts. If it takes two claims, split into two pages instead |
 | D: Two rows, top and bottom | A flow (`flow`/`gantt`) on top, detail below | Overlaying a wide figure with a breakdown |
 | E: Full-width figure + implication band below | Figure full width, `so_what` laid below it | Figures that need the full width, like `matrix` / `posmap` |
@@ -83,9 +83,12 @@ the starting point.
 - **The build enforces this for a new deck.** `build_deck.py --dry-run
   --strict` fails (`scripts/visual_density.py`) on: a content page with no
   picture; a page with more words than the deck's density allows
-  (presentation 150 / print 320 / unset 220 full-width characters); a
-  two-column item/description table. `so_what` on more than 20% of pages is
-  advice only. A deliberate text page — a definition, a sample of a text
+  (presentation 150 / print 320 / unset 220 full-width characters; a print
+  summary page with `summary: true` or `textOnly` gets 1,800); a
+  two-column item/description table. On a presented deck, `so_what` on more than 20% of
+  pages is advice only. A read-alone (`print`) deck does not get that advice:
+  the Key insights panel beside the chart is the norm there
+  (`consulting-format.md`). A deliberate text page — a definition, a sample of a text
   part — says why in `"textOnly": "<reason>"`, listed as an exception in the
   approved outline; it is spared the picture and table rules, never the
   word limit. A deck the user asked to be text sets `"visualFirst": false`
@@ -139,7 +142,7 @@ content goes on one page.
 | Reader | The speaker fills in the gaps | The reader has to finish reading alone |
 | Components used | `governing_message` and `source_note` | Everything (intro line, implication, figure numbers too) |
 | Skeleton bias | A (one picture per page) | A and B. C, D, and E are used too |
-| Content per page | One message, up to 3 bullet lines | Conclusion, evidence, and source all close on one page |
+| Content per page | One message, up to 3 bullet lines | Conclusion, evidence, and source all close on one page; a summary page may run to 1,800 characters in print |
 | Layout family | `*_PRESENTATION` | `*_PROPOSAL` |
 
 **Don't try to serve both purposes with one deck.** Doing so produces the
@@ -154,44 +157,44 @@ templates renders as `print` (the dense read-alone form) or `presentation`
 (the sparse stage form) from the same file — pass `--density` to
 `render_slide_template.py`, or let the intake's 用途 answer choose it.
 
-## Design Rationale (2026-08 research)
+## Design Rationale
 
-Sources: [Deckary: Consulting Slide Standards](https://deckary.com/blog/consulting-slide-standards),
-[Slideworks: Action Titles](https://slideworks.io/resources/how-to-write-action-titles-like-mckinsey),
-[A1 Slides: McKinsey Presentation Framework](https://a1slides.com/mckinsey-presentation-framework/),
-[Analyst Academy: Takeaway Boxes](https://www.theanalystacademy.com/takeaway-boxes-when-to-use/)
+The rules for read-alone analysis decks (action titles, one exhibit per page,
+the unit written once, one hue with one accent, numbered notes with a source
+line, 9–10pt body, a bold-conclusion summary, no traffic-light colours) are
+in [consulting-format.md](consulting-format.md). They rest on 71 pages of four
+publicly released consulting decks (2010–2025) and on a test that built the
+same seven briefs with and without this repository's skills. The run without
+skills came closer to the originals, because the skills' rules of the time
+pulled away from the format. That page holds the evidence; this section does
+not repeat it.
 
-- **Action titles: within 15 words (40 full-width characters/line), 2 lines
-  max, active voice.** Not "what am I showing" but "what can I claim."
-  Reading only the titles in sequence should produce the throughline of the
-  whole deck (the horizontal logic).
-- **Vertical logic**: the title and the figure are inseparable. Hiding the
-  figure and reading only the title, or hiding the title and looking only at
-  the figure, must land on the same conclusion either way.
-- **Every numeric claim needs a source line.** Even one number of unknown
-  origin casts doubt on the whole deck.
-- **Implication boxes (kickers) should be ≤ 20% of pages.** Never restate the
-  title, never introduce new information absent from the figure.
-- **Pyramid principle**: conclusion first (executive summary), evidence
-  decomposed MECE.
-- **Ghost deck**: validate the throughline before the final polish, using
-  just the skeleton (titles, figure placeholders, data status).
+For every deck, the pyramid principle and ghost decks still hold: conclusion
+first, evidence split MECE, and a skeleton (titles, figure placeholders, data
+status) checked for its throughline before the final polish.
 
 ## Which One to Use
 
 | What you want to show | Use | Notes |
 |---|---|---|
-| One page that leads with the conclusion | `exec_summary` | SCR (situation → problem → answer). Opening slide only |
+| The whole argument on one page | `list` with `"bold": true` | Bold conclusions, each with 1–3 sub-bullets: the default summary. Slide `"summary": true`, up to 1,800 characters in print. `exec_summary` (SCR) only when asked for that frame |
 | A chain of titles = the throughline | `storyline` | For validating a design, tables of contents, section dividers |
 | A pre-polish skeleton | `ghost` | Carries data status (confirmed/in progress/not yet obtained) |
 | Decomposing an issue | `mece_tree` | A horizontal logic tree. Use `orgchart` for an org chart |
 | A title built on BLANK | `governing_message` | Prefer the TITLE placeholder if the layout has one |
 | An introduction to how to read the figure | `lead_in` | 1–2 lines right below the title |
-| A non-obvious implication of the figure | `so_what` | Use on ≤ 20% of pages |
-| Source/annotation | `source_note` | Required on every slide with a number |
+| A non-obvious implication of the figure | `so_what` | Presented decks: ≤ 20% of pages. Read-alone decks: a Key insights panel beside the chart instead |
+| Source/annotation | `source_note` | Required on every slide with a number. Notes are numbered `1.`, `2.` above a `Source:` line |
 | A frame with a figure number | `exhibit_frame` | For figures referenced from the body text or an appendix |
-| A bridge of increases and decreases | `waterfall` | A mismatched total raises ValueError |
+| A bridge of increases and decreases | `waterfall` | A mismatched total raises ValueError. Mono on consulting-16x9; `good` up/down for signed colours when asked |
 | Comparing options (3 options × criteria) | `rating_matrix` | Dot-based. Holds up in black-and-white printing |
+| A key insights panel beside a chart (read-alone) | `box` (fill `surface`) + `text` + `list` | Two to four findings the chart supports; not a restatement of the title |
+| A unit written once above a chart | `chart_header` | Value labels stay bare numbers |
+| A change call-out, or the gap between two levels | `badge` / `delta_arrow` | `badge` next to the bar it describes; a real minus sign |
+| Items judged by level, or ranked items with a split | `heatmap` / `table_bars` | Heatmap for criteria; `table_bars` for many rows with stacked bars and totals |
+| Counts across stages, one stage accented | `bubble_matrix` | Area proportional to value; `highlight` the stage that matters |
+| Page furniture: section name, how-to-read marker | `tracker` / `sticker` | Placed by the template's `chrome`; set per slide with keys |
+| An annotation no part draws (bracket, callout, divider) | `box` / `text` / `rule` | Measured by the same audits as every other part |
 
 ## Standard Form of a Page (Quantitative Slide)
 
@@ -203,7 +206,7 @@ inner = d.exhibit_frame(0.5, b + 0.15, 5.9, 2.9, 1, "1 件あたり処理コス�
 d.vbars(inner[0] + 0.2, inner[1] + 0.1, inner[2] - 0.4, inner[3] - 0.2, [...])
 d.so_what(6.6, b + 0.15, 2.9, 2.9, "差の大半は受付・照合に由来する")
 d.source_note(0.5, 4.85, 9.0, "各社 IR 資料（2025 年度）",
-              notes=["※1 間接費は含まない"])
+              notes=["1. 間接費は含まない"])
 ```
 
 Per the stacking convention, each component returns its bottom edge y.
@@ -230,6 +233,8 @@ have to be hand-aligned (roughly: x+0.2 / header bottom +0.45).
 
 - `points` can add bulleted supplementary notes. `accent` can change the
   color (e.g. red for a bad example).
+- Presented decks only: keep to ≤ 20% of pages. On a read-alone deck the Key
+  insights panel beside the chart is the norm (`consulting-format.md`).
 - Never write: a restatement of the title / new information absent from the
   figure / multiple claims.
 
@@ -237,7 +242,8 @@ have to be hand-aligned (roughly: x+0.2 / header bottom +0.45).
 
 - Raises `ValueError` if `source` is empty. **Enforces, in code, that a
   number without a citable source doesn't go on the slide.**
-- `notes` are "※1 …"-style annotations, placed above the source. `prefix`
+- `notes` are numbered lines (`"1. …"`, `"2. …"`) placed above a `Source:`
+  line; no `※`. `prefix`
   can change the label to something like "Basis."
 
 ### exhibit_frame — exhibit frame
@@ -257,11 +263,15 @@ have to be hand-aligned (roughly: x+0.2 / header bottom +0.45).
 - `items` is `(label, value, "total"|"delta")`. The first item must be `total`.
 - **Raises `ValueError` if the final total doesn't match the running sum**
   (catches data mix-ups).
-- The total/primary bar is blue. `good` decides which direction (increase or
-  decrease) is colored green: `good="up"` (default — a revenue/profit
-  bridge, where increases are green) or `good="down"` (a cost/lead-time
-  reduction bridge, where decreases are green). Coloring purely by sign would
-  invert the meaning in a cost context ("reduction = red").
+- Colour. On `consulting-16x9` (`style.waterfall: "mono"`) totals are dark,
+  deltas mid-blue and references pale: nothing is green or red, and the title
+  says what is good. Without a template `style.waterfall`, `good` defaults to
+  `"up"`. Signed colours are opt-in, when asked: `good="up"` (increases green,
+  a revenue/profit bridge) or `good="down"` (decreases green, a cost or
+  lead-time reduction bridge). Coloring purely by sign would invert the
+  meaning in a cost context ("reduction = red").
+- `highlight` (an index, a label or a list) accents the focal bar. An item of
+  kind `"reference"` draws a bar from 0 outside the running sum.
 - The baseline is fixed at zero (no negative regions).
 
 ### rating_matrix — rating matrix
@@ -276,6 +286,9 @@ have to be hand-aligned (roughly: x+0.2 / header bottom +0.45).
 
 ### exec_summary — executive summary
 
+- The default summary of a read-alone deck is a `list` of bold conclusions with
+  sub-bullets (see the summary above). This component is the optional SCR frame,
+  used when asked for it.
 - `points` (the arguments supporting the answer) are capped at 5. If it
   splits into more than that, reconsider the chapter structure.
 - The bar for passing is: "reading only this one page is enough to decide."
@@ -302,6 +315,7 @@ have to be hand-aligned (roughly: x+0.2 / header bottom +0.45).
 | A 3-line title | `governing_message` warns |
 | Text overflow/overlap | `audit_text_fit` / `audit_overlaps` (`--dry-run --strict`) |
 | A title that's only a theme / two claims on one page / overused implications | Not machine-detectable. Check by eye against the anti-pattern chapter in `examples/read-alone-guide.json` |
+| Green and red for up and down, a corner legend for two lines, `※1` notes on a read-alone deck | Not checked by the builder; `slide-qa` checks colour, labels and notes against `consulting-format.md` |
 
 ## Pitfalls
 

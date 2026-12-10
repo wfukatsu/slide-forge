@@ -117,6 +117,7 @@ TITLE_ONLY / BLANK / CLOSING（blank ベースでは、CLOSING は MAIN_POINT
   取り込む。最も近いプリセットの骨格にマージする。
 - **プリセットの場合**: `templates/presets/<preset>.json` をコピーし、
   `name` / `displayName` / `logo` / `footer.text` を埋める。
+- `navy-consulting` はマスター・ブランドのプリセット。読み物（分析資料）向けのコンサルティング形式の全体（図表、装飾、1 色相の配色）は `templates/consulting-16x9.json` と `references/consulting-format.ja.md` にある。新しいマスターを作る代わりにそちらを使う。
 - パレット（hex + 役割）、フォント、スタイルの選択を 1 つのサマリー
   ブロックにまとめて提示し、ビルド前に承認を得る。
 

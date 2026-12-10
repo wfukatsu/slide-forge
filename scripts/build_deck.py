@@ -1214,6 +1214,14 @@ class TemplateDeck:
         resolved_key, layout = self.resolve_layout(layout_key)
         declared = declared_slots(layout)
         draw_specs = self._draw_specs(layout)
+        # A template whose "style.fonts" maps a language to a face sets the
+        # drawn title and body in it, so a Japanese deck on an Arial template
+        # keeps a face with Japanese glyphs
+        fonts = (self.template.get("style") or {}).get("fonts") or {}
+        face = fonts.get(getattr(self, "lang", None) or "") or fonts.get("default")
+        if face:
+            for slot in draw_specs.values():
+                slot["fontFamily"] = face
 
         if body is not None and bodies is not None:
             raise ValueError(t("body and bodies cannot be specified together"))
@@ -1617,6 +1625,9 @@ class TemplateDeck:
         size = cfg.get("fontSize", 7)
         color = cfg.get("color", "#666666")
         align = cfg.get("align", "END")
+        # "format" may show the total, as read-alone decks do: "{n} / {total}"
+        total = self.kept_slides + len(self._added) + cfg.get("startAt", 1) - 1
+        text = cfg.get("format", "{n}").format(n=number, total=total)
         right = geo["x"] + geo["w"]
         w = max(geo["w"], 0.5)
         x = right - w if align == "END" else geo["x"]
@@ -1629,7 +1640,7 @@ class TemplateDeck:
              "transform": {"scaleX": 1, "scaleY": 1,
                            "translateX": _auth.inches(x),
                            "translateY": _auth.inches(geo["y"]), "unit": "EMU"}}}},
-            {"insertText": {"objectId": oid, "text": str(number)}},
+            {"insertText": {"objectId": oid, "text": text}},
             {"updateTextStyle": {"objectId": oid,
              "style": {"fontFamily": font,
                        "fontSize": {"magnitude": size, "unit": "PT"},
@@ -1896,6 +1907,22 @@ FIGURES: dict[str, tuple[str, list[str]]] = {
                                                 "complication", "resolution"]),
     "storyline":         ("storyline",         ["x", "y", "w", "titles"]),
     "ghost":             ("ghost",             ["x", "y", "w", "h", "slides"]),
+    # The consulting format (consulting.py, references/consulting-format.md).
+    # tracker / sticker are usually set as slide keys and placed by the
+    # template's "chrome" block; as figures they go where you put them
+    "tracker":           ("tracker",           ["x", "y", "w", "text"]),
+    "sticker":           ("sticker",           ["x", "y", "text"]),
+    "chart_header":      ("chart_header",      ["x", "y", "w", "metric"]),
+    "badge":             ("badge",             ["x", "y", "text"]),
+    "delta_arrow":       ("delta_arrow",       ["x", "y1", "y2"]),
+    "heatmap":           ("heatmap",           ["x", "y", "w", "columns", "rows"]),
+    "table_bars":        ("table_bars",        ["x", "y", "w", "rows"]),
+    "bubble_matrix":     ("bubble_matrix",     ["x", "y", "w", "h", "columns",
+                                                "rows"]),
+    # Primitives for the annotation no part draws; every audit still measures them
+    "box":               ("note_box",          ["x", "y", "w", "h"]),
+    "text":              ("note_text",         ["x", "y", "w", "h", "text"]),
+    "rule":              ("note_rule",         ["x1", "y1", "x2", "y2"]),
     # Code samples (diagrams.py; monospace + syntax highlighting, no network needed)
     "code_block":   ("code_block",   ["x", "y", "w", "h", "code"]),
     # Images (images.py)
@@ -1940,8 +1967,124 @@ def _figure_args(fig: dict) -> tuple[list, dict]:
     # keys are passed through as keyword arguments, so leaving them in
     # raises TypeError
     kwargs = {_snake(k): v for k, v in fig.items()
-              if k not in ("type", "group", "evidence") and k not in order}
+              if k not in ("type", "group", "evidence") and k not in order
+              and not k.startswith("$")}
     return args, kwargs
+
+
+# ---------- Consulting chrome and label language ----------
+
+# Layout roles that carry content, and so the page furniture, by default
+_CHROME_ROLES = ("CONTENT", "TITLE_ONLY", "BLANK")
+
+
+def detect_lang(spec: dict) -> str | None:
+    """The label language a spec's own words are written in, or None.
+
+    Counts CJK characters against letters across titles and bodies. A deck
+    that is clearly English (under 5% CJK) gets "en", clearly Japanese
+    (over 30%) "ja"; anything in between stays undecided and the Canvas
+    default holds. Without this, an English deck printed "出典" and "示唆"
+    unless the author knew to write "lang".
+    """
+    cjk = latin = 0
+    for s in spec.get("slides", []):
+        if not isinstance(s, dict):
+            continue
+        parts = [s.get("title"), s.get("subtitle"), s.get("body")]
+        parts += list(s.get("bodies") or [])
+        for p in parts:
+            if not isinstance(p, str):
+                continue
+            for ch in p:
+                o = ord(ch)
+                if 0x3040 <= o <= 0x30FF or 0x4E00 <= o <= 0x9FFF \
+                        or 0xFF00 <= o <= 0xFFEF:
+                    cjk += 1
+                elif ch.isascii() and ch.isalpha():
+                    latin += 1
+    total = cjk + latin
+    if total < 12:
+        return None    # too few words to tell
+    share = cjk / total
+    if share < 0.05:
+        return "en"
+    if share > 0.30:
+        return "ja"
+    return None
+
+
+def apply_spec_defaults(spec: dict, template: dict) -> list[str]:
+    """Settle what a spec leaves to the template, once, for every path.
+
+    1. **Label language** — a spec without "lang" gets the language its
+       words are written in (`detect_lang`); a spec without "density" gets
+       the template's "style.density".
+    2. **Page furniture** — when the template has a "chrome" block
+       (references/consulting-format.md), each content slide gets the rule
+       under its title, plus its "tracker" and "sticker" keys, as figures
+       marked "$chrome". Dry-run audits and the live build then measure and
+       draw the same objects. A slide opts out with "chrome": false.
+
+    Returns notes to print. Idempotent: a second call adds nothing.
+    """
+    notes: list[str] = []
+    # A template made for one density (the consulting template is read
+    # alone) sets it for a spec that does not say
+    tdensity = (template.get("style") or {}).get("density")
+    if tdensity and not spec.get("density"):
+        spec["density"] = tdensity
+    if not spec.get("lang"):
+        lang = detect_lang(spec)
+        if lang:
+            spec["lang"] = lang
+            notes.append(t("label language: {lang} (detected from the "
+                           "spec's text; set \"lang\" to override)", lang=lang))
+    chrome = template.get("chrome")
+    if not chrome:
+        # Without a chrome block the keys still draw, at the default spots
+        if not any(isinstance(s, dict) and (s.get("tracker") or s.get("sticker"))
+                   for s in spec.get("slides", [])):
+            return notes
+        chrome = {}
+    roles = template.get("roles", {})
+    on = set(chrome.get("roles") or _CHROME_ROLES)
+    names = {roles.get(r, r) for r in on}
+    for s in spec.get("slides", []):
+        if not isinstance(s, dict) or s.get("chrome") is False:
+            continue
+        figs = s.get("figures")
+        if isinstance(figs, list) and any(
+                isinstance(f, dict) and f.get("$chrome") for f in figs):
+            continue
+        layout = s.get("layout", "")
+        is_content = layout in on or layout in names
+        tracker = s.get("tracker")
+        sticker = s.get("sticker")
+        if not (tracker or sticker or (is_content and template.get("chrome"))):
+            continue
+        add = []
+        tr = chrome.get("tracker") or {"x": 0.5, "y": 0.18, "w": 7.0, "size": 9}
+        st = chrome.get("sticker") or {"x": 9.5, "y": 0.2, "size": 8}
+        ru = chrome.get("rule")
+        if tracker:
+            add.append({"type": "tracker", "x": tr["x"], "y": tr["y"],
+                        "w": tr.get("w", 7.0), "text": tracker,
+                        "size": tr.get("size", 9), "$chrome": True,
+                        **({"color": tr["color"]} if tr.get("color") else {})})
+        if sticker:
+            add.append({"type": "sticker", "x": st["x"], "y": st["y"],
+                        "text": sticker, "size": st.get("size", 8),
+                        "$chrome": True})
+        if ru and is_content and s.get("rule", True) is not False:
+            x0 = ru.get("x", 0.5)
+            add.append({"type": "rule", "x1": x0, "y1": ru["y"],
+                        "x2": x0 + ru.get("w", 9.0), "y2": ru["y"],
+                        "color": ru.get("color", "primary"),
+                        "weight": ru.get("weight", 1.0), "$chrome": True})
+        if add:
+            s["figures"] = add + (figs if isinstance(figs, list) else [])
+    return notes
 
 
 def _check_text_margin(value, where: str) -> list[str]:
@@ -2848,6 +2991,7 @@ def main() -> int:
     # Slides that name a slide template become real slides before anything
     # counts, validates or draws them.
     tpl_notes, tpl_problems = expand_slide_templates(spec)
+    tpl_notes += apply_spec_defaults(spec, template)
     for msg in tpl_notes:
         print(f"  {msg}")
     if tpl_problems:

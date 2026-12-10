@@ -16,7 +16,11 @@
 | Market sizing | `nested_circles` |
 | Three-way overlap | `venn` |
 | Sequence | `flow`, `steps`, `journey`, `timeline` |
-| Insight and source | `so_what`, `source_note` |
+| Insight and source | `so_what` (presented decks; read-alone decks use a Key insights panel), `source_note` |
+| Read-alone exhibits | `chart_header`, `heatmap`, `table_bars`, `bubble_matrix`, `badge`, `delta_arrow` (see `references/consulting-format.md`) |
+| Key insights beside a chart | `box` + `text` + `list` |
+| Page furniture | `tracker`, `sticker` (placed by the template's `chrome`) |
+| Annotations no part draws | `box`, `text`, `rule` |
 
 Search method signatures in `scripts/*.py` and working JSON examples in
 `examples/` before designing a new primitive.

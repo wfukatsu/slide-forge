@@ -291,5 +291,7 @@
   "win.path": "勝ち筋",
   "win.top_risk": "最大のリスク",
   "wp.audience": "想定読者",
-  "wp.what_you_learn": "読むと分かること"
+  "wp.what_you_learn": "読むと分かること",
+  "charts.actual": "実績",
+  "charts.forecast": "予測"
 }

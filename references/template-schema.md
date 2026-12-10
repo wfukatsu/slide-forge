@@ -53,7 +53,10 @@ file**.
     "fontSize": 7,
     "color": "#666666",
     "align": "END",       // START | CENTER | END
-    "startAt": 1
+    "startAt": 1,
+    // Text of the number; {n} and {total} are filled in. Default "{n}".
+    // consulting-16x9 uses "{n} / {total}"
+    "format": "{n} / {total}"
   },
 
   // A record of what the master lays on every page. A copy inherits these
@@ -112,6 +115,23 @@ file**.
   }
 }
 ```
+
+### Consulting keys: `style` and `chrome`
+
+A template for read-alone analysis decks sets its look here, so a spec does
+not have to. Both blocks are optional; a template without them renders as
+before. The full rules are in `references/consulting-format.md`.
+
+| Key | Sets |
+|---|---|
+| `style.palette` | `"sequential"`: series run along `style.scale` (dark → pale) instead of the palette |
+| `style.scale` | The ordered colours for that run |
+| `style.highlight` | The accent colour for the one item a page is about |
+| `style.waterfall` | Default `good` for `waterfall`: `"mono"` (totals dark, deltas mid-blue, no green or red) or `"up"`. Unset means `"up"` |
+| `style.fonts` | `{en, ja, default}` faces; the label language picks one |
+| `style.density` | Density used when the spec does not set one (`"print"` on consulting-16x9) |
+| `chrome.roles` | Roles that get the chrome (the rule under the title) |
+| `chrome.tracker` / `chrome.sticker` / `chrome.rule` | Position and size of the tracker, the sticker and the rule |
 
 ### How to Read the Fields
 
@@ -180,8 +200,13 @@ pasted there).
   // Optional. What the deck is for: "print" (handout, proposal read on paper)
   // or "presentation" (projected). With "print", text fitting may shrink text
   // down to 8pt (8/9/10pt are fine on paper); otherwise it stops at 70% of the
-  // size. An explicit minFontSize still wins. assemble_spec.py --density sets it
+  // size. An explicit minFontSize still wins. assemble_spec.py --density sets it.
+  // Defaults to the template's style.density; consulting-16x9 sets "print"
   "density": "print",
+  // Optional. Language of the labels the builder writes ("Source", "Actual",
+  // "Forecast"). Detected from the spec's text when absent: "en" if under 5%
+  // CJK characters, "ja" if over 30%. --dry-run prints the detection
+  "lang": "en",
   // Optional. Who the deck is written for: "standard" (default) or "eli5"
   // (newcomers). With "eli5", --dry-run audits plain words — acronyms
   // explained at first use, short titles and sentences, at most 3 points per
@@ -209,6 +234,14 @@ pasted there).
         "Adding is easy and removing is hard. That **asymmetry** is the real constraint."
       ],
       "notes": "Speaker notes",  // optional
+      // Optional, for read-alone decks (references/consulting-format.md).
+      // "tracker": the section name, top left; "sticker": a boxed note, top
+      // right. "rule": false drops the rule under the title; "chrome": false
+      // drops all page furniture; "summary": true lifts the print summary
+      // limit to 1,800 characters (320 otherwise)
+      "tracker": "Demand baseline",
+      "sticker": "Illustrative",
+      "summary": true,
       // Optional. Why this content page is text, for an approved exception
       // (a definition, a sample of a text part). Without it a content page
       // with no picture fails --strict. A spec-level "visualFirst": false
@@ -341,6 +374,7 @@ converted from **camelCase to snake_case** and passed as a keyword argument
 | Event materials | `event_mode_badge` `event_overview` `event_timetable` `event_speakers` `event_access` |
 | Page components | `governing_message` `lead_in` `so_what` `source_note` `data_needed` `exhibit_frame` `list` |
 | Analysis/design diagrams | `mece_tree` `waterfall` `rating_matrix` `exec_summary` `storyline` `ghost` |
+| Consulting format | `tracker` `sticker` `chart_header` `badge` `delta_arrow` `heatmap` `table_bars` `bubble_matrix` `box` `text` `rule` |
 | Code | `code_block` |
 | Images | `image` `aiImage` |
 | Linked spreadsheet chart | `sheetsChart` (`chart` = a build_model chart id, title or chartId; see `references/sheets-link.md`) |
@@ -351,17 +385,26 @@ Each page-component and analysis/design-diagram type (`scripts/pages.py`):
 |---|---|
 | `governing_message` | Draws the action title with a band along the left edge. Used to build a self-contained title on a BLANK layout (prefer the TITLE placeholder if the layout has one) |
 | `lead_in` | A 1–2 line introduction directly below the title. Conveys "why look at this figure." For handout/submission decks — usually unnecessary for stage presentations |
-| `so_what` | A box stating the implication drawn from the figure. Don't overuse it (aim for ≤ 20% of pages). Never restate the title, and never introduce new information absent from the figure |
+| `so_what` | A box stating the implication drawn from the figure. On a presented deck, don't overuse it (aim for ≤ 20% of pages); a read-alone (`print`) deck puts a Key insights panel beside the chart instead (`consulting-format.md`). Never restate the title, and never introduce new information absent from the figure |
 | `source_note` | The source/annotation line at the bottom of the page. Required on any slide showing a number (don't put a number on a slide if you can't cite a source for it). In an evidence spec, `"source": "auto"` composes it from the slide's data points (`evidence.md`) |
-| `data_needed` | The "ILLUSTRATIVE — DATA NEEDED" sticker for a slide that still prints "?" for a number (`evidence.md`). `x`, `y`; `w`/`h`/`text` optional |
-| `list` | A **native** bullet or numbered list (`createParagraphBullets`), not "・" typed into the text — the glyphs survive editing in Slides and the PowerPoint export. `style`: `bullet` (default) or `numbered`; `preset` passes an API preset name through. An item is a string, `{"text": …, "items": [...]}` (nested, 3 levels at most) or `{"text": …, "level": n}`. `size` / `lineSpacing` / `itemGapPt` / `indentIn` / `hangingIn` are optional; `indentIn` / `hangingIn` override the preset's indents at every level, so leave them out when nesting. Text fitting is off for this type (shrinking would fight the list's indents), so size the box for the text and let the overflow audit catch the rest |
+| `data_needed` | The "ILLUSTRATIVE — DATA NEEDED" sticker for a slide that still prints "?" for a number (`evidence.md`). `x`, `y`; `w`/`h`/`text` optional. On a read-alone deck, the `sticker` slide key does the same job for a page (see the `sticker` figure in the consulting types) |
+| `list` | A **native** bullet or numbered list (`createParagraphBullets`), not "・" typed into the text — the glyphs survive editing in Slides and the PowerPoint export. `style`: `bullet` (default) or `numbered`; `preset` passes an API preset name through. An item is a string, `{"text": …, "items": [...]}` (nested, 3 levels at most) or `{"text": …, "level": n}`. `size` / `lineSpacing` / `itemGapPt` / `indentIn` / `hangingIn` are optional; `indentIn` / `hangingIn` override the preset's indents at every level, so leave them out when nesting. An item may carry `"bold": true` (a bold conclusion line, as in a read-alone summary); `groupGapPt` (default 6) is the gap above each top-level item of a nested list. Text fitting is off for this type (shrinking would fight the list's indents), so size the box for the text and let the overflow audit catch the rest |
 | `exhibit_frame` | A frame with a figure number. The drawing function returns the inner content area, but this can't be received from JSON, so the inner content must be drawn separately with hand-aligned coordinates (roughly `x`+0.2 / header bottom +0.45) |
 | `mece_tree` | A logic tree that branches left to right (decomposing an issue). Use `orgchart` for a vertical org chart. Depth is capped at 4 levels |
-| `waterfall` | A bridge showing increases and decreases. `good` chooses which direction (increase or decrease) is shown in green. Raises `ValueError` if the final total doesn't match the running sum |
+| `waterfall` | A bridge showing increases and decreases. `good` is `up`, `down` or `mono` (signed colours, or one hue); unset, it follows the template's `style.waterfall` (`mono` on consulting-16x9, else `up`). `highlight` (an index, a label or a list) accents the focal bar; an item of kind `"reference"` is a bar from 0 outside the running sum. Raises `ValueError` if the final total doesn't match the running sum |
 | `rating_matrix` | Shows a row × column rating as a count of filled dots (a substitute for Harvey balls). Distinguishable even in black-and-white printing |
-| `exec_summary` | Puts the conclusion first, in 3 stages — situation → problem → answer (the entry point of the pyramid principle). The supporting `points` are capped at 5 |
+| `exec_summary` | The optional SCR frame: puts the conclusion first, in 3 stages — situation → complication → resolution (the entry point of the pyramid principle). The supporting `points` are capped at 5. It is not the default summary of a read-alone deck: there the summary is a `list` of bold conclusions with sub-bullets (`consulting-format.md`) |
 | `storyline` | Chains action titles along a rule on the left, a diagram that verifies reading it produces a throughline. Used for tables of contents, section dividers, and validating a design |
 | `ghost` | A ghost deck lining up skeleton-only slides. Each card carries a status (`confirmed` / `wip` / `missing`). A design tool used before the final polish pass |
+
+The consulting-format types are used on read-alone decks built with
+`templates/consulting-16x9.json`. `tracker` and `sticker` are placed by the
+template's `chrome` (or by a slide's own keys); `chart_header` writes the
+unit once above a chart; `badge` and `delta_arrow` call out a change;
+`heatmap`, `table_bars` and `bubble_matrix` are the matrix-style exhibits;
+`box`, `text` and `rule` are the primitives for annotations. The arguments
+of each, and the page grammar they fit into, are in
+`references/consulting-format.md`.
 
 Arguments for each `type` are documented in `references/images.md` /
 `references/icons.md` / `references/cloud-icons.md` / `references/charts.md`

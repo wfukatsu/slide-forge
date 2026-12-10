@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "exec-summary-bullets",
+  "displayName": "エグゼクティブサマリー（結論と根拠の箇条書き）",
+  "pack": "read-alone",
+  "category": "summary",
+  "description": "太字の結論と、その下の根拠の箇条書きで、資料全体を 1 ページに縮める。読む資料の既定のサマリー（references/consulting-format.md）",
+  "answers": ["この資料は結局何を言っていて、何を決めてほしいのか"],
+  "inferenceLevel": "strategic",
+  "compatibleLayouts": ["TITLE_ONLY"],
+  "defaultDensity": "print",
+  "example": "example.json",
+  "examples": {"print": "example.json"},
+  "slots": {
+    "title": {"type": "string", "required": true, "maxLength": 80},
+    "tracker": {"type": "string", "default": "Executive summary", "maxLength": 30},
+    "conclusions": {
+      "type": "array", "required": true, "minItems": 3, "maxItems": 6,
+      "items": {"type": "tuple", "fields": [
+        {"type": "string", "maxLength": 90},
+        {"type": "string[]", "maxItems": 3, "maxLength": 110}
+      ]}
+    },
+    "source": {"type": "string", "required": true, "maxLength": 170}
+  },
+  "guardrails": [
+    "太字の 1 行は結論を数値つきで書く。各章の主張をそのまま並べると資料の要約になる",
+    "根拠の行は本編の図表で裏付けられることだけを書く",
+    "状況→課題→答えの 3 段に分けない。それが求められたときだけ exec-summary-readable を使う"
+  ],
+  "slide": {
+    "layout": "TITLE_ONLY",
+    "title": {"$slot": "title"},
+    "tracker": {"$slot": "tracker"},
+    "summary": true,
+    "textOnly": "The executive summary is read as prose: bold conclusions with their support",
+    "figures": [
+      {"type": "list", "x": 0.5, "y": 1.38, "w": 9.0, "size": 9.5, "itemGapPt": 2,
+       "boldTop": true, "items": {"$slot": "conclusions"}},
+      {"type": "source_note", "x": 0.5, "y": 4.96, "w": 7.9, "rule": false,
+       "source": {"$slot": "source"}}
+    ]
+  }
+}

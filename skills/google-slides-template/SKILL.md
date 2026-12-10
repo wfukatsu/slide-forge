@@ -68,6 +68,7 @@ for the named topic before opening a large range.
 | Business framework | Matching component in `references/patterns.md` |
 | Page skeleton/density; ELI5 reading level | Matching skeleton in `references/slide-patterns.md`; for a newcomer audience (`"readingLevel": "eli5"`), `references/eli5.md` |
 | Image generation/placement | Matching sections in `references/images.md` |
+| Print (read-alone) deck on a master: titles, exhibits, notes | `references/consulting-format.md`; colours and fonts stay the master's |
 | Image generation on/off, deliverable destination | `references/settings.md` |
 | Scalar or cloud icons | `icons.md` or matching section of `cloud-icons.md` |
 | Code sample | `references/code-blocks.md` |
@@ -108,6 +109,11 @@ Write the chosen density into the deck spec as well (`"density": "print"`, or
 `assemble_spec.py --density print`). A print deck lets text fitting shrink
 overflowing text down to 8pt — 8, 9 and 10pt read fine on paper — while a
 presentation deck stops at 70% of each size.
+
+A read-alone print deck on a master takes its titles, exhibits and notes from
+`references/consulting-format.md` (action titles, one exhibit per page, the unit
+once in the chart header, numbered notes with a `Source:` line). Its colours and
+fonts stay the master's.
 
 No template named: a new deck uses the default, `scalar-fy27` (listed first
 by `list_templates.py --json`; read its `__layoutUse_note` — content layouts

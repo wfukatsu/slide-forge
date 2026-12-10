@@ -529,7 +529,7 @@
     },
     "exec-summary-readable": {
       "displayName": "Executive Summary",
-      "description": "Situation, complication, and resolution in three tiers plus supporting points, so the first page alone enables a decision",
+      "description": "Situation, complication, and resolution in three tiers plus supporting points, so the first page alone enables a decision. Use it when that frame is asked for; the default summary is exec-summary-bullets",
       "answers": "What, in the end, is this document asking the reader to decide?",
       "guardrails": [
         "The condition is that this one page alone enables the decision; the body serves as supporting evidence",
@@ -1456,6 +1456,17 @@
         "Always attach units (currency, documents, hours, people) to the numbers in the table. A number without a unit cannot be checked by the reader",
         "Copy the calculation from the pricing-strategy skill's scripts (--slides-logic); do not rebuild it by hand"
       ]
+    },
+    "exec-summary-bullets": {
+      "displayName": "Executive Summary (conclusions and support)",
+      "description": "Shrinks the whole deck to one page: bold conclusions, each with the bullets that support it. The default summary of a read-alone deck (references/consulting-format.md)",
+      "answers": "What does this document say, in the end, and what should the reader decide?",
+      "guardrails": [
+        "Write each bold line as a conclusion with its number. Listing each chapter's claim turns the page into the deck in miniature",
+        "Support lines say only what the exhibits in the body back up",
+        "Do not split into situation, complication and resolution; use exec-summary-readable only when that frame is asked for"
+      ],
+      "inference": "Strategic (evaluation and direction-setting)"
     }
   }
 }

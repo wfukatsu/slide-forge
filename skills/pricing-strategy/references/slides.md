@@ -57,6 +57,8 @@ Calculation-logic slides written by `--slides-logic`:
 .venv/bin/python scripts/build_deck.py --template templates/blank-16x9.json --spec deck.json --dry-run --strict
 ```
 
+Read-alone output may use `templates/consulting-16x9.json` in place of `blank-16x9.json` (see `references/consulting-format.md`); do not force it.
+
 Notes:
 
 - The exported data is sized to the character limits of the `print` density, meant for handouts. The presenting `--density presentation` has shorter limits, so shorten long wording.

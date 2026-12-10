@@ -43,10 +43,11 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _auth  # noqa: E402
 from _i18n import t, register  # noqa: E402
-from colors import lighten, readable_on  # noqa: E402
+from colors import contrast_ratio, lighten, readable_on  # noqa: E402
 from icons import _try_cairosvg, _try_cli  # noqa: E402
 
 register({
+    "linechart: every value is empty": "linechart: 値がすべて空です",
     "rows[{i}] has {n} columns but headers has {ncols}":
         "rows[{i}] の列数 {n} が見出しの {ncols} と合いません",
     "col_widths length does not match headers":
@@ -254,7 +255,7 @@ class ChartMixin:
             reqs.append({"updateTextStyle": {
                 "objectId": oid, "cellLocation": loc,
                 "style": {
-                    "fontFamily": "Noto Sans JP",
+                    "fontFamily": self.default_font(),
                     "fontSize": {"magnitude": fsize, "unit": "PT"},
                     "bold": bold,
                     "foregroundColor": {"opaqueColor": {
@@ -504,7 +505,9 @@ class ChartMixin:
 
     def linechart(self, x, y, w, h, labels, series, *, y_min=0, y_max=None,
                   grid=4, unit="", markers=True, size=9.5, legend=True,
-                  axis_w=0.6, end_values=False) -> float:
+                  axis_w=0.6, end_values=False, forecast_from=None,
+                  divider_labels=None, ref_lines=None,
+                  label_every=None) -> float:
         """Line chart. labels are the x-axis ticks, series is [(series name, [values, ...]), ...].
 
         There is only one axis. Two series with different scales should be
@@ -513,9 +516,25 @@ class ChartMixin:
         `grid` is the number of horizontal grid divisions; tick values are
         shown in the `axis_w`-wide area on the left (the unit is only
         attached to the topmost tick). If `y_max` is omitted, an upper bound
-        is chosen so the ticks land on round numbers. `end_values=True` adds
-        a value label only at the last point of each series (not at every
-        point). Returns the bottom y (= y + h).
+        is chosen so the ticks land on round numbers.
+
+        - A value may be `None`: the line breaks there (a series that
+          starts later, a year with no data). No point is invented.
+        - `end_values` labels the last point of each series, set to the
+          right of the plot so the label never sits on the line: True is
+          the value, "name" the series name (in place of a legend), "both"
+          name and value. Labels of neighbouring series are pushed apart.
+        - `forecast_from` is the index of the first forecast point:
+          segments from there on are dashed, and a vertical divider sits
+          between the last actual and the first forecast, headed by
+          `divider_labels` (default ["Actual", "Forecast"] in the label
+          language).
+        - `ref_lines` is `[{"value": v, "label": "..."}]`: dashed horizontal
+          lines (a target, a 2010 level) labelled at the right end.
+        - `label_every` shows every n-th x label. Unset, it is chosen so no
+          label wraps ("2010" never breaks into "201 / 0").
+
+        Returns the bottom y (= y + h).
         """
         pairs = _series_pairs(series)
         ns, npt = len(pairs), len(labels)
@@ -524,9 +543,13 @@ class ChartMixin:
                 raise ValueError(t("series \"{name}\" has {n} values but labels "
                                    "has {npt}", name=name, n=len(vs), npt=npt))
         cols = self.P.series(ns)
-        leg_h = 0.28 if (legend and ns >= 2) else 0.0
+        show_names = end_values in ("name", "both")
+        leg_h = 0.28 if (legend and ns >= 2 and not show_names) else 0.0
         lab_h = 0.28
-        allv = [v for _, vs in pairs for v in vs]
+        allv = [v for _, vs in pairs for v in vs if v is not None]
+        allv += [float(r["value"]) for r in (ref_lines or [])]
+        if not allv:
+            raise ValueError(t("linechart: every value is empty"))
         mn = y_min
         if y_max is not None:
             mx = y_max
@@ -548,13 +571,39 @@ class ChartMixin:
         need_w = max(self._em(t) for t in ticks) * 8.5 / 72.0 * 1.2 + 0.34
         axis_w = max(axis_w, need_w)
 
+        # End labels and reference labels sit right of the plot
+        def last_point(vs):
+            for i in range(len(vs) - 1, -1, -1):
+                if vs[i] is not None:
+                    return i, vs[i]
+            return None, None
+
+        def end_text(name, v):
+            if end_values == "name":
+                return str(name)
+            if end_values == "both":
+                return f"{name} {_fmt(v)}{unit}"
+            return _fmt(v) + unit
+
+        right_txt = []
+        if end_values:
+            for name, vs in pairs:
+                _, v = last_point(vs)
+                if v is not None:
+                    right_txt.append(end_text(name, v))
+        right_txt += [str(r.get("label", "")) for r in (ref_lines or [])]
+        right_w = (max(self._em(s_) for s_ in right_txt) * 8.5 / 72.0 + 0.3
+                   if right_txt else 0.0)
+        right_w = min(right_w, w * 0.3)
+
         if leg_h:
             self._legend_row(x + axis_w, y,  w - axis_w,
                              [(name, cols[i]) for i, (name, _) in enumerate(pairs)],
                              size=size)
-        px0, pw = x + axis_w, w - axis_w
-        py0 = y + leg_h + 0.08
-        ph = h - leg_h - lab_h - 0.08
+        div_h = 0.22 if forecast_from is not None else 0.0
+        px0, pw = x + axis_w, w - axis_w - right_w
+        py0 = y + leg_h + div_h + 0.08
+        ph = h - leg_h - div_h - lab_h - 0.08
         if ph < 0.6 or pw < 1.0:
             raise ValueError(t("w={w} h={h} leaves no room for the plot area",
                                w=w, h=h))
@@ -574,32 +623,70 @@ class ChartMixin:
 
         step = pw / npt
         xs = [px0 + (i + 0.5) * step for i in range(npt)]
+        # Thin the x labels until the widest fits its slot on one line
+        widest = max((self._em(str(lab)) for lab in labels), default=0)
+        need = widest * size / 72.0 + 2 * self.TEXT_INSET_X + 0.04
+        every = label_every or max(1, math.ceil(need / step))
+        slot = step * every
         for i, lab in enumerate(labels):
-            self.label(xs[i] - step / 2, py0 + ph + 0.05, step, lab_h - 0.05,
+            if (npt - 1 - i) % every:
+                continue    # count back from the last label, which always shows
+            self.label(xs[i] - slot / 2, py0 + ph + 0.05, slot, lab_h - 0.05,
                        str(lab), size=size, align="CENTER", valign="TOP",
                        color=self.P.text)
+
+        if forecast_from is not None and 0 < forecast_from < npt:
+            dx = (xs[forecast_from - 1] + xs[forecast_from]) / 2
+            self.line(dx, py0 - div_h + 0.02, dx, py0 + ph, color=self.P.muted,
+                      weight=0.75, dashed=True, free=True)
+            names = divider_labels or [self._label("charts.actual"),
+                                       self._label("charts.forecast")]
+            self.label(dx - 1.2, py0 - div_h, 1.15, div_h, names[0], size=8,
+                       align="END", valign="MIDDLE", color=self.P.muted)
+            self.label(dx + 0.05, py0 - div_h, 1.15, div_h, names[1], size=8,
+                       align="START", valign="MIDDLE", color=self.P.muted)
+
+        # Labels right of the plot: series ends and reference lines, which
+        # are pushed apart together below
+        ends = []
+        for r in ref_lines or []:
+            ry = ypos(float(r["value"]))
+            self.line(px0, ry, px0 + pw, ry, color=self.P.muted, weight=1.0,
+                      dashed=True, free=True)
+            if r.get("label"):
+                ends.append([ry, str(r["label"]), self.P.muted, False])
+
         for si, (name, vs) in enumerate(pairs):
             c = cols[si]
             for i in range(npt - 1):
+                if vs[i] is None or vs[i + 1] is None:
+                    continue
+                dashed = forecast_from is not None and i + 1 >= forecast_from
                 self.line(xs[i], ypos(vs[i]), xs[i + 1], ypos(vs[i + 1]),
-                          color=c, weight=2.0, free=True)
+                          color=c, weight=2.0, dashed=dashed, free=True)
             if markers:
                 mr = 0.05
                 for i in range(npt):
+                    if vs[i] is None:
+                        continue
                     self.shape(xs[i] - mr, ypos(vs[i]) - mr, mr * 2, mr * 2,
                                kind="ELLIPSE", fill=c, stroke=self.P.white,
                                stroke_weight=1.0)
             if end_values:
-                txt = _fmt(vs[-1]) + unit
-                ly = ypos(vs[-1]) - 0.30
-                # A value overlapping a gridline or the plotted line becomes
-                # unreadable. Its position is determined by the data so it
-                # can't be avoided, so a backing shape is drawn to mask it
-                tw = self._em(txt) * 9 / 72.0 + 0.10
-                self.shape(xs[-1] - tw / 2, ly, tw, 0.2, kind="RECTANGLE",
-                           fill=self.P.page, stroke=None)
-                self.label(xs[-1] - 0.5, ly, 1.0, 0.2, txt, size=9, bold=True,
-                           align="CENTER", valign="BOTTOM", color=self.P.text)
+                li, v = last_point(vs)
+                if li is not None:
+                    ends.append([ypos(v), end_text(name, v), c, True])
+        # Set the end labels right of the plot, pushed apart to 0.2in
+        ends.sort(key=lambda e: e[0])
+        for k in range(1, len(ends)):
+            if ends[k][0] - ends[k - 1][0] < 0.2:
+                ends[k][0] = ends[k - 1][0] + 0.2
+        for ey, txt, c, bold in ends:
+            if contrast_ratio(c, self.P.page) < 3.0:
+                c = self.P.text     # a pale series still gets a legible label
+            self.label(px0 + pw + 0.06, ey - 0.1, right_w - 0.06, 0.2, txt,
+                       size=8.5 if bold else 8, bold=bold, color=c,
+                       valign="MIDDLE")
         return y + h
 
     # ---- Bars + line on two axes ----

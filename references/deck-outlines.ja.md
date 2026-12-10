@@ -63,6 +63,8 @@
 
 ## 登壇・勉強会（技術解説）
 
+この節は登壇用の資料向け。読むための資料（分析・配布）は [consulting-format.ja.md](consulting-format.ja.md) に従う。本文 9〜10pt、2 階層までの箇条書き、1,800 文字までの太字の結論による要約、グラフ横の「主要な示唆」パネルを使う。
+
 Presentation 系レイアウト（`CONTENT_PRESENTATION` / `TITLE_ONLY_PRESENTATION`）を使う。
 **1 枚 1 メッセージ**。読み物ではないので本文は箇条書き 3 行までにし、説明は
 スピーカーノートへ移す。仕様に `"density": "presentation"` を書くと、dry-run が

@@ -112,6 +112,8 @@ fine yet is unreadable at slide size.
 
 ### 6. Assemble, validate, generate
 
+Read-alone output may use `templates/consulting-16x9.json` instead of `templates/blank-16x9.json` (see `references/consulting-format.md`); do not force it.
+
 ```bash
 .venv/bin/python scripts/assemble_spec.py --out out/nexus/<p>/deck.json \
     --title "<title>" out/nexus/<p>/pages/

@@ -291,5 +291,7 @@
   "win.path": "Path to win",
   "win.top_risk": "Top risk",
   "wp.audience": "Intended reader",
-  "wp.what_you_learn": "What you will learn"
+  "wp.what_you_learn": "What you will learn",
+  "charts.actual": "Actual",
+  "charts.forecast": "Forecast"
 }

@@ -24,10 +24,13 @@ Key points as an enumeration — the default body page, and the one to stop
 reaching for once a page has structure worth showing.
 
 **Build it with**: `layout="CONTENT"`, `body` as a list. `body_font_size=12`
-and `body_line_spacing=120` fit about 14 lines; past that, split the page.
+(presented decks; 9–10pt on a read-alone deck) and `body_line_spacing=120` fit about 14 lines;
+past that, split the page.
 
-Three to five bullets. A seven-bullet page is two pages that have not been
-separated yet.
+On a presented deck, three to five bullets. A seven-bullet page is two pages that
+have not been separated yet. On a read-alone (`print`) deck the body is 9–10pt with
+two-level bullets and these limits do not apply; follow
+[consulting-format.md](../consulting-format.md).
 
 ## Columns
 

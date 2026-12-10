@@ -25,6 +25,7 @@ Claude Code を主ホスト兼配布経路とする。Codex は同じ共有 Pyth
 | デッキ生成をエンドツーエンドで一括実行 | `forge` |
 | 登録済みテンプレート / マスターを使う | `google-slides-template` |
 | コーポレートマスターなしのデッキ | `google-slides` |
+| 読み物の分析資料・配布資料（マスターなし） | `google-slides` で `templates/consulting-16x9.json` と `references/consulting-format.ja.md` を使う |
 | テンプレートの作成・登録 | `template-forge` |
 | 再利用可能な 1 枚ものコンテンツテンプレートの作成・登録 | `slide-template-creator` |
 | 提供素材からの現状分析 / 課題特定 | `current-state-analysis` |

@@ -114,6 +114,7 @@ it in the outline, not as a separate question.
   report. Merge onto the closest preset skeleton.
 - **Preset**: copy `templates/presets/<preset>.json`, fill `name` /
   `displayName` / `logo` / `footer.text`.
+- `navy-consulting` is a master and brand preset. For a read-alone analysis deck, the full consulting format (charts, chrome, the single-hue palette) is `templates/consulting-16x9.json` with `references/consulting-format.md`: use that rather than building a new master for it.
 - Present the palette (hex + role), fonts, and style choices in one summary
   block and get approval before building.
 

@@ -634,6 +634,20 @@
       "version": 1
     },
     {
+      "id": "exec-summary-bullets",
+      "displayName": "エグゼクティブサマリー（結論と根拠の箇条書き）",
+      "pack": "read-alone",
+      "category": "summary",
+      "path": "read-alone/exec-summary-bullets/template.json",
+      "tags": [
+        "exec-summary",
+        "consulting",
+        "density"
+      ],
+      "status": "experimental",
+      "version": 1
+    },
+    {
       "id": "exec-summary-readable",
       "displayName": "エグゼクティブサマリー",
       "pack": "read-alone",

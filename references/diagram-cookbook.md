@@ -52,6 +52,8 @@ Colors come from `d.P` (`Palette`), built from the template's `colors`.
 | Caution / conditional | `d.P.warning` |
 | Body text / supplementary | `d.P.text` / `d.P.muted` |
 
+Under the consulting template (`templates/consulting-16x9.json`, `style.palette: "sequential"`), good and bad states do not use success-green or danger-red. Use one hue (`d.P.primary` and its tints) with the accent for the one item the page is about, and let the title say which state is good. See [consulting-format.md](consulting-format.md).
+
 For brightness adjustment, use `lighten(color, 0–1)` / `darken(color, 0–1)`. For
 text color over a fill, `readable_on(background color)` picks the higher-contrast
 option.

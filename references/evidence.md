@@ -81,8 +81,9 @@ behind them.
 - **An estimate shows its basis** on the slide (the automatic source note
   does this, §3). The one estimate the decision rests on gets its own slide
   that builds it from three or more drivers, never one division.
-- **Vary how slides close.** `so_what` on at most 20% of content slides and
-  never three in a row; the title alone, or a sidebar, carries the rest.
+- **Vary how slides close.** On a presented deck, `so_what` on at most 20% of
+  content slides and never three in a row (on a read-alone deck, a Key insights
+  panel beside the chart is the norm); the title alone, or a sidebar, carries the rest.
 - **The deck shows the results of the decision audit, not the audit.** Fold
   each `body` finding into the slide it changes; gates go on main-deck
   slides, not the appendix.
@@ -143,6 +144,9 @@ behind them.
   last re-check could not find, and for a number with no value yet, where it
   will come from. Explicit `notes` stay first. Give `y` for a one-line
   note at the bottom of the page: the added lines grow upward from there.
+- **Footnotes** on a read-alone deck: numbered notes (`1. …`, `2. …`) above a
+  single `Source:` line at the foot of the page, with the same numbers as the
+  markers in the exhibit. No `※`. See [consulting-format.md](consulting-format.md).
 - `{"type": "data_needed", "x": 7.1, "y": 0.85}` (below the title, not over it) is the "ILLUSTRATIVE — DATA
   NEEDED" sticker (「試算用・データ未確定」 in Japanese decks) for a slide that
   still prints "?". Remove it with the last "?".
@@ -290,7 +294,7 @@ fails the build).
 | Action title: present, ≤ `titleMaxEm`, no period, not a label | title | blocking |
 | Count words match a list on the slide | title vs lists | blocking |
 | A title number is shown or built on the slide | `{{dp:ID}}` in title | blocking |
-| `so_what` ≤ 20% of content slides, never three in a row | figures | advice |
+| `so_what` ≤ 20% of content slides, never three in a row (presented decks) | figures | advice |
 | Decision audit complete; gates on main-deck slides; findings triaged | `decisionAudit` | blocking |
 
 ## 9. QA a reader must do
