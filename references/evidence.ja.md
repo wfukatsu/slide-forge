@@ -20,6 +20,7 @@
 | Web の出典を開き直して引用を探す（ネットワークが必要） | `scripts/verify_sources.py` |
 | `--strict` を通る完全な実例（架空データ） | `examples/evidence-demo.json` |
 | 調べて作った 13 ページの実例（公開データ、出典つきの記述、架空の会社） | `examples/evidence-research-demo.json` |
+| 白書の Excel を行単位で引用した、調べて作った 14 ページの実例 | `examples/evidence-manufacturing-demo.json` |
 
 ## 1. 作業の順序
 
@@ -246,7 +247,8 @@ C 弱い（T3、または再確認で見つからず）· D デッキが提案�
 ```
 
 出典 URL を 1 回ずつ取得し（一般的な User-Agent。利用者の情報は送りません）、
-本文（HTML と PDF。PDF は PyMuPDF、なければ poppler の `pdftotext`）を取り出して、空白・カンマ・全角数字を
+本文（HTML と PDF。PDF は PyMuPDF、なければ poppler の `pdftotext`。`.xlsx` は
+1 行を空白区切りの 1 行に）を取り出して、空白・カンマ・全角数字を
 そろえたうえで各引用を探します。結果は `verified` に入ります。`not_found` は
 ページを開き、引用し直すか、値を直すか、出典を差し替えます。ネットワークに
 出られない環境では、エージェントの Web ツールでページを開き、`"by": "agent"`

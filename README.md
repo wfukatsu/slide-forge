@@ -811,6 +811,7 @@ declares no `CLOSING` role, so the same spec reports dozens of findings.
 | `b2b-account-review.json` | 13 | A worked account review built from all eight `b2b-sales` templates — cover, exec summary, both maps in their two-axis/MEDDPICC and structural forms, and their supporting pages |
 | `evidence-demo.json` | 6 | Numbers with a source, a storyline and a decision audit (fictional data); `build_sources.py` turns it into the source workbook |
 | `evidence-research-demo.json` | 13 | The same, researched like hire-your-mck's example: Japanese public data (white papers, chamber-of-commerce surveys, press releases) for a fictional company; every web excerpt re-checked |
+| `evidence-manufacturing-demo.json` | 14 | Another researched example: manufacturing labour shortage and skill transfer, from the 2026 Monozukuri White Paper (its per-figure Excel data quoted row by row) for a fictional parts maker |
 | `estimate-sample.json` | 2 sheets | Line-item estimate for the `spreadsheets` skill ‡|
 
 † Draws `cloud_icon*` / `cloud_zone` figures, so it needs the vendor icons

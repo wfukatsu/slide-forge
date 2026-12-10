@@ -811,6 +811,7 @@ business-plan、nexus、hearing、case-studies、proposal、marketing、partner�
 | `b2b-account-review.json` | 13 | `b2b-sales` の 8 テンプレートすべてで組んだアカウントレビューの実例 — 表紙、エグゼクティブサマリー、2 軸/MEDDPICC 形式と構造形式の両マップ、それらを支えるページ |
 | `evidence-demo.json` | 6 | 出典のある数字・ストーリー・反論チェック（架空データ）。`build_sources.py` で出典ワークブックになる |
 | `evidence-research-demo.json` | 13 | 同じ仕組みで、hire-your-mck の作例のように調べて作った実例。架空の会社と日本の公開データ（白書・商工会議所の調査・プレスリリース）。Web の引用はすべて再確認済み |
+| `evidence-manufacturing-demo.json` | 14 | 調べて作った実例その 2。製造業の人手不足と技能継承。2026年版ものづくり白書（図ごとの Excel を行単位で引用）と架空の部品メーカー |
 | `estimate-sample.json` | 2 シート | `spreadsheets` スキル用の明細見積もり ‡|
 
 † `cloud_icon*` / `cloud_zone` の図を描くため、先にベンダーアイコンが必要 —

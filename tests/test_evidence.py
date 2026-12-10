@@ -482,6 +482,18 @@ class VerifyTest(unittest.TestCase):
             spec, fetcher=lambda u: (page, "text/html"), today=TODAY)}
         self.assertEqual(got, {"paid": "found", "gone": "not_found"})
 
+    def test_a_workbook_row_can_be_quoted(self):
+        import io
+        import openpyxl
+        wb = openpyxl.Workbook()
+        wb.active.append(["図1", None, "（％）"])
+        wb.active.append(["従業員49 人以下(n=1,809)", 26.5, 45.6, 12.0])
+        buf = io.BytesIO()
+        wb.save(buf)
+        text = vs.page_text(buf.getvalue(), "application/octet-stream",
+                            "https://example.org/data.xlsx")
+        self.assertTrue(vs.contains(text, "従業員49人以下(n=1,809) 26.5 45.6 12"))
+
     def test_file_sources_are_not_fetched(self):
         def boom(url):
             raise AssertionError(url)
@@ -503,13 +515,17 @@ class BuildDeckTest(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("evidence and storyline audit: no problems", r.stdout)
 
-    def test_the_research_example_passes_strict(self):
-        # Real public data plus a fictional company: 13 pages, claims cited
-        spec = json.loads((ROOT / "examples" / "evidence-research-demo.json")
-                          .read_text(encoding="utf-8"))
-        r = self.run_dry(spec)
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn("evidence and storyline audit: no problems", r.stdout)
+    def test_the_research_examples_pass_strict(self):
+        # Real public data plus a fictional company, claims cited
+        for name in ("evidence-research-demo.json",
+                     "evidence-manufacturing-demo.json"):
+            with self.subTest(name):
+                spec = json.loads((ROOT / "examples" / name)
+                                  .read_text(encoding="utf-8"))
+                r = self.run_dry(spec)
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                self.assertIn("evidence and storyline audit: no problems",
+                              r.stdout)
 
     def test_the_demo_as_a_ghost_deck_prints_question_marks(self):
         spec = copy.deepcopy(demo())

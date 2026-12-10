@@ -93,8 +93,39 @@ def _pdftotext(body: bytes) -> str | None:
     return out.stdout.decode("utf-8", "replace")
 
 
+def _xlsx_text(body: bytes) -> str | None:
+    """One line per row of every sheet, cells separated by spaces.
+
+    White papers publish each figure's numbers as a workbook; quote a row
+    the way it reads here (label, then the values in column order).
+    """
+    import io
+    try:
+        import openpyxl
+        wb = openpyxl.load_workbook(io.BytesIO(body), read_only=True,
+                                    data_only=True)
+    except Exception:   # not a workbook, or openpyxl missing
+        return None
+    lines = []
+    for ws in wb.worksheets:
+        for row in ws.iter_rows(values_only=True):
+            cells = []
+            for v in row:
+                if v is None:
+                    continue
+                if isinstance(v, float) and v.is_integer():
+                    v = int(v)
+                cells.append(str(v))
+            if cells:
+                lines.append(" ".join(cells))
+    return "\n".join(lines)
+
+
 def page_text(body: bytes, ctype: str, url: str) -> str | None:
     """Readable text of a fetched page; None when it cannot be read."""
+    path = url.lower().split("?")[0]
+    if path.endswith(".xlsx") or "spreadsheetml" in ctype.lower():
+        return _xlsx_text(body)
     if "pdf" in ctype.lower() or url.lower().split("?")[0].endswith(".pdf") \
             or body[:5] == b"%PDF-":
         try:

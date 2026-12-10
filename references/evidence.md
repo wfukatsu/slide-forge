@@ -19,6 +19,7 @@ Everything here is **opt-in**. A spec without `sources`, `dataPoints`,
 | Re-opening web sources to find each excerpt again (needs the network) | `scripts/verify_sources.py` |
 | A complete example that passes `--strict` (fictional data) | `examples/evidence-demo.json` |
 | A researched 13-page example: public data, cited claims, a fictional company | `examples/evidence-research-demo.json` |
+| A second researched example (14 pages) quoting a white paper's Excel rows | `examples/evidence-manufacturing-demo.json` |
 
 ## 1. Order of work
 
@@ -252,7 +253,8 @@ weakest grade of its inputs.
 ```
 
 Fetches each source URL once (generic User-Agent, nothing about the user),
-extracts the text (HTML; PDF with PyMuPDF, else poppler's `pdftotext`) and
+extracts the text (HTML; PDF with PyMuPDF, else poppler's `pdftotext`;
+an `.xlsx` as one line per row, cells separated by spaces) and
 looks for every data point's and claim's excerpt with whitespace, commas and full-width digits normalised. Results go
 to `verified`. For every `not_found`, open the page: re-quote, correct the
 value, or replace the source. Without network access, open the pages with the
