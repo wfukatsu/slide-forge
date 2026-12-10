@@ -29,6 +29,17 @@ navy title, a Scalar-blue tracker, an orange highlight, M PLUS 1p). M PLUS 1p
 sets digits and spaces wider than Noto Sans JP, so a title that fits on one
 template can wrap on the other; `--strict` measures the title in its own face.
 
+On the Scalar Technical master (`templates/scalar-technical.json`, the default
+for a new deck), use `templates/consulting-scalar-technical.json`. It keeps the
+master's logo, copyright line and page number, and puts the format on the two
+consulting layouts the recipe adds to that master: tracker at y 0.06, a
+two-line title from 0.26 to 1.06, the rule at 1.10, the exhibit from 1.20 to
+4.70, and the source line at 4.80, clear of the footer at 5.21. Figures in a
+spec written for `consulting-16x9` sit about 0.16in lower than this; move them
+up (`examples/consulting-format-demo.scalar-technical.json` is the demo moved).
+Every dry-run on a template with a master logo or footer also reports a shape
+that runs into them, which the text checks cannot see.
+
 `examples/consulting-format-demo.json` shows the seven page types below on
 invented data. Build it before changing a part, and compare the thumbnails.
 

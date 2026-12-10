@@ -457,7 +457,10 @@ committed**; fetch them once:
 
 ### 5. Slide masters (for the `copy`-mode templates)
 
-`scalar-fy27` (the default for a new deck), `scalar-2026`,
+`scalar-technical` (the default for a new deck) and `consulting-scalar-technical`
+are built from a recipe in the repository: `scripts/master_recipe.py build`
+writes the master, uploads it to your Drive and registers both templates
+(`templates/masters/README.md`). `scalar-fy27`, `scalar-2026`,
 `scalar-2026-boilerplate`, `corporate` and `aixdevops` are
 `generationMode: copy` templates: generating duplicates a real Google Slides
 presentation. `templates/<id>.json` only *points* at one, so on a fresh clone
@@ -694,7 +697,7 @@ scripts/      shared engine — one importable package
   drawio_export.py drive_folder.py snapshot_version.py   draw.io export, Drive folders, version snapshots
   design_system.py render_snapshot.py   design systems (create, validate, bind, drift, export); offline request snapshots
   scalar/         Scalar deck builders
-templates/    registered masters (scalar-fy27 = default for a new deck, scalar-2026*, aixdevops, corporate) + blank-16x9 + themes/ + presets/ (template-forge design presets)
+templates/    registered masters (scalar-technical = default for a new deck, built from recipes/; scalar-fy27, scalar-2026*, aixdevops, corporate) + blank-16x9 + themes/ + presets/ (template-forge design presets)
 design-systems/  brand colours, chart series and fonts as DTCG tokens; a template names one with "designSystem" (references/design-system.md)
 formats/      kind of deck (consulting = read-alone, presentation = presented); a template names one with "format"
   masters/        drop a master .pptx here and import it (gitignored; see its README)

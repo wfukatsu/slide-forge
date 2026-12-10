@@ -62,7 +62,7 @@ Codex ではルート [AGENTS.md](../AGENTS.ja.md) の質問規則に従う。
 
 | # | header | 質問 | 選択肢の作り方 |
 |---|---|---|---|
-| 1 | テンプレート | どのテンプレートで作りますか？ | `list_templates.py` の結果から最大 3 件（既定の `scalar-fy27` が先頭に出る）＋「新しい URL を解析して登録」。テンプレートの指定がなければ、新規デッキは聞かずに `scalar-fy27` で作る。既存デッキはそのデッキを作ったテンプレートのまま。`description` に「レイアウト N 種 / 定型スライド N 枚同梱」を入れる。手持ちのテンプレートが無くブランドに合わせて新規デザインしたい場合は `template-forge` スキルへ |
+| 1 | テンプレート | どのテンプレートで作りますか？ | `list_templates.py` の結果から最大 3 件（既定の `scalar-technical` が先頭に出る）＋「新しい URL を解析して登録」。テンプレートの指定がなければ、新規デッキは聞かずに `scalar-technical` で作る。既存デッキはそのデッキを作ったテンプレートのまま。`description` に「レイアウト N 種 / 定型スライド N 枚同梱」を入れる。手持ちのテンプレートが無くブランドに合わせて新規デザインしたい場合は `template-forge` スキルへ |
 | 2 | 用途 | このデッキは何に使いますか？ | 提案書・営業資料（Proposal 系＋テンプレート密度 `print`）／ 登壇・勉強会（Presentation 系＋密度 `presentation`）／ 社内共有・報告（Proposal 系＋密度 `print`）。この回答が**レイアウト系統と、デッキで使う登録テンプレートの密度バリアントの両方**を決める。テンプレートが系統を持たない場合も省かず、縮約 2 択「このデッキはプレゼン投影用ですか、印刷・配布用ですか？」（投影用 → `presentation` ／ 印刷・配布用 → `print`）をテンプレートスライドを使う限り必ず問う |
 | 3 | 構成 | どの構成で組みますか？ | [references/deck-outlines.md](deck-outlines.ja.md) の型から 3 つ＋「内容に合わせて組む」。**`preview` にセクション見出しを入れる**と比較しやすい |
 | 4 | 分量 | 目安の枚数は？ | 10 枚前後（15 分）／ 20 枚前後（30 分）／ 40 枚以上（詳細版・Appendix 込み） |
@@ -77,7 +77,8 @@ Codex ではルート [AGENTS.md](../AGENTS.ja.md) の質問規則に従う。
       "question": "どのテンプレートで作りますか？",
       "multiSelect": false,
       "options": [
-        {"label": "scalar-fy27 (推奨・既定)", "description": "Scalar FY27（Scalar_Theme_v1.4）。27 レイアウト・配布 / 投影 / 詳細の 3 系統。指定がなければ新規デッキはこれで作る"},
+        {"label": "scalar-technical (推奨・既定)", "description": "Scalar Technical Master。リポジトリのレシピから組み立てたマスター。21 レイアウト・配布 / 投影の 2 系統。指定がなければ新規デッキはこれで作る"},
+        {"label": "scalar-fy27", "description": "Scalar FY27（Scalar_Theme_v1.4）。27 レイアウト・配布 / 投影 / 詳細の 3 系統。詳細レイアウトが要るときや、scalar-fy27 で作った既存デッキの更新"},
         {"label": "scalar-2026", "description": "Scalar Slide Master 2026。8 レイアウト・Proposal / Presentation の 2 系統。scalar-2026 で作った既存デッキの更新もこちら"},
         {"label": "scalar-2026-boilerplate", "description": "同じマスターに会社概要・製品概要など定型スライド 12 枚が同梱。会社紹介を含むデッキ向け"},
         {"label": "新しい URL を解析して登録", "description": "手元の Google Slides をテンプレートとして解析する。ロール確認の手間が 1 回だけ増える"}

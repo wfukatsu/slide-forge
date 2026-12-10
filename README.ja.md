@@ -455,7 +455,7 @@ AWS / Google Cloud / Azure のアイコンセットはベンダーの資産で�
 
 ### 5. スライドマスター（`copy` モードのテンプレート用）
 
-`scalar-fy27`（新規デッキの既定）、`scalar-2026`、`scalar-2026-boilerplate`、`corporate`、
+`scalar-technical`（新規デッキの既定）と `consulting-scalar-technical` は、リポジトリのレシピから組み立てる。`scripts/master_recipe.py build` がマスターを書き出し、自分の Drive に取り込み、2 つのテンプレートを登録する（`templates/masters/README.md`）。`scalar-fy27`、`scalar-2026`、`scalar-2026-boilerplate`、`corporate`、
 `aixdevops` は `generationMode: copy` のテンプレートで、生成は実在する Google Slides
 プレゼンテーションの複製として行われる。`templates/<id>.json` はそれを
 *指している*だけなので、フレッシュなクローンでは、マスターが自分の
@@ -695,7 +695,7 @@ scripts/      共有エンジン — 1 つのインポート可能なパッケ�
   drawio_export.py drive_folder.py snapshot_version.py   draw.io 書き出し、Drive フォルダ、バージョンスナップショット
   design_system.py render_snapshot.py   デザインシステム（作成・検証・適用・ずれ検出・書き出し）、オフラインのリクエストスナップショット
   scalar/         Scalar デッキビルダー
-templates/    登録済みマスター (scalar-fy27 = 新規デッキの既定, scalar-2026*, aixdevops, corporate) + blank-16x9 + themes/ + presets/ (template-forge のデザインプリセット)
+templates/    登録済みマスター (scalar-technical = 新規デッキの既定・recipes/ から組み立て, scalar-fy27, scalar-2026*, aixdevops, corporate) + blank-16x9 + themes/ + presets/ (template-forge のデザインプリセット)
 design-systems/  ブランドの色・グラフの配色・書体を DTCG トークンで持つ。テンプレートは "designSystem" で 1 つを指す (references/design-system.ja.md)
 formats/      資料の型 (consulting = 読む資料、presentation = 投影用)。テンプレートは "format" で 1 つを指す
   masters/        マスター .pptx をここに置いてインポートする (gitignored。同ディレクトリの README 参照)

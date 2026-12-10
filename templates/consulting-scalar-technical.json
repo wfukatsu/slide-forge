@@ -1,0 +1,2851 @@
+{
+  "name": "consulting-scalar-technical",
+  "displayName": "Consulting 16:9 on the Scalar technical master (read-alone)",
+  "sourceUrl": "https://docs.google.com/presentation/d/1-u3O85S2Va1Mf3h_DWHLqD9G7MSi_NJ9i4iM72JC8UQ/edit",
+  "presentationId": "1-u3O85S2Va1Mf3h_DWHLqD9G7MSi_NJ9i4iM72JC8UQ",
+  "generationMode": "copy",
+  "pageSize": {
+    "widthInches": 10.0,
+    "heightInches": 5.625,
+    "aspectRatio": "1.778:1"
+  },
+  "existingSlideIds": [],
+  "__existingSlideIds_note": "Bundled slides deleted right after the copy. Re-analyze whenever the template itself is edited",
+  "colors": {
+    "dark1": "#0F172A",
+    "light1": "#FFFFFF",
+    "dark2": "#4D6178",
+    "light2": "#E6F1F9",
+    "accent1": "#38801A",
+    "accent2": "#CF0D1A",
+    "accent3": "#0074C0",
+    "accent4": "#E8731A",
+    "accent5": "#004266",
+    "accent6": "#6B7380",
+    "hyperlink": "#0074C0",
+    "followed_hyperlink": "#004266",
+    "text1": "#0F172A",
+    "background1": "#FFFFFF",
+    "text2": "#E6F1F9",
+    "background2": "#004266"
+  },
+  "__colors_note": "図の配色用に再マップ (2026-12-02)。Palette は accent5=primary, accent1=success, accent2=danger, accent3=info, accent4=warning, dark2=muted と読むため、マスター実測値（accent1 #0074C0 青, accent2 #004266 紺, accent3 #78C540 緑, accent4 #CF0D1A 赤, accent5 #E8731A 橙, accent6 #6B7380）をこの対応に並べ替えた。表の見出し行は紺（マスターの決まり）。",
+  "masters": [
+    {
+      "objectId": "p1",
+      "displayName": "Scalar Technical Master",
+      "colors": {
+        "dark1": "#0F172A",
+        "light1": "#FFFFFF",
+        "dark2": "#004266",
+        "light2": "#E6F1F9",
+        "accent1": "#0074C0",
+        "accent2": "#004266",
+        "accent3": "#78C540",
+        "accent4": "#CF0D1A",
+        "accent5": "#E8731A",
+        "accent6": "#6B7380",
+        "hyperlink": "#0074C0",
+        "followed_hyperlink": "#004266",
+        "text1": "#0F172A",
+        "background1": "#FFFFFF",
+        "text2": "#E6F1F9",
+        "background2": "#004266"
+      },
+      "decorations": [
+        {
+          "type": "image",
+          "objectId": "p1_i5",
+          "x": 0.194,
+          "y": 5.208,
+          "w": 0.98,
+          "h": 0.333
+        },
+        {
+          "type": "shape",
+          "objectId": "p1_i6",
+          "x": 0.0,
+          "y": 5.389,
+          "w": 10.0,
+          "h": 0.139,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        }
+      ]
+    }
+  ],
+  "pageNumber": {
+    "font": "M PLUS 1p",
+    "fontSize": 7,
+    "color": "#6B7585",
+    "align": "END",
+    "startAt": 1
+  },
+  "__pageNumber_note": "The Slides API cannot create SLIDE_NUMBER placeholders, so build_deck.py draws text boxes in this style",
+  "masterDecorations": [
+    {
+      "type": "image",
+      "objectId": "p1_i5",
+      "x": 0.194,
+      "y": 5.208,
+      "w": 0.98,
+      "h": 0.333
+    },
+    {
+      "type": "shape",
+      "objectId": "p1_i6",
+      "x": 0.0,
+      "y": 5.389,
+      "w": 10.0,
+      "h": 0.139,
+      "fill": "#FFFFFF",
+      "shapeType": "TEXT_BOX"
+    }
+  ],
+  "__masterDecorations_note": "Elements the master lays on every page (logo, copyright, etc.). Inherited automatically by the copy — never draw them yourself",
+  "__roles_note": "Consulting pages use 20 本文（コンサルティング）/ 21 タイトルのみ（コンサルティング）: two-line action title (19pt, bottom-aligned, y 0.36-1.18), tracker and rule from formats/consulting.json, exhibit y 1.36-4.86, source at 4.96, page number 'n / N' in the master's slot. Cover, section and closing are the master's own.",
+  "__imageSlots_note": "layouts.*.imageSlots is where the template wants a picture: a PICTURE-family placeholder, an empty image element left in the layout, or the frame the bundled slides actually use. Deck specs should place image / aiImage figures in these frames — omit x/y/w/h (or set \"slot\": N) and build_deck.py fills them in",
+  "layouts": {
+    "L_01": {
+      "layoutId": "p2",
+      "displayName": "01 表紙",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "BODY",
+        "BODY#1",
+        "TITLE",
+        "BODY#2",
+        "BODY#3",
+        "BODY#4",
+        "BODY#5"
+      ],
+      "hasPageNumber": false,
+      "elements": {
+        "body": {
+          "x": 0.7,
+          "y": 0.806,
+          "w": 5.833,
+          "h": 0.25,
+          "align": "START"
+        },
+        "body#1": {
+          "x": 0.7,
+          "y": 1.222,
+          "w": 7.778,
+          "h": 0.278,
+          "align": "START"
+        },
+        "title": {
+          "x": 0.7,
+          "y": 1.556,
+          "w": 7.778,
+          "h": 1.083,
+          "align": "START"
+        },
+        "body#2": {
+          "x": 0.742,
+          "y": 2.694,
+          "w": 8.333,
+          "h": 0.556,
+          "align": "START"
+        },
+        "body#3": {
+          "x": 0.742,
+          "y": 4.583,
+          "w": 4.167,
+          "h": 0.25,
+          "align": "START"
+        },
+        "body#4": {
+          "x": 0.742,
+          "y": 4.889,
+          "w": 6.111,
+          "h": 0.333,
+          "align": "START"
+        },
+        "body#5": {
+          "x": 3.194,
+          "y": 4.597,
+          "w": 3.056,
+          "h": 0.222,
+          "align": "START"
+        }
+      },
+      "textStyles": {
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#1": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 16,
+          "bold": true,
+          "color": "#0074C0"
+        },
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 40,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#2": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 16,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#3": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#0074C0"
+        },
+        "body#4": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 16,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#5": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 9,
+          "bold": true,
+          "color": "#004266"
+        }
+      },
+      "decorations": [
+        {
+          "type": "shape",
+          "objectId": "p2_i2",
+          "x": 0.0,
+          "y": 4.2,
+          "w": 10.0,
+          "h": 1.425,
+          "fill": "#E6F1F9",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "image",
+          "objectId": "p2_i3",
+          "x": 8.167,
+          "y": 0.417,
+          "w": 1.281,
+          "h": 0.436
+        }
+      ],
+      "subtitleSlot": "BODY#2"
+    },
+    "L_02": {
+      "layoutId": "p3",
+      "displayName": "02 扉（章）",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "BODY",
+        "TITLE",
+        "BODY#1"
+      ],
+      "hasPageNumber": false,
+      "elements": {
+        "body": {
+          "x": 0.643,
+          "y": 2.278,
+          "w": 2.333,
+          "h": 0.556,
+          "align": "START"
+        },
+        "title": {
+          "x": 3.45,
+          "y": 1.528,
+          "w": 6.194,
+          "h": 1.333,
+          "align": "START"
+        },
+        "body#1": {
+          "x": 3.544,
+          "y": 3.222,
+          "w": 5.972,
+          "h": 0.833,
+          "align": "START"
+        }
+      },
+      "textStyles": {
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 24,
+          "bold": true,
+          "color": "#004266"
+        },
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 22,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#1": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 14,
+          "bold": false,
+          "color": "#38526B"
+        }
+      },
+      "decorations": [
+        {
+          "type": "shape",
+          "objectId": "p3_i2",
+          "x": 0.0,
+          "y": 0.0,
+          "w": 3.0,
+          "h": 4.95,
+          "fill": "#E6F1F9",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p3_i3",
+          "x": 0.643,
+          "y": 2.014,
+          "w": 2.222,
+          "h": 0.194,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        },
+        {
+          "type": "image",
+          "objectId": "p3_i7",
+          "x": 0.194,
+          "y": 5.208,
+          "w": 0.98,
+          "h": 0.333
+        },
+        {
+          "type": "shape",
+          "objectId": "p3_i8",
+          "x": 0.0,
+          "y": 5.389,
+          "w": 10.0,
+          "h": 0.139,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        }
+      ],
+      "subtitleSlot": "BODY#1"
+    },
+    "L_03": {
+      "layoutId": "p4",
+      "displayName": "03 タイトルのみ（投影）",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "TITLE",
+        "BODY",
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.083,
+          "w": 9.0,
+          "h": 0.5,
+          "align": "START"
+        },
+        "body": {
+          "x": 0.5,
+          "y": 0.639,
+          "w": 9.0,
+          "h": 0.306,
+          "align": "START"
+        },
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 24,
+          "bold": true,
+          "color": "#0F172A"
+        },
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 15,
+          "bold": false,
+          "color": "#4D6178"
+        }
+      },
+      "decorations": []
+    },
+    "L_07_2": {
+      "layoutId": "p5",
+      "displayName": "07 2段（投影）",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "TITLE",
+        "BODY",
+        "BODY#1",
+        "BODY#2",
+        "BODY#3",
+        "BODY#4",
+        "BODY#5",
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.083,
+          "w": 9.0,
+          "h": 0.5,
+          "align": "START"
+        },
+        "body": {
+          "x": 0.5,
+          "y": 0.639,
+          "w": 9.0,
+          "h": 0.306,
+          "align": "START"
+        },
+        "body#1": {
+          "x": 0.694,
+          "y": 1.361,
+          "w": 4.035,
+          "h": 0.542,
+          "align": "START"
+        },
+        "body#2": {
+          "x": 0.694,
+          "y": 1.958,
+          "w": 4.035,
+          "h": 2.431,
+          "align": "START"
+        },
+        "body#3": {
+          "x": 5.271,
+          "y": 1.361,
+          "w": 4.035,
+          "h": 0.542,
+          "align": "START"
+        },
+        "body#4": {
+          "x": 5.271,
+          "y": 1.958,
+          "w": 4.035,
+          "h": 2.431,
+          "align": "START"
+        },
+        "body#5": {
+          "x": 0.5,
+          "y": 4.778,
+          "w": 9.0,
+          "h": 0.153,
+          "align": "START"
+        },
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 24,
+          "bold": true,
+          "color": "#0F172A"
+        },
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 15,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#1": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 15,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#2": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 16,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#3": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 15,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#4": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 16,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#5": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 9,
+          "bold": false,
+          "color": "#6B7585"
+        }
+      },
+      "decorations": [
+        {
+          "type": "shape",
+          "objectId": "p5_i4",
+          "x": 0.5,
+          "y": 1.167,
+          "w": 4.424,
+          "h": 3.417,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p5_i7",
+          "x": 5.076,
+          "y": 1.167,
+          "w": 4.424,
+          "h": 3.417,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        }
+      ]
+    },
+    "L_17": {
+      "layoutId": "p6",
+      "displayName": "17 最終",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "BODY",
+        "TITLE",
+        "BODY#1",
+        "BODY#2",
+        "BODY#3",
+        "BODY#4"
+      ],
+      "hasPageNumber": false,
+      "elements": {
+        "body": {
+          "x": 0.7,
+          "y": 1.222,
+          "w": 7.778,
+          "h": 0.278,
+          "align": "START"
+        },
+        "title": {
+          "x": 0.7,
+          "y": 1.556,
+          "w": 7.778,
+          "h": 1.083,
+          "align": "START"
+        },
+        "body#1": {
+          "x": 0.742,
+          "y": 2.694,
+          "w": 8.333,
+          "h": 0.556,
+          "align": "START"
+        },
+        "body#2": {
+          "x": 0.742,
+          "y": 4.583,
+          "w": 4.167,
+          "h": 0.25,
+          "align": "START"
+        },
+        "body#3": {
+          "x": 0.742,
+          "y": 4.889,
+          "w": 6.111,
+          "h": 0.333,
+          "align": "START"
+        },
+        "body#4": {
+          "x": 3.194,
+          "y": 4.597,
+          "w": 3.056,
+          "h": 0.222,
+          "align": "START"
+        }
+      },
+      "textStyles": {
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 16,
+          "bold": true,
+          "color": "#0074C0"
+        },
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 40,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#1": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 16,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#2": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#0074C0"
+        },
+        "body#3": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 16,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#4": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 9,
+          "bold": true,
+          "color": "#004266"
+        }
+      },
+      "decorations": [
+        {
+          "type": "shape",
+          "objectId": "p6_i2",
+          "x": 0.0,
+          "y": 4.2,
+          "w": 10.0,
+          "h": 1.425,
+          "fill": "#E6F1F9",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "image",
+          "objectId": "p6_i3",
+          "x": 8.167,
+          "y": 0.417,
+          "w": 1.281,
+          "h": 0.436
+        }
+      ],
+      "subtitleSlot": "BODY#1"
+    },
+    "L_04": {
+      "layoutId": "p7",
+      "displayName": "04 タイトルのみ（配布）",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "TITLE",
+        "BODY",
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.056,
+          "w": 9.0,
+          "h": 0.431,
+          "align": "START"
+        },
+        "body": {
+          "x": 0.5,
+          "y": 0.556,
+          "w": 9.0,
+          "h": 0.25,
+          "align": "START"
+        },
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#0F172A"
+        },
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": false,
+          "color": "#4D6178"
+        }
+      },
+      "decorations": []
+    },
+    "L_05": {
+      "layoutId": "p8",
+      "displayName": "05 本文（投影）",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "TITLE",
+        "BODY",
+        "BODY#1",
+        "BODY#2",
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.083,
+          "w": 9.0,
+          "h": 0.5,
+          "align": "START"
+        },
+        "body": {
+          "x": 0.5,
+          "y": 0.639,
+          "w": 9.0,
+          "h": 0.306,
+          "align": "START"
+        },
+        "body#1": {
+          "x": 0.5,
+          "y": 1.167,
+          "w": 9.0,
+          "h": 3.417,
+          "align": "START"
+        },
+        "body#2": {
+          "x": 0.5,
+          "y": 4.778,
+          "w": 9.0,
+          "h": 0.153,
+          "align": "START"
+        },
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 24,
+          "bold": true,
+          "color": "#0F172A"
+        },
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 15,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#1": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 16,
+          "bold": false,
+          "color": "#004266"
+        },
+        "body#2": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 9,
+          "bold": false,
+          "color": "#6B7585"
+        }
+      },
+      "decorations": []
+    },
+    "L_06": {
+      "layoutId": "p9",
+      "displayName": "06 本文（配布）",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "TITLE",
+        "BODY",
+        "BODY#1",
+        "BODY#2",
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.056,
+          "w": 9.0,
+          "h": 0.431,
+          "align": "START"
+        },
+        "body": {
+          "x": 0.5,
+          "y": 0.556,
+          "w": 9.0,
+          "h": 0.25,
+          "align": "START"
+        },
+        "body#1": {
+          "x": 0.5,
+          "y": 0.972,
+          "w": 9.0,
+          "h": 3.611,
+          "align": "START"
+        },
+        "body#2": {
+          "x": 0.5,
+          "y": 4.778,
+          "w": 9.0,
+          "h": 0.153,
+          "align": "START"
+        },
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#0F172A"
+        },
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#1": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 11,
+          "bold": false,
+          "color": "#004266"
+        },
+        "body#2": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 7,
+          "bold": false,
+          "color": "#6B7585"
+        }
+      },
+      "decorations": []
+    },
+    "L_08_2": {
+      "layoutId": "p10",
+      "displayName": "08 2段（配布）",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "TITLE",
+        "BODY",
+        "BODY#1",
+        "BODY#2",
+        "BODY#3",
+        "BODY#4",
+        "BODY#5",
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.056,
+          "w": 9.0,
+          "h": 0.431,
+          "align": "START"
+        },
+        "body": {
+          "x": 0.5,
+          "y": 0.556,
+          "w": 9.0,
+          "h": 0.25,
+          "align": "START"
+        },
+        "body#1": {
+          "x": 0.694,
+          "y": 1.167,
+          "w": 4.035,
+          "h": 0.433,
+          "align": "START"
+        },
+        "body#2": {
+          "x": 0.694,
+          "y": 1.656,
+          "w": 4.035,
+          "h": 2.733,
+          "align": "START"
+        },
+        "body#3": {
+          "x": 5.271,
+          "y": 1.167,
+          "w": 4.035,
+          "h": 0.433,
+          "align": "START"
+        },
+        "body#4": {
+          "x": 5.271,
+          "y": 1.656,
+          "w": 4.035,
+          "h": 2.733,
+          "align": "START"
+        },
+        "body#5": {
+          "x": 0.5,
+          "y": 4.778,
+          "w": 9.0,
+          "h": 0.153,
+          "align": "START"
+        },
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#0F172A"
+        },
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#1": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#2": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 11,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#3": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#4": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 11,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#5": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 7,
+          "bold": false,
+          "color": "#6B7585"
+        }
+      },
+      "decorations": [
+        {
+          "type": "shape",
+          "objectId": "p10_i4",
+          "x": 0.5,
+          "y": 0.972,
+          "w": 4.424,
+          "h": 3.611,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p10_i7",
+          "x": 5.076,
+          "y": 0.972,
+          "w": 4.424,
+          "h": 3.611,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        }
+      ]
+    },
+    "L_09": {
+      "layoutId": "p11",
+      "displayName": "09 図と示唆",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "TITLE",
+        "BODY",
+        "BODY#1",
+        "BODY#2",
+        "BODY#3",
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.056,
+          "w": 9.0,
+          "h": 0.431,
+          "align": "START"
+        },
+        "body": {
+          "x": 0.5,
+          "y": 0.556,
+          "w": 9.0,
+          "h": 0.25,
+          "align": "START"
+        },
+        "body#1": {
+          "x": 0.5,
+          "y": 0.972,
+          "w": 5.833,
+          "h": 3.278,
+          "align": "CENTER"
+        },
+        "body#2": {
+          "x": 6.681,
+          "y": 1.389,
+          "w": 2.653,
+          "h": 2.667,
+          "align": "START"
+        },
+        "body#3": {
+          "x": 0.5,
+          "y": 4.778,
+          "w": 9.0,
+          "h": 0.153,
+          "align": "START"
+        },
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#0F172A"
+        },
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#1": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 8,
+          "bold": false,
+          "color": "#8C99A8"
+        },
+        "body#2": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#3": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 7,
+          "bold": false,
+          "color": "#6B7585"
+        }
+      },
+      "decorations": [
+        {
+          "type": "shape",
+          "objectId": "p11_i5",
+          "x": 6.486,
+          "y": 0.972,
+          "w": 3.014,
+          "h": 3.278,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p11_i6",
+          "x": 6.681,
+          "y": 1.111,
+          "w": 1.667,
+          "h": 0.167,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        }
+      ]
+    },
+    "L_10": {
+      "layoutId": "p12",
+      "displayName": "10 全幅図と結論帯",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "TITLE",
+        "BODY",
+        "BODY#1",
+        "BODY#2",
+        "BODY#3",
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.056,
+          "w": 9.0,
+          "h": 0.431,
+          "align": "START"
+        },
+        "body": {
+          "x": 0.5,
+          "y": 0.556,
+          "w": 9.0,
+          "h": 0.25,
+          "align": "START"
+        },
+        "body#1": {
+          "x": 0.5,
+          "y": 0.972,
+          "w": 9.0,
+          "h": 2.958,
+          "align": "CENTER"
+        },
+        "body#2": {
+          "x": 0.694,
+          "y": 4.083,
+          "w": 8.611,
+          "h": 0.417,
+          "align": "CENTER"
+        },
+        "body#3": {
+          "x": 0.5,
+          "y": 4.778,
+          "w": 9.0,
+          "h": 0.153,
+          "align": "START"
+        },
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#0F172A"
+        },
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#1": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 8,
+          "bold": false,
+          "color": "#8C99A8"
+        },
+        "body#2": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 14,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#3": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 7,
+          "bold": false,
+          "color": "#6B7585"
+        }
+      },
+      "decorations": [
+        {
+          "type": "shape",
+          "objectId": "p12_i5",
+          "x": 0.5,
+          "y": 4.083,
+          "w": 9.0,
+          "h": 0.417,
+          "fill": "#E6F1F9",
+          "shapeType": "RECTANGLE"
+        }
+      ]
+    },
+    "L_11_3": {
+      "layoutId": "p13",
+      "displayName": "11 カード3枚",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "TITLE",
+        "BODY",
+        "BODY#1",
+        "BODY#2",
+        "BODY#3",
+        "BODY#4",
+        "BODY#5",
+        "BODY#6",
+        "BODY#7",
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.056,
+          "w": 9.0,
+          "h": 0.431,
+          "align": "START"
+        },
+        "body": {
+          "x": 0.5,
+          "y": 0.556,
+          "w": 9.0,
+          "h": 0.25,
+          "align": "START"
+        },
+        "body#1": {
+          "x": 0.694,
+          "y": 1.222,
+          "w": 2.509,
+          "h": 0.444,
+          "align": "START"
+        },
+        "body#2": {
+          "x": 0.694,
+          "y": 1.75,
+          "w": 2.509,
+          "h": 2.014,
+          "align": "START"
+        },
+        "body#3": {
+          "x": 3.745,
+          "y": 1.222,
+          "w": 2.509,
+          "h": 0.444,
+          "align": "START"
+        },
+        "body#4": {
+          "x": 3.745,
+          "y": 1.75,
+          "w": 2.509,
+          "h": 2.014,
+          "align": "START"
+        },
+        "body#5": {
+          "x": 6.796,
+          "y": 1.222,
+          "w": 2.509,
+          "h": 0.444,
+          "align": "START"
+        },
+        "body#6": {
+          "x": 6.796,
+          "y": 1.75,
+          "w": 2.509,
+          "h": 2.014,
+          "align": "START"
+        },
+        "body#7": {
+          "x": 0.694,
+          "y": 4.083,
+          "w": 8.611,
+          "h": 0.417,
+          "align": "CENTER"
+        },
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#0F172A"
+        },
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#1": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#2": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 10.5,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#3": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#4": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 10.5,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#5": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#6": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 10.5,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#7": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 10.5,
+          "bold": true,
+          "color": "#004266"
+        }
+      },
+      "decorations": [
+        {
+          "type": "shape",
+          "objectId": "p13_i4",
+          "x": 0.5,
+          "y": 0.972,
+          "w": 2.898,
+          "h": 2.958,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p13_i7",
+          "x": 3.551,
+          "y": 0.972,
+          "w": 2.898,
+          "h": 2.958,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p13_i10",
+          "x": 6.602,
+          "y": 0.972,
+          "w": 2.898,
+          "h": 2.958,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p13_i13",
+          "x": 0.5,
+          "y": 4.083,
+          "w": 9.0,
+          "h": 0.417,
+          "fill": "#E6F1F9",
+          "shapeType": "RECTANGLE"
+        }
+      ]
+    },
+    "L_12_BEFORE_AFTER": {
+      "layoutId": "p14",
+      "displayName": "12 比較（Before／After）",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "TITLE",
+        "BODY",
+        "BODY#1",
+        "BODY#2",
+        "BODY#3",
+        "BODY#4",
+        "BODY#5",
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.056,
+          "w": 9.0,
+          "h": 0.431,
+          "align": "START"
+        },
+        "body": {
+          "x": 0.5,
+          "y": 0.556,
+          "w": 9.0,
+          "h": 0.25,
+          "align": "START"
+        },
+        "body#1": {
+          "x": 0.5,
+          "y": 0.972,
+          "w": 4.25,
+          "h": 0.333,
+          "align": "CENTER"
+        },
+        "body#2": {
+          "x": 0.694,
+          "y": 1.5,
+          "w": 3.861,
+          "h": 2.236,
+          "align": "START"
+        },
+        "body#3": {
+          "x": 5.25,
+          "y": 0.972,
+          "w": 4.25,
+          "h": 0.333,
+          "align": "CENTER"
+        },
+        "body#4": {
+          "x": 5.444,
+          "y": 1.5,
+          "w": 3.861,
+          "h": 2.236,
+          "align": "START"
+        },
+        "body#5": {
+          "x": 0.694,
+          "y": 4.083,
+          "w": 8.611,
+          "h": 0.417,
+          "align": "CENTER"
+        },
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#0F172A"
+        },
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#1": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#FFFFFF"
+        },
+        "body#2": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 11,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#3": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#FFFFFF"
+        },
+        "body#4": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 11,
+          "bold": false,
+          "color": "#004266"
+        },
+        "body#5": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 14,
+          "bold": true,
+          "color": "#004266"
+        }
+      },
+      "decorations": [
+        {
+          "type": "shape",
+          "objectId": "p14_i4",
+          "x": 0.5,
+          "y": 0.972,
+          "w": 4.25,
+          "h": 0.333,
+          "fill": "#6B7380",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p14_i6",
+          "x": 0.5,
+          "y": 1.306,
+          "w": 4.25,
+          "h": 2.625,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p14_i8",
+          "x": 5.25,
+          "y": 0.972,
+          "w": 4.25,
+          "h": 0.333,
+          "fill": "#38801A",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p14_i10",
+          "x": 5.25,
+          "y": 1.306,
+          "w": 4.25,
+          "h": 2.625,
+          "fill": "#EEF7E6",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p14_i12",
+          "x": 4.75,
+          "y": 2.368,
+          "w": 0.5,
+          "h": 0.5,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        },
+        {
+          "type": "shape",
+          "objectId": "p14_i13",
+          "x": 0.5,
+          "y": 4.083,
+          "w": 9.0,
+          "h": 0.417,
+          "fill": "#E6F1F9",
+          "shapeType": "RECTANGLE"
+        }
+      ]
+    },
+    "L_13_4": {
+      "layoutId": "p15",
+      "displayName": "13 ステップ（4段）",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "TITLE",
+        "BODY",
+        "BODY#1",
+        "BODY#2",
+        "BODY#3",
+        "BODY#4",
+        "BODY#5",
+        "BODY#6",
+        "BODY#7",
+        "BODY#8",
+        "BODY#9",
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.056,
+          "w": 9.0,
+          "h": 0.431,
+          "align": "START"
+        },
+        "body": {
+          "x": 0.5,
+          "y": 0.556,
+          "w": 9.0,
+          "h": 0.25,
+          "align": "START"
+        },
+        "body#1": {
+          "x": 0.667,
+          "y": 1.417,
+          "w": 1.771,
+          "h": 0.417,
+          "align": "START"
+        },
+        "body#2": {
+          "x": 0.667,
+          "y": 1.917,
+          "w": 1.771,
+          "h": 1.847,
+          "align": "START"
+        },
+        "body#3": {
+          "x": 2.965,
+          "y": 1.417,
+          "w": 1.771,
+          "h": 0.417,
+          "align": "START"
+        },
+        "body#4": {
+          "x": 2.965,
+          "y": 1.917,
+          "w": 1.771,
+          "h": 1.847,
+          "align": "START"
+        },
+        "body#5": {
+          "x": 5.264,
+          "y": 1.417,
+          "w": 1.771,
+          "h": 0.417,
+          "align": "START"
+        },
+        "body#6": {
+          "x": 5.264,
+          "y": 1.917,
+          "w": 1.771,
+          "h": 1.847,
+          "align": "START"
+        },
+        "body#7": {
+          "x": 7.562,
+          "y": 1.417,
+          "w": 1.771,
+          "h": 0.417,
+          "align": "START"
+        },
+        "body#8": {
+          "x": 7.562,
+          "y": 1.917,
+          "w": 1.771,
+          "h": 1.847,
+          "align": "START"
+        },
+        "body#9": {
+          "x": 0.694,
+          "y": 4.083,
+          "w": 8.611,
+          "h": 0.417,
+          "align": "CENTER"
+        },
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#0F172A"
+        },
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#1": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#2": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 10.5,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#3": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#4": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 10.5,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#5": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#6": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 10.5,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#7": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#8": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 10.5,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#9": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 10.5,
+          "bold": true,
+          "color": "#004266"
+        }
+      },
+      "decorations": [
+        {
+          "type": "shape",
+          "objectId": "p15_i4",
+          "x": 0.5,
+          "y": 0.972,
+          "w": 2.104,
+          "h": 2.958,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p15_i5",
+          "x": 0.667,
+          "y": 1.194,
+          "w": 1.771,
+          "h": 0.167,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        },
+        {
+          "type": "shape",
+          "objectId": "p15_i8",
+          "x": 2.604,
+          "y": 2.285,
+          "w": 0.194,
+          "h": 0.333,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        },
+        {
+          "type": "shape",
+          "objectId": "p15_i9",
+          "x": 2.799,
+          "y": 0.972,
+          "w": 2.104,
+          "h": 2.958,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p15_i10",
+          "x": 2.965,
+          "y": 1.194,
+          "w": 1.771,
+          "h": 0.167,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        },
+        {
+          "type": "shape",
+          "objectId": "p15_i13",
+          "x": 4.903,
+          "y": 2.285,
+          "w": 0.194,
+          "h": 0.333,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        },
+        {
+          "type": "shape",
+          "objectId": "p15_i14",
+          "x": 5.097,
+          "y": 0.972,
+          "w": 2.104,
+          "h": 2.958,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p15_i15",
+          "x": 5.264,
+          "y": 1.194,
+          "w": 1.771,
+          "h": 0.167,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        },
+        {
+          "type": "shape",
+          "objectId": "p15_i18",
+          "x": 7.201,
+          "y": 2.285,
+          "w": 0.194,
+          "h": 0.333,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        },
+        {
+          "type": "shape",
+          "objectId": "p15_i19",
+          "x": 7.396,
+          "y": 0.972,
+          "w": 2.104,
+          "h": 2.958,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p15_i20",
+          "x": 7.562,
+          "y": 1.194,
+          "w": 1.771,
+          "h": 0.167,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        },
+        {
+          "type": "shape",
+          "objectId": "p15_i23",
+          "x": 0.5,
+          "y": 4.083,
+          "w": 9.0,
+          "h": 0.417,
+          "fill": "#E6F1F9",
+          "shapeType": "RECTANGLE"
+        }
+      ]
+    },
+    "L_14": {
+      "layoutId": "p16",
+      "displayName": "14 表",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "TITLE",
+        "BODY",
+        "BODY#1",
+        "BODY#2",
+        "BODY#3",
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.056,
+          "w": 9.0,
+          "h": 0.431,
+          "align": "START"
+        },
+        "body": {
+          "x": 0.5,
+          "y": 0.556,
+          "w": 9.0,
+          "h": 0.25,
+          "align": "START"
+        },
+        "body#1": {
+          "x": 0.5,
+          "y": 0.972,
+          "w": 9.0,
+          "h": 2.958,
+          "align": "CENTER"
+        },
+        "body#2": {
+          "x": 0.694,
+          "y": 4.083,
+          "w": 8.611,
+          "h": 0.417,
+          "align": "CENTER"
+        },
+        "body#3": {
+          "x": 0.5,
+          "y": 4.778,
+          "w": 9.0,
+          "h": 0.153,
+          "align": "START"
+        },
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#0F172A"
+        },
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#1": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 8,
+          "bold": false,
+          "color": "#8C99A8"
+        },
+        "body#2": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 10.5,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#3": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 7,
+          "bold": false,
+          "color": "#6B7585"
+        }
+      },
+      "decorations": [
+        {
+          "type": "shape",
+          "objectId": "p16_i5",
+          "x": 0.5,
+          "y": 4.083,
+          "w": 9.0,
+          "h": 0.417,
+          "fill": "#E6F1F9",
+          "shapeType": "RECTANGLE"
+        }
+      ]
+    },
+    "L_15_3": {
+      "layoutId": "p17",
+      "displayName": "15 数値（3つ）",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "TITLE",
+        "BODY",
+        "BODY#1",
+        "BODY#2",
+        "BODY#3",
+        "BODY#4",
+        "BODY#5",
+        "BODY#6",
+        "BODY#7",
+        "BODY#8",
+        "BODY#9",
+        "BODY#10",
+        "BODY#11",
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.056,
+          "w": 9.0,
+          "h": 0.431,
+          "align": "START"
+        },
+        "body": {
+          "x": 0.5,
+          "y": 0.556,
+          "w": 9.0,
+          "h": 0.25,
+          "align": "START"
+        },
+        "body#1": {
+          "x": 0.5,
+          "y": 1.618,
+          "w": 2.898,
+          "h": 0.611,
+          "align": "CENTER"
+        },
+        "body#2": {
+          "x": 0.667,
+          "y": 2.312,
+          "w": 2.565,
+          "h": 0.25,
+          "align": "CENTER"
+        },
+        "body#3": {
+          "x": 0.667,
+          "y": 2.646,
+          "w": 2.565,
+          "h": 0.639,
+          "align": "CENTER"
+        },
+        "body#4": {
+          "x": 3.551,
+          "y": 1.618,
+          "w": 2.898,
+          "h": 0.611,
+          "align": "CENTER"
+        },
+        "body#5": {
+          "x": 3.718,
+          "y": 2.312,
+          "w": 2.565,
+          "h": 0.25,
+          "align": "CENTER"
+        },
+        "body#6": {
+          "x": 3.718,
+          "y": 2.646,
+          "w": 2.565,
+          "h": 0.639,
+          "align": "CENTER"
+        },
+        "body#7": {
+          "x": 6.602,
+          "y": 1.618,
+          "w": 2.898,
+          "h": 0.611,
+          "align": "CENTER"
+        },
+        "body#8": {
+          "x": 6.768,
+          "y": 2.312,
+          "w": 2.565,
+          "h": 0.25,
+          "align": "CENTER"
+        },
+        "body#9": {
+          "x": 6.768,
+          "y": 2.646,
+          "w": 2.565,
+          "h": 0.639,
+          "align": "CENTER"
+        },
+        "body#10": {
+          "x": 0.694,
+          "y": 4.083,
+          "w": 8.611,
+          "h": 0.417,
+          "align": "CENTER"
+        },
+        "body#11": {
+          "x": 0.5,
+          "y": 4.778,
+          "w": 9.0,
+          "h": 0.153,
+          "align": "START"
+        },
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#0F172A"
+        },
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#1": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 28,
+          "bold": true,
+          "color": "#0074C0"
+        },
+        "body#2": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#3": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 9.5,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#4": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 28,
+          "bold": true,
+          "color": "#0074C0"
+        },
+        "body#5": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#6": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 9.5,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#7": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 28,
+          "bold": true,
+          "color": "#0074C0"
+        },
+        "body#8": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#9": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 9.5,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#10": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 10.5,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#11": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 7,
+          "bold": false,
+          "color": "#6B7585"
+        }
+      },
+      "decorations": [
+        {
+          "type": "shape",
+          "objectId": "p17_i4",
+          "x": 0.5,
+          "y": 0.972,
+          "w": 2.898,
+          "h": 2.958,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p17_i8",
+          "x": 3.551,
+          "y": 0.972,
+          "w": 2.898,
+          "h": 2.958,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p17_i12",
+          "x": 6.602,
+          "y": 0.972,
+          "w": 2.898,
+          "h": 2.958,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p17_i16",
+          "x": 0.5,
+          "y": 4.083,
+          "w": 9.0,
+          "h": 0.417,
+          "fill": "#E6F1F9",
+          "shapeType": "RECTANGLE"
+        }
+      ]
+    },
+    "L_16": {
+      "layoutId": "p18",
+      "displayName": "16 引用",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "BODY",
+        "BODY#1",
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "body": {
+          "x": 0.972,
+          "y": 1.889,
+          "w": 7.778,
+          "h": 1.389,
+          "align": "START"
+        },
+        "body#1": {
+          "x": 0.972,
+          "y": 3.444,
+          "w": 7.778,
+          "h": 0.222,
+          "align": "START"
+        },
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 18,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#1": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 10,
+          "bold": false,
+          "color": "#4D6178"
+        }
+      },
+      "decorations": [
+        {
+          "type": "shape",
+          "objectId": "p18_i2",
+          "x": 0.972,
+          "y": 1.278,
+          "w": 0.833,
+          "h": 0.556,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        }
+      ]
+    },
+    "L_18": {
+      "layoutId": "p19",
+      "displayName": "18 アジェンダ",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "TITLE",
+        "BODY",
+        "BODY#1",
+        "BODY#2",
+        "BODY#3",
+        "BODY#4",
+        "BODY#5",
+        "BODY#6",
+        "BODY#7",
+        "BODY#8",
+        "BODY#9",
+        "BODY#10",
+        "BODY#11",
+        "BODY#12",
+        "BODY#13",
+        "BODY#14",
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.056,
+          "w": 9.0,
+          "h": 0.431,
+          "align": "START"
+        },
+        "body": {
+          "x": 1.389,
+          "y": 0.972,
+          "w": 2.083,
+          "h": 0.611,
+          "align": "START"
+        },
+        "body#1": {
+          "x": 3.556,
+          "y": 1.069,
+          "w": 5.75,
+          "h": 0.222,
+          "align": "START"
+        },
+        "body#2": {
+          "x": 3.556,
+          "y": 1.319,
+          "w": 5.75,
+          "h": 0.181,
+          "align": "START"
+        },
+        "body#3": {
+          "x": 1.389,
+          "y": 1.703,
+          "w": 2.083,
+          "h": 0.611,
+          "align": "START"
+        },
+        "body#4": {
+          "x": 3.556,
+          "y": 1.8,
+          "w": 5.75,
+          "h": 0.222,
+          "align": "START"
+        },
+        "body#5": {
+          "x": 3.556,
+          "y": 2.05,
+          "w": 5.75,
+          "h": 0.181,
+          "align": "START"
+        },
+        "body#6": {
+          "x": 1.389,
+          "y": 2.433,
+          "w": 2.083,
+          "h": 0.611,
+          "align": "START"
+        },
+        "body#7": {
+          "x": 3.556,
+          "y": 2.531,
+          "w": 5.75,
+          "h": 0.222,
+          "align": "START"
+        },
+        "body#8": {
+          "x": 3.556,
+          "y": 2.781,
+          "w": 5.75,
+          "h": 0.181,
+          "align": "START"
+        },
+        "body#9": {
+          "x": 1.389,
+          "y": 3.164,
+          "w": 2.083,
+          "h": 0.611,
+          "align": "START"
+        },
+        "body#10": {
+          "x": 3.556,
+          "y": 3.261,
+          "w": 5.75,
+          "h": 0.222,
+          "align": "START"
+        },
+        "body#11": {
+          "x": 3.556,
+          "y": 3.511,
+          "w": 5.75,
+          "h": 0.181,
+          "align": "START"
+        },
+        "body#12": {
+          "x": 1.389,
+          "y": 3.894,
+          "w": 2.083,
+          "h": 0.611,
+          "align": "START"
+        },
+        "body#13": {
+          "x": 3.556,
+          "y": 3.992,
+          "w": 5.75,
+          "h": 0.222,
+          "align": "START"
+        },
+        "body#14": {
+          "x": 3.556,
+          "y": 4.242,
+          "w": 5.75,
+          "h": 0.181,
+          "align": "START"
+        },
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#0F172A"
+        },
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#2673BB"
+        },
+        "body#1": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#2": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 8.5,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#3": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#4": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#5": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 8.5,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#6": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#2673BB"
+        },
+        "body#7": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#8": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 8.5,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#9": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#10": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#11": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 8.5,
+          "bold": false,
+          "color": "#4D6178"
+        },
+        "body#12": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 12,
+          "bold": true,
+          "color": "#2673BB"
+        },
+        "body#13": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 11,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body#14": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 8.5,
+          "bold": false,
+          "color": "#4D6178"
+        }
+      },
+      "decorations": [
+        {
+          "type": "shape",
+          "objectId": "p19_i3",
+          "x": 0.5,
+          "y": 0.972,
+          "w": 0.611,
+          "h": 0.611,
+          "fill": "#004266",
+          "shapeType": "ROUND_RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p19_i4",
+          "x": 0.5,
+          "y": 0.972,
+          "w": 0.611,
+          "h": 0.611,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        },
+        {
+          "type": "shape",
+          "objectId": "p19_i5",
+          "x": 1.194,
+          "y": 0.972,
+          "w": 8.306,
+          "h": 0.611,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p19_i9",
+          "x": 0.5,
+          "y": 1.703,
+          "w": 0.611,
+          "h": 0.611,
+          "fill": "#004266",
+          "shapeType": "ROUND_RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p19_i10",
+          "x": 0.5,
+          "y": 1.703,
+          "w": 0.611,
+          "h": 0.611,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        },
+        {
+          "type": "shape",
+          "objectId": "p19_i11",
+          "x": 1.194,
+          "y": 1.703,
+          "w": 8.306,
+          "h": 0.611,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p19_i15",
+          "x": 0.5,
+          "y": 2.433,
+          "w": 0.611,
+          "h": 0.611,
+          "fill": "#004266",
+          "shapeType": "ROUND_RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p19_i16",
+          "x": 0.5,
+          "y": 2.433,
+          "w": 0.611,
+          "h": 0.611,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        },
+        {
+          "type": "shape",
+          "objectId": "p19_i17",
+          "x": 1.194,
+          "y": 2.433,
+          "w": 8.306,
+          "h": 0.611,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p19_i21",
+          "x": 0.5,
+          "y": 3.164,
+          "w": 0.611,
+          "h": 0.611,
+          "fill": "#004266",
+          "shapeType": "ROUND_RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p19_i22",
+          "x": 0.5,
+          "y": 3.164,
+          "w": 0.611,
+          "h": 0.611,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        },
+        {
+          "type": "shape",
+          "objectId": "p19_i23",
+          "x": 1.194,
+          "y": 3.164,
+          "w": 8.306,
+          "h": 0.611,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p19_i27",
+          "x": 0.5,
+          "y": 3.894,
+          "w": 0.611,
+          "h": 0.611,
+          "fill": "#004266",
+          "shapeType": "ROUND_RECTANGLE"
+        },
+        {
+          "type": "shape",
+          "objectId": "p19_i28",
+          "x": 0.5,
+          "y": 3.894,
+          "w": 0.611,
+          "h": 0.611,
+          "fill": "#FFFFFF",
+          "shapeType": "TEXT_BOX"
+        },
+        {
+          "type": "shape",
+          "objectId": "p19_i29",
+          "x": 1.194,
+          "y": 3.894,
+          "w": 8.306,
+          "h": 0.611,
+          "fill": "#F7F9FC",
+          "shapeType": "RECTANGLE"
+        }
+      ]
+    },
+    "L_19": {
+      "layoutId": "p20",
+      "displayName": "19 白紙",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {},
+      "decorations": []
+    },
+    "L_20": {
+      "layoutId": "p21",
+      "displayName": "20 本文（コンサルティング）",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "TITLE",
+        "BODY",
+        "BODY#1",
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.26,
+          "w": 9.0,
+          "h": 0.8,
+          "align": "START"
+        },
+        "body": {
+          "x": 0.5,
+          "y": 1.2,
+          "w": 9.0,
+          "h": 3.5,
+          "align": "START"
+        },
+        "body#1": {
+          "x": 0.5,
+          "y": 4.8,
+          "w": 7.9,
+          "h": 0.2,
+          "align": "START"
+        },
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 19,
+          "bold": true,
+          "color": "#004266"
+        },
+        "body": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 11,
+          "bold": false,
+          "color": "#0F172A"
+        },
+        "body#1": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 7,
+          "bold": false,
+          "color": "#6B7585"
+        }
+      },
+      "decorations": []
+    },
+    "L_21": {
+      "layoutId": "p22",
+      "displayName": "21 タイトルのみ（コンサルティング）",
+      "masterObjectId": "p1",
+      "placeholders": [
+        "TITLE",
+        "SLIDE_NUMBER"
+      ],
+      "hasPageNumber": true,
+      "elements": {
+        "title": {
+          "x": 0.5,
+          "y": 0.26,
+          "w": 9.0,
+          "h": 0.8,
+          "align": "START"
+        },
+        "slideNumber": {
+          "x": 9.222,
+          "y": 5.389,
+          "w": 0.611,
+          "h": 0.139,
+          "align": "END"
+        }
+      },
+      "textStyles": {
+        "title": {
+          "fontFamily": "M PLUS 1p",
+          "fontSize": 19,
+          "bold": true,
+          "color": "#004266"
+        }
+      },
+      "decorations": []
+    }
+  },
+  "recipe": "templates/recipes/scalar-technical.json",
+  "__recipe_note": "This master is built from the recipe: scripts/master_recipe.py build --recipe templates/recipes/scalar-technical.json --upload, then point presentationId/sourceUrl at the new deck (templates/masters/README.md). Fix the design in the recipe, not in the Slides UI.",
+  "bodyRoles": {
+    "sz10": {
+      "fontSize": 10
+    },
+    "sz10.5": {
+      "fontSize": 10.5
+    },
+    "sz11": {
+      "fontSize": 11
+    },
+    "sz12": {
+      "fontSize": 12
+    },
+    "sz13": {
+      "fontSize": 13
+    },
+    "sz14": {
+      "fontSize": 14
+    },
+    "heading": {
+      "bold": true,
+      "spaceAbove": 6
+    },
+    "strong": {
+      "bold": true
+    },
+    "note": {
+      "color": "theme:DARK2"
+    },
+    "link": {
+      "color": "#0074C0",
+      "underline": true
+    }
+  },
+  "__bodyRoles_note": "szNN は本文の文字サイズ指定（2026-12-02 追加）。link はマスターの青。",
+  "__subtitleSlot_note": "表紙・最終・扉には SUBTITLE がないため、spec の subtitle はタイトル直下の本文枠に入る（表紙 BODY#2、最終 BODY#1、扉 BODY#1）。表紙のほかの枠は bodies で順に埋める: [ラベル, 上見出し, サブ, 日付, 社名, 区分]",
+  "roles": {
+    "COVER": "L_01",
+    "SECTION": "L_02",
+    "CONTENT": "L_20",
+    "TITLE_ONLY": "L_21",
+    "CLOSING": "L_17",
+    "BLANK": "L_19",
+    "AGENDA": "L_18"
+  },
+  "format": "consulting",
+  "designSystem": "scalar-consulting",
+  "slideTemplates": {
+    "to": [
+      1.2,
+      4.7
+    ],
+    "sourceY": 4.8
+  },
+  "__slideTemplates_note": "The master's logo starts at y=5.21, so the consulting frame sits 0.16in higher than on consulting-16x9 (tracker 0.06, title 0.26-1.06, rule 1.10, exhibit 1.20-4.70, source 4.80). The exhibit keeps its 3.5in height: a page laid out for consulting-16x9 moves up unchanged.",
+  "chrome": {
+    "tracker": {
+      "y": 0.06
+    },
+    "sticker": {
+      "y": 0.06
+    },
+    "rule": {
+      "y": 1.1
+    }
+  }
+}

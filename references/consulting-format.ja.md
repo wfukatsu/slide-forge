@@ -28,6 +28,15 @@ Scalar の配色にするときは、代わりに `templates/consulting-scalar-1
 Noto Sans JP より広いので、一方のテンプレートで 1 行に収まるタイトルが他方では折り返す
 ことがある。`--strict` はタイトルをそのテンプレートの書体で測る。
 
+Scalar Technical マスター（`templates/scalar-technical.json`、新規デッキの既定）の上では
+`templates/consulting-scalar-technical.json` を使う。マスターのロゴ・著作権表示・ページ番号は
+そのまま残し、レシピがこのマスターに足したコンサルティング用の 2 レイアウトに形式を載せる。
+トラッカーは y 0.06、2 行のタイトルは 0.26〜1.06、罫線は 1.10、図表域は 1.20〜4.70、出典は
+4.80 で、5.21 から始まるフッターにかからない。`consulting-16x9` 向けに書いた spec の図は、
+これより約 0.16in 低い位置にあるので上げる（上げたデモが
+`examples/consulting-format-demo.scalar-technical.json`）。マスターにロゴやフッターがある
+テンプレートでは、dry-run がそれに重なる図形も報告する。文字の検査ではこれは見つからない。
+
 `examples/consulting-format-demo.json` は、下に挙げる 7 種のページを架空のデータで示す。
 部品を変える前に、これを作って比較すること。
 

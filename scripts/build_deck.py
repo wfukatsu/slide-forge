@@ -208,6 +208,12 @@ register({
         "重なります（下端 {bottom:.2f}in）。行数を減らすか複数枚に分けること",
     "slides[{i}]: failed to draw figures: {etype}: {e}":
         "slides[{i}]: 図の描画に失敗しました: {etype}: {e}",
+    "A shape runs into the master's {what} (from y={y:.2f}in; "
+    "bottom edge {bottom:.2f}in): \"{name}\"":
+        "図形がマスターの{what}（y={y:.2f}in から）に重なります"
+        "（下端 {bottom:.2f}in）: 「{name}」",
+    "logo": "ロゴ",
+    "footer": "フッター",
     "spec has no slides array": "spec に slides 配列がありません",
     "slides[{list}] ({n} slides){body}": "slides[{list}]（{n} 枚）{body}",
     "Text fitted to its box ({n}); --verbose to list them":
@@ -1640,7 +1646,11 @@ class TemplateDeck:
         total = self.kept_slides + len(self._added) + cfg.get("startAt", 1) - 1
         text = cfg.get("format", "{n}").format(n=number, total=total)
         right = geo["x"] + geo["w"]
-        w = max(geo["w"], 0.5)
+        # Widen toward the start so "100 / 117" stays on one line: the
+        # master's slot is often sized for "99". Half-width digits run about
+        # 0.6 em, and the text box keeps 0.1in of inset on each side
+        need = len(text) * size * 0.62 / 72 + 0.22
+        w = max(geo["w"], 0.5, round(need, 3))
         x = right - w if align == "END" else geo["x"]
         oid = self._next_id("pagenum")
         self.requests += [
@@ -2128,7 +2138,12 @@ def _adapt_slide_templates(spec: dict, template: dict) -> list[str]:
                 continue
             f = dict(f)
             if f.get("type") == "source_note":
-                f["y"] = source_y
+                # A note the template lifted to make room for more lines keeps
+                # its lift; a one-line note goes to the format's source line
+                y0 = f.get("y")
+                lifted = isinstance(y0, (int, float)) and y0 < a1 - 0.05
+                f["y"] = (min(source_y, round(b0 + (max(y0, a0) - a0) * k, 3))
+                          if lifted else source_y)
                 f["rule"] = False
                 f["w"] = min(f.get("w", 7.9), 7.9)   # clear of the page number
             elif isinstance(f.get("y"), (int, float)):
@@ -2517,7 +2532,7 @@ def audit_figures(template: dict, spec: dict,
             out.append(t("slides[{i}]: failed to draw figures: {etype}: {e}",
                          i=i, etype=type(e).__name__, e=e))
             continue
-        for msg in canvas.audit_all():
+        for msg in canvas.audit_all() + audit_master_marks(canvas, template, s.get("layout")):
             out.append(f"slides[{i}]: {msg}")
         if notes is not None:
             notes += [f"slides[{i}]: {msg}" for msg in canvas.fit_notes]
@@ -2728,6 +2743,43 @@ def title_widow(layout: dict, name: str, text: str, fit) -> str | None:
         start -= 1
     tail = text[start:].strip()
     return tail if tail and em(tail) <= 2.0 else None
+
+
+def audit_master_marks(canvas, template: dict, layout_key: str | None) -> list[str]:
+    """Report drawn shapes that run into the logo or footer the master prints.
+
+    The table check in validate_figures only knows a table's height; a source
+    line that grows to two lines, or any figure placed low, is only known once
+    drawn. This compares every drawn rectangle with the master's decorations.
+    A layout that draws its own logo hides the master's shapes (cover,
+    closing), so nothing is checked there.
+    """
+    if not template:
+        return []
+    marks = [d for d in template.get("masterDecorations") or []
+             if all(isinstance(d.get(k), (int, float)) for k in ("x", "y", "w", "h"))]
+    if not marks:
+        return []
+    layout = (template.get("layouts") or {}).get(
+        (template.get("roles") or {}).get(layout_key, layout_key), {})
+    if any(d.get("type") == "image" for d in layout.get("decorations") or []):
+        return []
+    out = []
+    for oid, (x, y, w, h, kind) in canvas.rects.items():
+        info = canvas.texts.get(oid) or {}
+        # A text box runs past the last line it holds (inset, line gap): give
+        # unfilled text that much room; anything filled must stay clear
+        slack = 0.02 if (not info or info.get("fill")) else 0.08
+        for d in marks:
+            if (x < d["x"] + d["w"] - slack and x + w > d["x"] + slack
+                    and y < d["y"] + d["h"] - slack and y + h > d["y"] + slack):
+                name = str(canvas.texts.get(oid, {}).get("text", kind)).replace("\n", " ")
+                out.append(t("A shape runs into the master's {what} (from y={y:.2f}in; "
+                             "bottom edge {bottom:.2f}in): \"{name}\"",
+                             what=t("logo") if d.get("type") == "image" else t("footer"),
+                             y=d["y"], bottom=y + h, name=name[:24]))
+                break
+    return out
 
 
 def audit_image_slots(template: dict, spec: dict) -> list[str]:
@@ -2998,7 +3050,7 @@ def build_from_spec(
         draw_figures(canvas, figs, group=_group_mode(spec, s))
         for msg in canvas.fit_notes:
             print(f"  fit: {where}: {msg}")
-        for msg in canvas.audit_all():
+        for msg in canvas.audit_all() + audit_master_marks(canvas, deck.template, s.get("layout")):
             warnings.append(f"slides[{i}] ({s.get('title') or s['layout']}): {msg}")
         if selected_indices is not None:
             deck.requests.append({"deleteObject": {

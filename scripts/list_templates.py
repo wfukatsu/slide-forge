@@ -44,7 +44,7 @@ SKILL_DIR = os.path.dirname(HERE)
 TEMPLATES = os.path.join(SKILL_DIR, "templates")
 # The template a new deck uses when the user names none. A deck that already
 # exists keeps its own template: its layouts belong to its master
-DEFAULT_TEMPLATE = "scalar-fy27"
+DEFAULT_TEMPLATE = "scalar-technical"
 
 
 def default_template_path() -> str:

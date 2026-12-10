@@ -118,10 +118,12 @@ A read-alone print deck on a master takes its titles, exhibits and notes from
 once in the chart header, numbered notes with a `Source:` line). Its colours and
 fonts stay the master's.
 
-No template named: a new deck uses the default, `scalar-fy27` (listed first
+No template named: a new deck uses the default, `scalar-technical` (listed first
 by `list_templates.py --json`; read its `__layoutUse_note` — content layouts
 take `bodies` as `[lead, body, source]`). An existing deck keeps its own
-template, so `--into` always needs `--template`.
+template, so `--into` always needs `--template`. A read-alone analysis deck on
+the same master uses `consulting-scalar-technical` (consulting format, Scalar
+colours; `references/consulting-format.md`).
 
 Present the page count and every page's layout, action title and picture
 (by shape: "Show Before You Tell" in `slide-patterns.md`; text-only pages as

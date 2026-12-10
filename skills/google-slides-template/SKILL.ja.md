@@ -60,11 +60,12 @@ Antigravity も同じ `skills/` と Python エンジンを利用する。
    copy モードのテンプレートが 404 で複製できないときは `scripts/check_template_access.py --id <id>` で到達可否を確かめ、手が届かなければ `template-forge` で自前のマスターを作る道を提示する。
 2. テンプレート、用途、枚数、アウトライン、密度、Drive、QA、納品形式の未指定分だけを確定する。
    先に `scripts/settings.py --show` を読み、画像生成と出力先が設定済みならその質問は省く。
-   テンプレートの指定がなければ、新規デッキは既定の `scalar-fy27` で作る（`list_templates.py`
+   テンプレートの指定がなければ、新規デッキは既定の `scalar-technical` で作る（`list_templates.py`
    が先頭に印付きで出し、`build_deck.py` は `--template` 省略時にこれを使う）。spec を書く前に
    その `__layoutUse_note` を読む。本文系レイアウトは `body` 1 つではなく `bodies` を
    `[リード, 本文, 出典]` で埋める。既存デッキはそのデッキを作ったテンプレートのまま
-   （`--into` には常に `--template` が要る）。
+   （`--into` には常に `--template` が要る）。同じマスターで読む資料を作るときは
+   `consulting-scalar-technical`（コンサルティング形式・Scalar 配色、`references/consulting-format.ja.md`）。
 3. 枚数、レイアウト、全アクションタイトル、各ページを担う図を提示して承認を得る。
    本文のページには必ず図を置く。図は中身の形から選び（`slide-patterns.md` の
    「語る前に見せる」）、文字だけのページは理由のある例外として示す。

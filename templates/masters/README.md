@@ -65,3 +65,34 @@ Drive は 10MB を超える Docs エディタ形式ファイルのエクスポ�
 
 マスターを一切使わないなら `templates/blank-16x9.json`（`generationMode: create`）
 を選びます。こちらは Drive 上の実体を必要としません。
+
+## レシピから組み立てるマスター
+
+`templates/recipes/<名前>.json` は、マスターの見た目（テーマ色・書体・マスターの
+要素・各レイアウトの配置）を記録したものです。元のデッキの ID は持たないので、
+社内のデッキからでも公開リポジトリに置けます。ここから .pptx を組み立て、Drive に
+取り込んで登録までを 1 回で行います。
+
+```bash
+.venv/bin/python scripts/master_recipe.py build \
+  --recipe templates/recipes/scalar-technical.json \
+  --upload --folder <フォルダ ID> \
+  --register templates/scalar-technical.json templates/consulting-scalar-technical.json
+```
+
+組み立てた .pptx は `out/masters/` に置かれ、Git には入りません。`--register` は
+`presentationId` やレイアウトなど取り込みで変わる値だけを書き換え、ロールや色は
+残します。レイアウトが見つからないロールがあれば報告します。
+
+元になるマスターが変わったときは、レシピを作り直します（読むだけで、元のデッキには
+書き込みません）。
+
+```bash
+.venv/bin/python scripts/master_recipe.py extract <デッキ ID> \
+  --name scalar-technical --display "Scalar Technical Master" \
+  --logo assets/scalar/logos/scalar-logo-horizontal.png \
+  --out templates/recipes/scalar-technical.json
+```
+
+作り直すと、レシピに手で足したレイアウト（コンサルティング用の 20・21）は消えます。
+差分を見て戻してください。

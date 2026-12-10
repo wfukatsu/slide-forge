@@ -1,0 +1,902 @@
+{
+  "title": "Consulting format demo (synthetic data)",
+  "$comment": "Laid out for templates/consulting-scalar-technical.json: every exhibit of consulting-format-demo.json moved up 0.16in (exhibit 1.20-4.70, source 4.80) to clear the master's logo. Regression deck for the consulting format (references/consulting-format.md). Seven page types from public consulting decks, rebuilt on invented numbers for a fictional region, Westland. Build with --template templates/consulting-16x9.json.",
+  "slides": [
+    {
+      "layout": "TITLE_ONLY",
+      "tracker": "Demand baseline",
+      "sticker": "Pre-policy view",
+      "title": "Westland power demand reaches ~302 TWh by 2035 before policy, 26% above today",
+      "figures": [
+        {
+          "type": "chart_header",
+          "x": 0.5,
+          "y": 1.2,
+          "w": 5.8,
+          "metric": "Westland end-use power demand, 2015–35",
+          "unit": "TWh"
+        },
+        {
+          "type": "waterfall",
+          "x": 0.5,
+          "y": 1.66,
+          "w": 5.8,
+          "h": 3.0,
+          "items": [
+            [
+              "2015 actual",
+              240,
+              "total"
+            ],
+            [
+              "Remove policy effect",
+              18
+            ],
+            [
+              "2015 policy-off",
+              258,
+              "total"
+            ],
+            [
+              "Growth drivers",
+              44
+            ],
+            [
+              "2035 policy-off",
+              302,
+              "total"
+            ],
+            [
+              "Expected policy effect",
+              -39
+            ],
+            [
+              "2035 policy-on",
+              263,
+              "total"
+            ]
+          ],
+          "highlight": [
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "x": 6.6,
+          "y": 1.2,
+          "w": 2.9,
+          "h": 0.3,
+          "text": "Projection method",
+          "size": 10.5,
+          "bold": true,
+          "color": "primary"
+        },
+        {
+          "type": "list",
+          "x": 6.6,
+          "y": 1.56,
+          "w": 2.9,
+          "size": 9,
+          "items": [
+            "2015 use from the regional energy statistics",
+            "2035 demand from the grid operator's outlook, which already nets off current policy",
+            "That policy effect is added back to give a 2035 policy-off baseline",
+            "Efficiency measures are then layered on this baseline to size the full potential"
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.8,
+          "w": 7.9,
+          "rule": false,
+          "notes": [
+            "1. Policy-off keeps measures that act through the power price"
+          ],
+          "source": "Synthetic data for a fictional region, built for this demo"
+        }
+      ]
+    },
+    {
+      "layout": "TITLE_ONLY",
+      "tracker": "Abatement potential",
+      "title": "Efficiency measures could cut 2035 demand by 67 TWh, a fifth of the policy-off baseline",
+      "figures": [
+        {
+          "type": "chart_header",
+          "x": 0.5,
+          "y": 1.2,
+          "w": 5.8,
+          "metric": "2035 power demand by abatement lever",
+          "unit": "TWh"
+        },
+        {
+          "type": "waterfall",
+          "x": 0.5,
+          "y": 1.66,
+          "w": 5.8,
+          "h": 3.0,
+          "items": [
+            [
+              "2035 policy-off",
+              302,
+              "total"
+            ],
+            [
+              "Residential",
+              -28
+            ],
+            [
+              "Commercial",
+              -22
+            ],
+            [
+              "Industry",
+              -12
+            ],
+            [
+              "Public sector",
+              -5
+            ],
+            [
+              "Full potential",
+              235,
+              "total"
+            ],
+            [
+              "Policy-on case",
+              263,
+              "reference"
+            ]
+          ],
+          "highlight": [
+            5
+          ]
+        },
+        {
+          "type": "badge",
+          "x": 5.0,
+          "y": 1.7,
+          "text": "−22%"
+        },
+        {
+          "type": "box",
+          "x": 6.6,
+          "y": 1.2,
+          "w": 2.9,
+          "h": 3.46,
+          "fill": "surface"
+        },
+        {
+          "type": "text",
+          "x": 6.72,
+          "y": 1.28,
+          "w": 2.7,
+          "h": 0.3,
+          "text": "Key insights",
+          "size": 10.5,
+          "bold": true,
+          "color": "primary"
+        },
+        {
+          "type": "list",
+          "x": 6.72,
+          "y": 1.64,
+          "w": 2.7,
+          "size": 9,
+          "items": [
+            "Homes and offices hold three quarters of the potential (50 of 67 TWh)",
+            "Full potential sits 28 TWh below the policy-on case: current policy captures under 60% of it",
+            "Industry is small in volume but cheapest per TWh"
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.8,
+          "w": 7.9,
+          "rule": false,
+          "source": "Synthetic data for a fictional region, built for this demo"
+        }
+      ]
+    },
+    {
+      "layout": "TITLE_ONLY",
+      "tracker": "Barriers",
+      "title": "Every lever faces a major barrier; awareness and up-front cost block most of them",
+      "figures": [
+        {
+          "type": "heatmap",
+          "x": 0.5,
+          "y": 1.2,
+          "w": 9.0,
+          "columns": [
+            "Unaware of savings",
+            "Low priority",
+            "Up-front cost",
+            "Split incentive",
+            "No installers",
+            "Hassle"
+          ],
+          "column_groups": [
+            [
+              "Awareness",
+              2
+            ],
+            [
+              "Economics",
+              2
+            ],
+            [
+              "Execution",
+              2
+            ]
+          ],
+          "rows": [
+            [
+              "Lighting",
+              [
+                "M",
+                "S",
+                "-",
+                "S",
+                "-",
+                "S"
+              ]
+            ],
+            [
+              "Heating controls",
+              [
+                "M",
+                "M",
+                "S",
+                "M",
+                "-",
+                "S"
+              ]
+            ],
+            [
+              "Appliances",
+              [
+                "S",
+                "M",
+                "S",
+                "-",
+                "-",
+                "-"
+              ]
+            ],
+            [
+              "Building envelope",
+              [
+                "S",
+                "S",
+                "M",
+                "M",
+                "S",
+                "M"
+              ]
+            ],
+            [
+              "HVAC upgrade",
+              [
+                "S",
+                "S",
+                "M",
+                "M",
+                "S",
+                "S"
+              ]
+            ],
+            [
+              "Office IT",
+              [
+                "M",
+                "M",
+                "-",
+                "S",
+                "-",
+                "-"
+              ]
+            ],
+            [
+              "Motors and drives",
+              [
+                "M",
+                "S",
+                "S",
+                "-",
+                "-",
+                "S"
+              ]
+            ],
+            [
+              "Compressed air",
+              [
+                "M",
+                "M",
+                "-",
+                "-",
+                "S",
+                "-"
+              ]
+            ],
+            [
+              "Process heat",
+              [
+                "S",
+                "-",
+                "M",
+                "-",
+                "M",
+                "S"
+              ]
+            ]
+          ],
+          "row_groups": [
+            [
+              "Residential",
+              3
+            ],
+            [
+              "Commercial",
+              3
+            ],
+            [
+              "Industry",
+              3
+            ]
+          ],
+          "extra": [
+            9,
+            12,
+            7,
+            11,
+            8,
+            3,
+            6,
+            4,
+            2
+          ],
+          "extra_header": "2035 potential, TWh",
+          "label_w": 1.55,
+          "group_w": 1.05,
+          "extra_w": 0.95,
+          "row_h": 0.3,
+          "legend": [
+            "M",
+            "S",
+            "-"
+          ],
+          "levels": [
+            {
+              "key": "M",
+              "shade": 0.0,
+              "label": "Major barrier"
+            },
+            {
+              "key": "S",
+              "shade": 0.55,
+              "label": "Some barrier"
+            },
+            {
+              "key": "-",
+              "shade": null,
+              "label": "Not material"
+            }
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.8,
+          "w": 7.9,
+          "rule": false,
+          "source": "Synthetic data for a fictional region, built for this demo"
+        }
+      ]
+    },
+    {
+      "layout": "TITLE_ONLY",
+      "tracker": "Executive summary",
+      "title": "Westland can meet its 2035 target only if it acts on demand, not supply alone",
+      "summary": true,
+      "textOnly": "An executive summary is read as prose: conclusions in bold, the support under each",
+      "figures": [
+        {
+          "type": "list",
+          "x": 0.5,
+          "y": 1.22,
+          "w": 9.0,
+          "size": 9.5,
+          "item_gap_pt": 2,
+          "items": [
+            {
+              "text": "Demand grows 26% by 2035 before policy, to ~302 TWh",
+              "bold": true,
+              "items": [
+                "Population and electrified heat drive two thirds of the growth",
+                "Current policy takes 39 TWh off, leaving 263 TWh"
+              ]
+            },
+            {
+              "text": "Efficiency could remove 67 TWh, a fifth of the baseline",
+              "bold": true,
+              "items": [
+                "Homes and offices hold 50 TWh; industry 12 TWh at the lowest cost",
+                "Current policy captures under 60% of the full potential"
+              ]
+            },
+            {
+              "text": "Awareness and up-front cost are the binding barriers",
+              "bold": true,
+              "items": [
+                "Every lever faces at least one major barrier",
+                "Split incentives block the building levers in rented stock"
+              ]
+            },
+            {
+              "text": "The operator turns profitable in 2027 in the base case, but not in the downside",
+              "bold": true,
+              "items": [
+                "The downside case stays below break-even until 2030"
+              ]
+            },
+            {
+              "text": "Three moves close most of the gap",
+              "bold": true,
+              "items": [
+                "Make savings visible at the point of decision (bills, labels, audits)",
+                "Finance the up-front cost through the bill",
+                "Grow the installer base in step with demand"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.8,
+          "w": 7.9,
+          "rule": false,
+          "source": "Synthetic data for a fictional region, built for this demo"
+        }
+      ]
+    },
+    {
+      "layout": "TITLE_ONLY",
+      "tracker": "Operator economics",
+      "sticker": "Scenario view",
+      "title": "The grid operator breaks even in 2027 in the base case; the downside stays in loss to 2030",
+      "figures": [
+        {
+          "type": "chart_header",
+          "x": 0.5,
+          "y": 1.2,
+          "w": 6.2,
+          "metric": "Operating profit, Westland grid operator, 2016–30",
+          "unit": "EUR million"
+        },
+        {
+          "type": "linechart",
+          "x": 0.5,
+          "y": 1.64,
+          "w": 6.2,
+          "h": 3.05,
+          "labels": [
+            "2016",
+            "2017",
+            "2018",
+            "2019",
+            "2020",
+            "2021",
+            "2022",
+            "2023",
+            "2024",
+            "2025",
+            "2026",
+            "2027",
+            "2028",
+            "2029",
+            "2030"
+          ],
+          "series": [
+            [
+              "Base case",
+              [
+                -42,
+                -38,
+                -35,
+                -30,
+                -36,
+                -28,
+                -22,
+                -18,
+                -14,
+                -9,
+                -4,
+                2,
+                7,
+                11,
+                15
+              ]
+            ],
+            [
+              "Downside",
+              [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                -14,
+                -13,
+                -12,
+                -10,
+                -8,
+                -6,
+                -3
+              ]
+            ]
+          ],
+          "y_min": -50,
+          "y_max": 30,
+          "grid": 4,
+          "forecast_from": 9,
+          "end_values": "name",
+          "markers": false,
+          "ref_lines": [
+            {
+              "value": 0,
+              "label": "Break-even"
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "x": 6.95,
+          "y": 1.2,
+          "w": 2.55,
+          "h": 3.46,
+          "fill": "surface"
+        },
+        {
+          "type": "text",
+          "x": 7.07,
+          "y": 1.28,
+          "w": 2.35,
+          "h": 0.3,
+          "text": "Key insights",
+          "size": 10.5,
+          "bold": true,
+          "color": "primary"
+        },
+        {
+          "type": "list",
+          "x": 7.07,
+          "y": 1.64,
+          "w": 2.35,
+          "size": 9,
+          "items": [
+            "Losses halved between 2016 and 2024 on tariff reform alone",
+            "The base case crosses zero in 2027 as the network fills",
+            "In the downside, slower heat electrification keeps the operator in loss through 2030"
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.8,
+          "w": 7.9,
+          "rule": false,
+          "source": "Synthetic data for a fictional region, built for this demo"
+        }
+      ]
+    },
+    {
+      "layout": "TITLE_ONLY",
+      "tracker": "Investment survey",
+      "title": "Operators invest first in skills and safe test environments, last in culture",
+      "figures": [
+        {
+          "type": "table_bars",
+          "x": 0.5,
+          "y": 1.16,
+          "w": 9.0,
+          "series": [
+            "Large (n = 8)",
+            "Mid-size (n = 7)",
+            "Small (n = 13)",
+            "Other (n = 5)"
+          ],
+          "headers": [
+            "",
+            "Investment area"
+          ],
+          "values_header": "Operators (total at bar end)",
+          "group_w": 1.6,
+          "bar_w": 2.9,
+          "row_h": 0.2,
+          "size": 7.5,
+          "rows": [
+            [
+              "Skills",
+              "Hire technically skilled staff",
+              [
+                8,
+                7,
+                10,
+                4
+              ]
+            ],
+            [
+              "Skills",
+              "Train staff, incl. playbooks",
+              [
+                5,
+                6,
+                7,
+                3
+              ]
+            ],
+            [
+              "Skills",
+              "Train the leadership team",
+              [
+                5,
+                5,
+                8,
+                2
+              ]
+            ],
+            [
+              "Skills",
+              "Upskill and restructure teams",
+              [
+                4,
+                5,
+                7,
+                3
+              ]
+            ],
+            [
+              "Infrastructure",
+              "Secure test environments",
+              [
+                8,
+                7,
+                11,
+                5
+              ]
+            ],
+            [
+              "Infrastructure",
+              "A shared data platform",
+              [
+                5,
+                7,
+                6,
+                3
+              ]
+            ],
+            [
+              "Outside expertise",
+              "Workshops with specialists",
+              [
+                5,
+                6,
+                9,
+                2
+              ]
+            ],
+            [
+              "Outside expertise",
+              "Engage outside advisers",
+              [
+                5,
+                5,
+                9,
+                0
+              ]
+            ],
+            [
+              "Governance",
+              "Set up a centre of excellence",
+              [
+                7,
+                7,
+                10,
+                3
+              ]
+            ],
+            [
+              "Governance",
+              "Formal rules for use cases",
+              [
+                6,
+                7,
+                9,
+                4
+              ]
+            ],
+            [
+              "Culture",
+              "Leaders explain why it matters",
+              [
+                6,
+                6,
+                8,
+                5
+              ]
+            ],
+            [
+              "Culture",
+              "A culture of experimenting",
+              [
+                6,
+                5,
+                9,
+                4
+              ]
+            ],
+            [
+              "Culture",
+              "Career paths that keep talent",
+              [
+                5,
+                2,
+                5,
+                2
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.8,
+          "w": 7.9,
+          "rule": false,
+          "notes": [
+            "1. Multiple choice: operators could name any number of areas; 33 operators answered"
+          ],
+          "source": "Synthetic data for a fictional region, built for this demo"
+        }
+      ]
+    },
+    {
+      "layout": "TITLE_ONLY",
+      "tracker": "Use cases by stage",
+      "title": "Most use cases are still pilots; only reporting and forecasting have scaled",
+      "figures": [
+        {
+          "type": "chart_header",
+          "x": 0.5,
+          "y": 1.2,
+          "w": 6.2,
+          "metric": "Use cases by development stage",
+          "unit": "Number of operators"
+        },
+        {
+          "type": "bubble_matrix",
+          "x": 0.5,
+          "y": 1.64,
+          "w": 6.2,
+          "h": 3.05,
+          "columns": [
+            "Idea",
+            "Pilot",
+            "Scaled",
+            "Retired"
+          ],
+          "rows": [
+            [
+              "Reporting",
+              "n = 31",
+              [
+                3,
+                9,
+                15,
+                1
+              ]
+            ],
+            [
+              "Forecasting",
+              "n = 28",
+              [
+                4,
+                10,
+                12,
+                0
+              ]
+            ],
+            [
+              "Customer service",
+              "n = 26",
+              [
+                6,
+                14,
+                5,
+                1
+              ]
+            ],
+            [
+              "Maintenance planning",
+              "n = 22",
+              [
+                7,
+                11,
+                3,
+                1
+              ]
+            ],
+            [
+              "Fraud detection",
+              "n = 17",
+              [
+                6,
+                8,
+                2,
+                1
+              ]
+            ],
+            [
+              "Pricing",
+              "n = 12",
+              [
+                5,
+                6,
+                1,
+                0
+              ]
+            ]
+          ],
+          "label_w": 1.7,
+          "highlight": 2
+        },
+        {
+          "type": "box",
+          "x": 6.95,
+          "y": 1.2,
+          "w": 2.55,
+          "h": 3.46,
+          "fill": "surface"
+        },
+        {
+          "type": "text",
+          "x": 7.07,
+          "y": 1.28,
+          "w": 2.35,
+          "h": 0.3,
+          "text": "Key insights",
+          "size": 10.5,
+          "bold": true,
+          "color": "primary"
+        },
+        {
+          "type": "list",
+          "x": 7.07,
+          "y": 1.64,
+          "w": 2.35,
+          "size": 9,
+          "items": [
+            "Pilots outnumber scaled use cases two to one",
+            "Scaled use cases sit where data is already clean: reporting and forecasting",
+            "Pricing has barely started"
+          ]
+        },
+        {
+          "type": "source_note",
+          "x": 0.5,
+          "y": 4.8,
+          "w": 7.9,
+          "rule": false,
+          "source": "Synthetic data for a fictional region, built for this demo"
+        }
+      ]
+    }
+  ]
+}
