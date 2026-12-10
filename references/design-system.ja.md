@@ -113,6 +113,7 @@ Slides のフォントメニューで確認した書体はすべて `slidesFontM
 | template-forge のマスター | デザイン仕様の `"designSystem"` が `brand.colors` と `brand.fonts` を埋める。登録されたテンプレートにも名前が残る |
 | スプレッドシートのグラフ（`build_model.py`） | モデル仕様の `"designSystem"` が系列色とグラフの書体を決める |
 | draw.io の図 | `design_system.py drawio <名前>` がスタイル文字列を出力する |
+| アカウントグラフ（`build_account_graph.py`） | `--design-system <名前>` |
 | Figma などのツール | `design_system.py export` が参照を解決した DTCG を書き出す |
 
 ## 同梱のデザインシステム
@@ -122,7 +123,7 @@ Slides のフォントメニューで確認した書体はすべて `slidesFontM
 | `neutral` | `templates/blank-16x9.json` | `blank-16x9`（フォーマット `presentation`） |
 | `consulting-navy` | consulting 形式の配色 | `consulting-16x9`（フォーマット `consulting`） |
 | `scalar-2026`、`corporate`、`aixdevops` | 登録済みの各マスターから抽出。表・罫線・文字サイズ・PPTX の設定は `templates/themes/*.json` から引き継いだ（テーマファイルの色はマスターより古かった） | なし |
-| `scalar-fy27` | `templates/scalar-fy27.json` から抽出 | なし。結び付けると図の文字が Noto Sans JP から M PLUS 1p に変わるため、先に実際のデッキのサムネイルで確認する |
+| `scalar-fy27` | `templates/scalar-fy27.json` から抽出 | `scalar-fy27`（フォーマットなし）。図の文字はマスターと同じ M PLUS 1p。結び付ける前は Noto Sans JP だった |
 | `navy-consulting`、`tech-dark`、`warm-minimal` | template-forge のプリセット（プリセットがこれらを名前で指す） | template-forge が使う |
 
 `consulting-navy`（#1F3A5F）と `navy-consulting`（#1E3A5F）は近いが別物。前者は読む資料の
@@ -137,5 +138,5 @@ consulting の見た目、後者は投影用のデッキ向けの template-forge
 - 色つきの図形の上の白（`diagrams.py`、`charts.py` の `table` の既定の `bg`、
   `patterns.py` のカードの塗り）。登録済みのどのテンプレートでも `page` と同じ値
 - カレンダーの灰色（`calendars.py`）
-- アカウントグラフ（`scalar/build_account_graph.py`、19 色）。Scalar 専用で Scalar の
-  マスター上に描く。Scalar の結び付け（段階 2）と一緒に移す
+- アカウントグラフの既定の配色（`build_account_graph.py`）。draw.io の淡い色を既定のまま残し、
+  `--design-system <名前>` を付けると役割から塗り直す

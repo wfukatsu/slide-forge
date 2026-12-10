@@ -79,6 +79,9 @@ MEDDPICC の `discovery-map` が「何が確認済みか」なら、こちらは
 .venv/bin/python scripts/drawio_export.py out/<account>.drawio --out out/<account>.png --scale 2
 ```
 
+`--design-system <名前>`（デッキのテンプレートの `designSystem`。例: `scalar-fy27`）を付けると、
+図がデッキと同じ配色になる（`references/design-system.ja.md`）。付けなければ draw.io の淡い色のまま。
+
 抽出は `account_graph.extract()`。落ちた人・項目は標準出力に出るので、その数を
 テンプレートの `more` スロットに「他 N 名は draw.io 版参照」として必ず書く。
 データモデルと抽出規則は

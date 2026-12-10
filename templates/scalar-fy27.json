@@ -4240,5 +4240,6 @@
   },
   "__bodyRoles_note": "szNN は本文の文字サイズ指定（2026-12-02 追加）。link はマスターの青。",
   "__subtitleSlot_note": "表紙・最終・扉には SUBTITLE がないため、spec の subtitle はタイトル直下の本文枠に入る（表紙 BODY#2、最終 BODY#1、扉 BODY#1）。表紙のほかの枠は bodies で順に埋める: [ラベル, 上見出し, サブ, 日付, 社名, 区分]",
-  "__layoutUse_note": "本文系のレイアウトは上から リード 1 行（BODY）→ 本文（BODY#1）→ 出典（最後の BODY#n）。scalar-2026 の spec をそのまま流用すると body がリード行に入るので、bodies で [リード, 本文, 出典] と書く。図だけのページは TITLE_ONLY（リード行の下端は y=0.81、図は y≥0.95 から、下端は 4.95 まで）。AGENDA は 5 行固定で、各行は bodies を [左の項目名, 右の見出し, 右の補足] の順に 3 つずつ埋める。番号の四角はマスターの飾り。項目が 5 つ未満なら空行が残るので TITLE_ONLY に図で描く。使わない枠は bodies に null を置いて飛ばす。"
+  "__layoutUse_note": "本文系のレイアウトは上から リード 1 行（BODY）→ 本文（BODY#1）→ 出典（最後の BODY#n）。scalar-2026 の spec をそのまま流用すると body がリード行に入るので、bodies で [リード, 本文, 出典] と書く。図だけのページは TITLE_ONLY（リード行の下端は y=0.81、図は y≥0.95 から、下端は 4.95 まで）。AGENDA は 5 行固定で、各行は bodies を [左の項目名, 右の見出し, 右の補足] の順に 3 つずつ埋める。番号の四角はマスターの飾り。項目が 5 つ未満なら空行が残るので TITLE_ONLY に図で描く。使わない枠は bodies に null を置いて飛ばす。",
+  "designSystem": "scalar-fy27"
 }

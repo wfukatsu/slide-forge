@@ -116,6 +116,7 @@ substitutes one. List every face checked in the Slides font menu in
 | template-forge master | `"designSystem"` in the design spec fills `brand.colors` and `brand.fonts`; the registered template keeps the name |
 | Spreadsheet charts (`build_model.py`) | `"designSystem"` in the model spec sets series colours and chart font |
 | draw.io diagrams | `design_system.py drawio <name>` prints style strings |
+| Account graphs (`build_account_graph.py`) | `--design-system <name>` |
 | Figma and other tools | `design_system.py export` writes resolved DTCG |
 
 ## Shipped design systems
@@ -125,7 +126,7 @@ substitutes one. List every face checked in the Slides font menu in
 | `neutral` | `templates/blank-16x9.json` | `blank-16x9` (format `presentation`) |
 | `consulting-navy` | the consulting format's colours | `consulting-16x9` (format `consulting`) |
 | `scalar-2026`, `corporate`, `aixdevops` | extracted from each registered master; table, border, size and PPTX settings carried over from `templates/themes/*.json`, whose colours were older than the masters' | not bound |
-| `scalar-fy27` | extracted from `templates/scalar-fy27.json` | not bound: binding moves figure text from Noto Sans JP to M PLUS 1p, which needs a thumbnail check on a real deck first |
+| `scalar-fy27` | extracted from `templates/scalar-fy27.json` | `scalar-fy27` (no format). Figure text is set in M PLUS 1p, the master's face; before binding it was Noto Sans JP |
 | `navy-consulting`, `tech-dark`, `warm-minimal` | the template-forge presets, which now name them | used by template-forge |
 
 `consulting-navy` (#1F3A5F) and `navy-consulting` (#1E3A5F) are close but
@@ -143,5 +144,5 @@ These were left on purpose:
   (`table` default `bg`) and `patterns.py` (a card fill): they equal `page`
   on every registered template.
 - Calendar greys (`calendars.py`).
-- The account graph (`scalar/build_account_graph.py`, 19 colours): Scalar-only
-  and drawn on the Scalar master. It moves with the Scalar binding (phase 2).
+- The account graph's default palette (`build_account_graph.py`): the draw.io
+  pastels stay the default; `--design-system <name>` repaints it from roles.

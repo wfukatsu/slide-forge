@@ -217,12 +217,13 @@ Drive の階層は初回だけルートを聞いて作る（以降は `config/sa
 ```bash
 # 企業グループ。people[].entity ごとの枠に格子で並べ、法人をまたぐ線は枠の外を通す
 .venv/bin/python scripts/build_account_graph.py <graph.json> --layout grouped \
+    --design-system scalar-fy27 \
     --title "<顧客> インフルエンスマップ（全体）" \
     --out out/account-plan/<顧客>/influence-map-full.drawio
 
 # 1 社なら既定のままでよい
 .venv/bin/python scripts/build_account_graph.py <graph.json> \
-    --out out/account-plan/<顧客>/influence-map-full.drawio
+    --design-system scalar-fy27 --out out/account-plan/<顧客>/influence-map-full.drawio
 
 # PNG に書き出す（drawio CLI が要る）
 drawio -x -f png -s 2 -b 8 \

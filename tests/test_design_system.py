@@ -213,5 +213,17 @@ class TemplateForgeTest(unittest.TestCase):
         self.assertEqual(bm._design_system_defaults({}), (None, None))
 
 
+class AccountGraphTest(unittest.TestCase):
+    def test_design_system_repaints_the_graph(self):
+        import importlib
+        import build_account_graph as bag
+        bag = importlib.reload(bag)
+        self.assertEqual(bag.TIER_STROKE["goal"], "#B85450")      # default kept
+        bag.use_design_system("scalar-fy27")
+        self.assertEqual(bag.TIER_STROKE["goal"], ds.load("scalar-fy27").roles["primary"])
+        self.assertEqual(bag.LINE, ds.load("scalar-fy27").roles["muted"])
+        importlib.reload(bag)                                      # leave it clean
+
+
 if __name__ == "__main__":
     unittest.main()
