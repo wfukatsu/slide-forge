@@ -6,7 +6,7 @@
   "examples/evidence-manufacturing-demo.json @ templates/blank-16x9.json": "1e4d910490ff21fd296e48af3c9146f6e5afdbd458d90800422354e4822b10c8",
   "examples/read-alone-guide.json @ templates/blank-16x9.json": "e362fce10de484e80b5dfaa1fcebba92090d712d092557fd613afc3f2364c55e",
   "examples/evidence-demo.json @ templates/blank-16x9.json": "366dcb7f347908112440519c3ef1054b4c080af7e6cce2ec6e020791fd91266d",
-  "examples/consulting-format-demo.json @ templates/consulting-16x9.json": "a96fa879cd815fd717f04b3a4fed123372cbb1379b46431c64b0300db5bda7d3",
+  "examples/consulting-format-demo.json @ templates/consulting-16x9.json": "f76ea1afab15e160ea22df495a47c04233a249692844307bb6b29f1635e30e09",
   "examples/charts-demo.json @ templates/consulting-16x9.json": "08286e8a7eb3ef3305ab72c0ce8d8de5e3181eb3197269fd70db3a22d99f439d",
   "examples/charts-demo.json @ templates/scalar-2026.json": "458626bcfa1adcb0f51e4d64dd4e70656328be841e9ca3dccd8f4f90f2d65254",
   "examples/read-alone-guide.json @ templates/scalar-2026.json": "50f3b94b27e84839fda4ade0cad612db6121ac61da6092c71cfb5305f46dd049",

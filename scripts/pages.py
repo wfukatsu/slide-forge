@@ -146,6 +146,51 @@ def _depth(tree) -> int:
     return 1 + (max(_depth(c) for c in children) if children else 0)
 
 
+
+def _word_wrap(text: str, per: float) -> list[str] | None:
+    """*text* wrapped at spaces into lines of at most *per* em, or None when one
+    word alone is wider than a line (Slides would then break inside it)."""
+    from _text import em
+    out: list[str] = []
+    for para in str(text).split("\n"):
+        line = ""
+        for word in para.split():
+            if em(word) > per:
+                return None
+            trial = f"{line} {word}" if line else word
+            if line and em(trial) > per:
+                out.append(line)
+                line = word
+            else:
+                line = trial
+        out.append(line)
+    return out
+
+
+def _fit_category_labels(labels, width_in: float, size: float,
+                         min_size: float = 7.0) -> tuple[float, list[str]]:
+    """One size for every category label, and the labels with their breaks.
+
+    Shrinks in 0.5pt steps until each word fits *width_in* and no label runs
+    past two lines. The breaks are written in as newlines so Slides breaks at
+    the same word the fit assumed. At *min_size* it keeps whatever fits, and
+    a word still too wide is left for Slides to break.
+    """
+    from _text import FIT_WIDTH
+
+    def wrap_at(sz):
+        per = max(width_in, 0.01) * FIT_WIDTH * 72.0 / sz
+        return [_word_wrap(lb, per) for lb in labels]
+
+    while size > min_size:
+        got = wrap_at(size)
+        if None not in got and max(map(len, got)) <= 2:
+            break
+        size -= 0.5
+    got = wrap_at(size)
+    return size, [("\n".join(g) if g is not None else str(lb))
+                  for g, lb in zip(got, labels)]
+
 class PageMixin:
     """Mixin that adds page components and analysis figures to `Canvas`."""
 
@@ -592,12 +637,19 @@ class PageMixin:
             raise ValueError(t("waterfall: series that go negative cannot be drawn "
                                "(the baseline is fixed at zero)"))
 
-        val_h, cat_h = 0.24, 0.30
+        cell = w / len(bars)
+        # Category labels shrink together until every word fits the slot and
+        # no label needs more than two lines; a word wider than the slot
+        # broke mid-word ("Commercia|l") and a third line ran into the footnote
+        cat_size, cat_text = _fit_category_labels(
+            [b_[0] for b_ in bars], cell - 2 * self.TEXT_INSET_X, size - 0.5)
+        max_lines = max(tx.count("\n") + 1 for tx in cat_text)
+        val_h = 0.24
+        cat_h = max(0.30, max_lines * cat_size * 1.05 * 1.2 / 72.0 + 0.04)
         plot_h = h - val_h - cat_h
         if plot_h < 0.5:
             raise ValueError(t("waterfall: h={h} is too short (values and labels take {used}in)",
                                h=h, used=val_h + cat_h))
-        cell = w / len(bars)
         bw = cell * bar_ratio
         base_y = y + val_h + plot_h
 
@@ -626,8 +678,8 @@ class PageMixin:
             self.label(cx - cell / 2, y_hi - val_h, cell, val_h, shown,
                        size=size, bold=True, align="CENTER", valign="BOTTOM",
                        color=self.P.text)
-            self.label(cx - cell / 2, base_y + 0.04, cell, cat_h, label,
-                       size=size - 0.5, align="CENTER", valign="TOP",
+            self.label(cx - cell / 2, base_y + 0.04, cell, cat_h, cat_text[i],
+                       size=cat_size, align="CENTER", valign="TOP",
                        color=self.P.muted, line_spacing=105)
             if kind == "reference":
                 # A reference stands apart: no bridge into or out of it

@@ -92,6 +92,33 @@ class WaterfallTest(unittest.TestCase):
         self.assertIn(c.P.highlight.upper(), set(fills(c)))
 
 
+    def test_category_labels_break_between_words_not_inside_them(self):
+        import pages
+        from _text import FIT_WIDTH, em
+        labels = ["2035 policy-off", "Residential", "Commercial", "Industry",
+                  "Public sector", "Full potential", "Policy-on case"]
+        width = 0.62                              # the slot on the demo's half-page chart
+        size, text = pages._fit_category_labels(labels, width, 9)
+        self.assertLess(size, 9)                  # it had to shrink
+        per = width * FIT_WIDTH * 72.0 / size
+        for tx in text:
+            self.assertLessEqual(tx.count("\n") + 1, 2)
+            for line in tx.split("\n"):
+                self.assertLessEqual(em(line), per + 1e-9, line)
+        # one size for every label, and the words themselves are kept
+        self.assertEqual([tx.replace("\n", " ") for tx in text], labels)
+
+    def test_a_slot_too_narrow_even_at_the_floor_leaves_the_label_whole(self):
+        import pages
+        size, text = pages._fit_category_labels(["Interconnection"], 0.2, 9)
+        self.assertEqual((size, text), (7.0, ["Interconnection"]))
+
+    def test_a_wide_slot_keeps_the_size_and_adds_no_breaks(self):
+        import pages
+        size, text = pages._fit_category_labels(["Start", "End"], 1.5, 9)
+        self.assertEqual((size, text), (9, ["Start", "End"]))
+
+
 class PartsTest(unittest.TestCase):
     def test_heatmap_checks_its_shape(self):
         c = canvas()
