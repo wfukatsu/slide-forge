@@ -50,7 +50,9 @@ Sheets API (no xlsx), keeps sheet and chart ids across rebuilds, keeps the
 values readers typed into input cells, and creates the named ranges and
 charts a deck links to with `{{sheet:NAME}}` and the `sheetsChart` figure.
 `scripts/sync_deck.py` then carries later changes into the deck. Read
-`references/sheets-link.md` before authoring one.
+`references/sheets-link.md` before authoring one. Put the deck template's
+`"designSystem"` (and `"lang"`) at the top of the model spec so its charts
+use the deck's series colours and font (`references/design-system.md`).
 
 ## Quick Reference
 

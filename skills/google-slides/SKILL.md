@@ -21,6 +21,11 @@ capability table below.
 - **Scope**: building decks WITHOUT a registered corporate master. Two paths, both on the shared engine in this repo:
   - **Spec path** — `templates/blank-16x9.json` + `scripts/build_deck.py --spec deck.json` for typical text/figure decks; read-alone analysis decks and handouts use `templates/consulting-16x9.json` (see `references/consulting-format.md`)
   - **Code-first path** — write the deck as a Python module (`deckkit.py`), validate coordinates offline, render with `scripts/render_deck.py`
+- **Look**: colours and fonts come from the template's design system
+  (`references/design-system.md`). For another brand's colours on a blank or
+  consulting deck, use the `design-system` skill to bind that design system
+  to a copy of the template. Do not write hex colours per figure when a role
+  (`primary`, `highlight`, `muted`, …) covers it.
 - **Routing**:
   - User has a template/master URL, or wants text flowed into an existing corporate layout → `google-slides-template` skill
   - Scalar company/product/use-case decks → `scalar-product-slides` skill

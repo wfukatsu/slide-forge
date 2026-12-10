@@ -774,18 +774,35 @@ def cell_requests(lay: Layout, sheet_ids: dict[str, int],
     return reqs
 
 
+def _design_system_defaults(spec: dict) -> tuple[list[str] | None, str | None]:
+    """Series colours and chart face from the model's "designSystem".
+
+    A model linked into a deck names the deck's design system so its charts
+    match the slides. The categorical series come first; a design system with
+    only a sequential scale uses that. Without the key: (None, None).
+    """
+    name = (spec or {}).get("designSystem")
+    if not name:
+        return None, None
+    import design_system
+    ds = design_system.load(name)
+    return (ds.categorical or ds.sequential or None,
+            ds.font("body", (spec or {}).get("lang")))
+
+
 def chart_spec(lay: Layout, ch: dict, sheet_ids: dict[str, int]) -> dict:
     g = lay.grids[ch["data"]]
     sid = sheet_ids[g["sheet"]]
     r0, r1 = g["r0"], g["r0"] + g["nrows"]
     kind = ch.get("type", "COLUMN")
-    colors = ch.get("colors") or DEFAULT_COLORS
+    ds_colors, ds_font = _design_system_defaults(lay.spec)
+    colors = ch.get("colors") or ds_colors or DEFAULT_COLORS
     spec: dict = {"altText": CHART_TAG + ch["id"], "hiddenDimensionStrategy": "SKIP_HIDDEN_ROWS_AND_COLUMNS"}
     if ch.get("title"):
         spec["title"] = ch["title"]
         spec["titleTextFormat"] = {"bold": True, "fontSize": ch.get("titleSize", 12)}
-    if ch.get("font"):
-        spec["fontName"] = ch["font"]
+    if ch.get("font") or ds_font:
+        spec["fontName"] = ch.get("font") or ds_font
     domain_src = {"sourceRange": {"sources": [_grid_range(sid, r0, 0, r1, 0)]}}
     legend = LEGENDS[ch.get("legend", "BOTTOM")]
     if kind == "PIE":

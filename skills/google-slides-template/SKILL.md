@@ -47,6 +47,9 @@ empty image frames in an existing deck.
   page's figure before authoring, unless that outline was already approved.
 - Run strict offline validation before every API write.
 - Template decorations, logos, and footers are inherited. Do not redraw them.
+- Colours and fonts in figures come from the template's design system when it
+  names one (`"designSystem"`, `references/design-system.md`); otherwise from
+  the master's theme. Do not write brand hex colours or faces into the spec.
 - Fix the source spec and regenerate. Do not patch around a source defect only
   in the generated artifact.
 - API success is not visual QA. When QA is selected, follow `slide-qa`.

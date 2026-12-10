@@ -1,0 +1,133 @@
+{
+  "$description": "slide-forge's neutral look: blue primary, categorical series that pass colour-vision checks. Extracted from templates/blank-16x9.json.",
+  "color": {
+    "$type": "color",
+    "role": {
+      "text": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0588,
+            0.0902,
+            0.1647
+          ],
+          "hex": "#0F172A"
+        }
+      },
+      "muted": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4196,
+            0.4471,
+            0.502
+          ],
+          "hex": "#6B7280"
+        }
+      },
+      "page": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#FFFFFF"
+        }
+      },
+      "surfaceAlt": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9765,
+            0.9804,
+            0.9843
+          ],
+          "hex": "#F9FAFB"
+        }
+      },
+      "positive": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0863,
+            0.6392,
+            0.2902
+          ],
+          "hex": "#16A34A"
+        }
+      },
+      "negative": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8627,
+            0.149,
+            0.149
+          ],
+          "hex": "#DC2626"
+        }
+      },
+      "info": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0078,
+            0.5176,
+            0.7804
+          ],
+          "hex": "#0284C7"
+        }
+      },
+      "warning": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.851,
+            0.4667,
+            0.0235
+          ],
+          "hex": "#D97706"
+        }
+      },
+      "primary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1451,
+            0.3882,
+            0.9216
+          ],
+          "hex": "#2563EB"
+        }
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "heading": {
+      "default": {
+        "$value": "Noto Sans JP"
+      }
+    },
+    "body": {
+      "default": {
+        "$value": "Noto Sans JP"
+      }
+    },
+    "mono": {
+      "$value": "Roboto Mono"
+    }
+  },
+  "$extensions": {
+    "dev.slide-forge": {
+      "name": "neutral",
+      "slidesFontMenu": [
+        "Noto Sans JP",
+        "Arial",
+        "Roboto Mono"
+      ]
+    }
+  }
+}

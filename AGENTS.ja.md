@@ -27,6 +27,7 @@ Claude Code を主ホスト兼配布経路とする。Codex は同じ共有 Pyth
 | コーポレートマスターなしのデッキ | `google-slides` |
 | 読み物の分析資料・配布資料（マスターなし） | `google-slides` で `templates/consulting-16x9.json` と `references/consulting-format.ja.md` を使う |
 | テンプレートの作成・登録 | `template-forge` |
+| デザインシステム（ブランドの色・書体・グラフの配色）の作成・検証・適用 | `design-system` |
 | 再利用可能な 1 枚ものコンテンツテンプレートの作成・登録 | `slide-template-creator` |
 | 提供素材からの現状分析 / 課題特定 | `current-state-analysis` |
 | 価値ベースの価格戦略（値付け、値上げ・値下げ、料金体系、値引き、競合の値下げ）と、その数字のスライド化 | `pricing-strategy` |

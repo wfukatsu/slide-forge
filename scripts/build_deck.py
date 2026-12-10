@@ -31,6 +31,7 @@ import _auth  # noqa: E402
 import reading_level  # noqa: E402
 import visual_density  # noqa: E402
 import settings  # noqa: E402
+import design_system  # noqa: E402
 import list_templates  # noqa: E402
 from _i18n import t, register  # noqa: E402
 from _text import (  # noqa: E402
@@ -818,8 +819,10 @@ def print_pre_edit_revision(drive, presentation_id: str) -> None:
 
 
 def load_template(path: str) -> dict:
+    """Read a template and fold in its design system and format, if it names
+    any (scripts/design_system.py). An unbound template comes back as read."""
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        return design_system.compile_template(json.load(f))
 
 
 class TemplateDeck:
@@ -831,7 +834,7 @@ class TemplateDeck:
         self.slides = slides_service
         self.drive = drive_service
         self.presentation_id = presentation_id
-        self.template = template
+        self.template = design_system.compile_template(template)
         self.requests: list[dict] = []
         self.slide_ids: list[str] = []
         self._added: list[dict] = []
@@ -2029,6 +2032,7 @@ def apply_spec_defaults(spec: dict, template: dict) -> list[str]:
     Returns notes to print. Idempotent: a second call adds nothing.
     """
     notes: list[str] = []
+    template = design_system.compile_template(template)
     # A template made for one density (the consulting template is read
     # alone) sets it for a spec that does not say
     tdensity = (template.get("style") or {}).get("density")
@@ -2348,7 +2352,7 @@ class DryRunDeck(_StubDeck):
 
     def __init__(self, template: dict | None = None):
         super().__init__()
-        self.template = template or {}
+        self.template = design_system.compile_template(template or {})
         self._n = 0
         self._counter = 0
 

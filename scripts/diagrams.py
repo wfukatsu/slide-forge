@@ -256,6 +256,8 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
         # content — table headers, axis ends, "Source:". Taken from the deck so
         # one spec sets it once; see _label().
         self.lang = getattr(deck, "lang", None) or DEFAULT_LABEL_LANG
+        import design_system
+        template = design_system.compile_template(template)
         self._template_colors = template.get("colors", {})
         # The template's optional "style" block: how charts are painted and
         # labelled (references/consulting-format.md). Absent, every part
@@ -321,6 +323,10 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
         """
         fonts = self.style.get("fonts") or {}
         return fonts.get(self.lang) or fonts.get("default") or "Noto Sans JP"
+
+    def mono_font(self) -> str:
+        """The face for code: the design system's font.mono, else Roboto Mono."""
+        return self.style.get("monoFont") or "Roboto Mono"
 
     def style_flag(self, key: str, default=None):
         """A value from the template's "style" block (None when unset)."""
@@ -722,7 +728,7 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
 
     def code_block(self, x, y, w, h, code, *, lang="java", size=7.5,
                    line_spacing=104, bg=None, fg=None,
-                   font="Roboto Mono") -> str:
+                   font=None) -> str:
         """Code panel with syntax highlighting.
 
         lang is a key into _CODE_RULES (java / graphql / json / bash). Unknown
@@ -735,7 +741,8 @@ class Canvas(IllustrationMixin, IconLibraryMixin, CloudIconMixin, ImageMixin,
         oid = self.shape(x, y, w, h, kind="RECTANGLE",
                          fill=bg or self.CODE_BG, stroke=None, text=code,
                          size=size, color=fg or self.CODE_FG, align="START",
-                         valign="MIDDLE", line_spacing=line_spacing, font=font)
+                         valign="MIDDLE", line_spacing=line_spacing,
+                         font=font or self.mono_font())
         for start, end, color in self._highlight(code, lang):
             self.deck.requests.append({"updateTextStyle": {
                 "objectId": oid,

@@ -31,6 +31,7 @@ Pick one based on the arguments and context. Only ask once via
 | A template/master URL exists, build with a registered template (default) | `google-slides-template` |
 | Build from scratch with no corporate master | `google-slides` |
 | Read-alone analysis deck or handout (no master) | `google-slides` with `templates/consulting-16x9.json` and `references/consulting-format.md` |
+| Create, check or apply a brand's design system (colours, fonts, chart series) | `design-system` |
 
 Load the selected skill completely, then follow it and the shared contract.
 Do not load unselected generation skills. Ask only for missing branch

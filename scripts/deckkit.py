@@ -216,7 +216,7 @@ def zone(d, x, y, w, h, label=None, *, fill=None, stroke=None, size=9):
 
     Draw the region's contents at y + 0.34 or below so they don't overlap the heading.
     """
-    d.shape(x, y, w, h, kind="ROUND_RECTANGLE", fill=fill or "#FBFCFE",
+    d.shape(x, y, w, h, kind="ROUND_RECTANGLE", fill=fill or d.P.panel,
             stroke=stroke or lighten(d.P.primary, 0.72), stroke_weight=1.0)
     if label:
         d.label(x + 0.1, y + 0.06, w - 0.2, 0.24, label, size=size, bold=True,
@@ -237,13 +237,13 @@ def banner(d, y, text, *, tone="info", size=9, h=0.34, x=None, w=None):
                    text=text, size=size, bold=True, color=col)
 
 
-def db(d, x, y, w, h, name, *, sub=None, fill="#FFFFFF", stroke=None):
+def db(d, x, y, w, h, name, *, sub=None, fill=None, stroke=None):
     """Database cylinder icon plus a label below it.
 
     The label extends about 0.22in below h (0.42in if sub is given), so
     choose y with that margin at the bottom in mind.
     """
-    d.shape(x, y, w, h, kind="CAN", fill=fill, stroke=stroke or d.P.muted,
+    d.shape(x, y, w, h, kind="CAN", fill=fill or d.P.page, stroke=stroke or d.P.muted,
             stroke_weight=1.0)
     d.label(x - 0.2, y + h + 0.03, w + 0.4, 0.22, name, size=8.5,
             align="CENTER", valign="TOP", color=d.P.text)
@@ -266,13 +266,13 @@ def grid(d, x, y, w, cols, rows, *, col_w=None, head_h=0.32, row_h=0.30,
     hf = head_fill or lighten(d.P.primary, 0.80)
     cx = x
     for j, c in enumerate(cols):
-        d.shape(cx, y, col_w[j], head_h, kind="RECTANGLE", fill=hf, stroke="#FFFFFF",
+        d.shape(cx, y, col_w[j], head_h, kind="RECTANGLE", fill=hf, stroke=d.P.page,
                 stroke_weight=0.75, text=c, size=head_size, bold=True,
                 color=d.P.primaryDark, align=(first_align if j == 0 else "CENTER"))
         cx += col_w[j]
     for i, row in enumerate(rows):
         ry = y + head_h + i * row_h
-        bg = "#FFFFFF" if i % 2 == 0 else "#F7F9FC"
+        bg = d.P.page if i % 2 == 0 else d.P.rowAlt
         cx = x
         for j, cell in enumerate(row):
             col, f = d.P.text, bg
@@ -280,7 +280,7 @@ def grid(d, x, y, w, cols, rows, *, col_w=None, head_h=0.32, row_h=0.30,
                 cc = cell_colors(i, j, cell)
                 if cc:
                     f, col = cc
-            d.shape(cx, ry, col_w[j], row_h, kind="RECTANGLE", fill=f, stroke="#FFFFFF",
+            d.shape(cx, ry, col_w[j], row_h, kind="RECTANGLE", fill=f, stroke=d.P.page,
                     stroke_weight=0.75, text=cell, size=size, color=col,
                     bold=(j == 0), align=(first_align if j == 0 else "CENTER"))
             cx += col_w[j]
@@ -295,7 +295,7 @@ def layers(d, x, y, w, items, *, row_h=0.62, gap=0.1, label_w=1.55):
     for i, (name, body, col) in enumerate(items):
         ry = y + i * (row_h + gap)
         d.shape(x, ry, label_w, row_h, kind="ROUND_RECTANGLE", fill=col, stroke=None,
-                text=name, size=10, bold=True, color="#FFFFFF", line_spacing=105)
+                text=name, size=10, bold=True, color=d.P.onDark, line_spacing=105)
         d.shape(x + label_w + 0.08, ry, w - label_w - 0.08, row_h,
                 kind="ROUND_RECTANGLE", fill=lighten(col, 0.9),
                 stroke=lighten(col, 0.6), text=body, size=9.5, color=d.P.text,
@@ -310,7 +310,7 @@ def steps_v(d, x, y, w, items, *, row_h=0.52, gap=0.16, num_w=0.34):
         ry = y + i * (row_h + gap)
         num = d.shape(x, ry + (row_h - num_w) / 2, num_w, num_w, kind="ELLIPSE",
                       fill=d.P.primary, stroke=None, text=str(i + 1), size=10,
-                      bold=True, color="#FFFFFF")
+                      bold=True, color=d.P.onDark)
         d.shape(x + num_w + 0.12, ry, w - num_w - 0.12, row_h,
                 kind="ROUND_RECTANGLE", fill=lighten(d.P.primary, 0.93),
                 stroke=lighten(d.P.primary, 0.7))
@@ -377,14 +377,14 @@ def xmark(d, cx, cy, *, r=0.14, color=None):
     # frame is wider than the badge itself, and a full-width mark like × has
     # nowhere to sit. Pull it back out
     d.shape(cx - r, cy - r, r * 2, r * 2, kind="ELLIPSE", fill=c, stroke=None,
-            text="×", size=11, bold=True, color="#FFFFFF", text_margin=0.0)
+            text="×", size=11, bold=True, color=d.P.onDark, text_margin=0.0)
 
 
 def checkmark(d, cx, cy, *, r=0.14, color=None):
     """Circled check mark indicating yes/success. Positioned by center coordinates."""
     c = color or d.P.success
     d.shape(cx - r, cy - r, r * 2, r * 2, kind="ELLIPSE", fill=c, stroke=None,
-            text="✓", size=10, bold=True, color="#FFFFFF", text_margin=0.0)
+            text="✓", size=10, bold=True, color=d.P.onDark, text_margin=0.0)
 
 
 # ---------------------------------------------------------------------------
@@ -403,13 +403,13 @@ def tone_colors(d, tone="info"):
     """Return (fill, stroke, text color) for a tone name. A pale fill paired with a dark text color."""
     P = d.P
     m = {
-        "primary": (P.primary, None, "#FFFFFF"),
-        "accent": (P.info, None, "#FFFFFF"),
+        "primary": (P.primary, None, P.onDark),
+        "accent": (P.info, None, P.onDark),
         "info": (lighten(P.primary, 0.90), lighten(P.primary, 0.62), P.text),
         "good": (lighten(P.success, 0.86), lighten(P.success, 0.50), darken(P.success, 0.45)),
         "warn": (lighten(P.warning, 0.72), lighten(P.warning, 0.42), darken(P.warning, 0.55)),
         "bad": (lighten(P.danger, 0.88), lighten(P.danger, 0.52), darken(P.danger, 0.25)),
-        "muted": ("#F4F6F9", lighten(P.muted, 0.55), P.text),
+        "muted": (P.mutedFill, lighten(P.muted, 0.55), P.text),
     }
     return m.get(tone, m["info"])
 
@@ -462,7 +462,7 @@ def compare_panels(d, x, y, w, h, left, right, *, gap=0.50, arrow=True):
         if spec.get("head"):
             d.shape(px + 0.20, iy, pw - 0.40, 0.40, kind="ROUND_RECTANGLE",
                     fill=tone_solid(d, tone), stroke=None, text=spec["head"],
-                    size=9.5, bold=True, color="#FFFFFF")
+                    size=9.5, bold=True, color=d.P.onDark)
             iy += 0.52
         items = spec.get("items", [])
         if items:
@@ -502,7 +502,7 @@ def swimlane(d, x, y, w, lanes, steps, *, lane_h=1.02, lane_gap=0.30,
         ly = y + i * (lane_h + lane_gap)
         lane_y.append(ly)
         d.shape(x, ly, label_w, lane_h, kind="ROUND_RECTANGLE", fill=col,
-                stroke=None, text=nm, size=9, bold=True, color="#FFFFFF",
+                stroke=None, text=nm, size=9, bold=True, color=d.P.onDark,
                 line_spacing=105)
         d.shape(cx, ly, cw, lane_h, kind="ROUND_RECTANGLE",
                 fill=lighten(col, 0.94), stroke=lighten(col, 0.78),
@@ -581,7 +581,7 @@ def tree(d, x, y, w, nodes, *, row_h=0.46, gap=0.10, indent=0.24,
         col = lighten(d.P.primaryDark, shade)
         d.shape(ix + 0.16, iy, box_w, row_h - 0.12, kind="ROUND_RECTANGLE",
                 fill=col, stroke=None, text=name, size=size, bold=True,
-                color="#FFFFFF" if shade < 0.55 else d.P.text)
+                color=d.P.onDark if shade < 0.55 else d.P.text)
         if desc:
             d.label(ix + box_w + 0.30, iy + 0.03, w - (ix - x) - box_w - 0.46,
                     row_h - 0.14, desc, size=size - 1, align="START",
@@ -694,7 +694,7 @@ def matrix_map(d, x, y, w, h, items, *, x_label="", y_label="",
     pad_l, pad_b = 0.46, 0.40
     gx, gy = x + pad_l, y
     gw, gh = w - pad_l, h - pad_b
-    d.shape(gx, gy, gw, gh, kind="RECTANGLE", fill="#FBFCFE",
+    d.shape(gx, gy, gw, gh, kind="RECTANGLE", fill=d.P.panel,
             stroke=lighten(d.P.primary, 0.75), stroke_weight=1.0)
     d.line(gx, gy + gh / 2, gx + gw, gy + gh / 2, color=lighten(d.P.muted, 0.55),
            weight=0.9, dashed=True, free=True)                      # gridline
@@ -732,7 +732,7 @@ def roadmap(d, x, y, w, phases, lanes, *, head_h=0.32, lane_h=0.44, gap=0.10,
     cw = (w - label_w) / n
     for j, ph in enumerate(phases):
         d.shape(x + label_w + j * cw, y, cw, head_h, kind="RECTANGLE",
-                fill=lighten(d.P.primary, 0.82), stroke="#FFFFFF",
+                fill=lighten(d.P.primary, 0.82), stroke=d.P.page,
                 stroke_weight=0.75, text=ph, size=8.5, bold=True,
                 color=d.P.primaryDark)
     for i, (nm, bars) in enumerate(lanes):
@@ -740,7 +740,7 @@ def roadmap(d, x, y, w, phases, lanes, *, head_h=0.32, lane_h=0.44, gap=0.10,
         d.label(x, ry, label_w - 0.12, lane_h, nm, size=8.5, align="START",
                 valign="MIDDLE", color=d.P.text)
         d.shape(x + label_w, ry, cw * n, lane_h, kind="RECTANGLE",
-                fill="#F7F9FC" if i % 2 else "#FFFFFF", stroke=None)
+                fill=d.P.rowAlt if i % 2 else d.P.page, stroke=None)
         for start, span, label, tone in bars:
             fill, stroke, col = tone_colors(d, tone)
             d.shape(x + label_w + start * cw + 0.05, ry + 0.05,
@@ -766,7 +766,7 @@ def pyramid(d, x, y, w, h, levels, *, gap=0.08, min_ratio=0.40):
         col = tone_solid(d, tone)
         inside = desc and ((w - lw) / 2 - 0.12) < 1.2
         d.shape(lx, ly, lw, lh, kind="ROUND_RECTANGLE", fill=col, stroke=None,
-                text=name, size=9.5, bold=True, color="#FFFFFF",
+                text=name, size=9.5, bold=True, color=d.P.onDark,
                 valign="TOP" if inside else "MIDDLE")
         if desc:
             side = (w - lw) / 2 - 0.12
@@ -777,7 +777,7 @@ def pyramid(d, x, y, w, h, levels, *, gap=0.08, min_ratio=0.40):
             else:                                 # otherwise, put it inside the tier
                 d.label(lx + 0.10, ly + lh * 0.52, lw - 0.20, lh * 0.42, desc,
                         size=7.5, align="CENTER", valign="TOP",
-                        color=lighten("#FFFFFF", 0.0) if False else "#E8F1FA")
+                        color=d.P.onDarkMuted)
     return y + h
 
 
@@ -837,7 +837,7 @@ def funnel(d, x, y, w, h, stages, *, gap=0.08, min_ratio=0.42):
         col = tone_solid(d, tone)
         inside = sub and ((w - sw) / 2 - 0.12) < 1.2
         d.shape(sx, sy, sw, sh, kind="ROUND_RECTANGLE", fill=col, stroke=None,
-                text=label, size=9.5, bold=True, color="#FFFFFF",
+                text=label, size=9.5, bold=True, color=d.P.onDark,
                 valign="TOP" if inside else "MIDDLE")
         if sub:
             side = (w - sw) / 2 - 0.12
@@ -846,7 +846,7 @@ def funnel(d, x, y, w, h, stages, *, gap=0.08, min_ratio=0.42):
                         valign="MIDDLE", color=d.P.text, line_spacing=110)
             else:                                 # otherwise, put it inside the tier
                 d.label(sx + 0.10, sy + sh * 0.52, sw - 0.20, sh * 0.42, sub,
-                        size=7.5, align="CENTER", valign="TOP", color="#E8F1FA")
+                        size=7.5, align="CENTER", valign="TOP", color=d.P.onDarkMuted)
     return y + h
 
 
@@ -887,7 +887,7 @@ def callouts(d, x, y, w, h, center, notes, *, note_w=2.40, tone="primary"):
             d.shape(nx if side == "left" else nx + note_w - 0.30,
                     ny + (nh - 0.30) / 2, 0.30, 0.30, kind="ELLIPSE",
                     fill=d.P.primary, stroke=None, text=str(num), size=9,
-                    bold=True, color="#FFFFFF")
+                    bold=True, color=d.P.onDark)
             tx = nx + 0.38 if side == "left" else nx
             d.label(tx, ny, note_w - 0.38, nh, text, size=8,
                     align="START" if side == "left" else "END",
@@ -937,10 +937,10 @@ def checklist(d, x, y, w, items, *, row_h=0.34, gap=0.08, size=9):
         fill, stroke, col = tone_colors(d, tone)
         ry = y + i * (row_h + gap)
         d.shape(x, ry, row_h, row_h, kind="ROUND_RECTANGLE",
-                fill=tone_solid(d, tone) if state != "todo" else "#FFFFFF",
+                fill=tone_solid(d, tone) if state != "todo" else d.P.page,
                 stroke=None if state != "todo" else lighten(d.P.muted, 0.45),
                 text=glyph, size=size, bold=True,
-                color="#FFFFFF" if state != "todo" else d.P.muted)
+                color=d.P.onDark if state != "todo" else d.P.muted)
         d.shape(x + row_h + 0.10, ry, w - row_h - 0.10, row_h,
                 kind="ROUND_RECTANGLE", fill=fill, stroke=stroke, text=text,
                 size=size, color=col, align="START")
@@ -965,7 +965,7 @@ def pipeline(d, x, y, w, steps, *, h=0.80, gap=0.30, highlight=None,
                 fill=d.P.primary if own else lighten(d.P.muted, 0.88),
                 stroke=None if own else lighten(d.P.muted, 0.50),
                 text=s, size=size, bold=own,
-                color="#FFFFFF" if own else d.P.text, line_spacing=110)
+                color=d.P.onDark if own else d.P.text, line_spacing=110)
         if i < n - 1:
             d.arrow(sx + bw + 0.03, y + h / 2, sx + bw + gap - 0.03, y + h / 2,
                     color=d.P.primary, weight=1.5)

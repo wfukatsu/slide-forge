@@ -1,0 +1,35 @@
+{
+  "$description": "Read-alone analysis deck: one hue per chart, one accent, tracker and rule on every content page, numbered notes, page 'n / N' (references/consulting-format.md).",
+  "style": {
+    "palette": "sequential",
+    "waterfall": "mono",
+    "density": "print"
+  },
+  "chrome": {
+    "roles": [
+      "CONTENT",
+      "TITLE_ONLY"
+    ],
+    "tracker": {
+      "x": 0.5,
+      "y": 0.12,
+      "w": 7.2,
+      "size": 9
+    },
+    "sticker": {
+      "x": 9.5,
+      "y": 0.12,
+      "size": 7.5
+    },
+    "rule": {
+      "x": 0.5,
+      "y": 1.24,
+      "w": 9.0,
+      "weight": 1.0,
+      "color": "primary"
+    }
+  },
+  "pageNumber": {
+    "format": "{n} / {total}"
+  }
+}

@@ -17,7 +17,9 @@ and Python engine through thin host adapters.
 3. **Approve** — show page count, layout, and every action title. Do not write
    the deck before explicit approval unless the user already supplied and
    approved that outline.
-4. **Author** — create the spec or deck module. Load only the references needed
+4. **Author** — create the spec or deck module. The template's design system
+   (`references/design-system.md`) sets colours and fonts; do not write hex
+   colours or faces into the spec when a role covers them. Load only the references needed
    by the chosen components; use the routing table in the generation skill.
    When the deck's numbers must follow a spreadsheet (plans, simulations),
    build the model first (`spreadsheets` skill, `build_model.py`): the spec
@@ -73,6 +75,7 @@ Do not preload every file named by a skill. Read the complete selected
 |---|---|
 | Missing intake decision | Relevant sections of `interactive-intake.md` |
 | Spec schema or placeholders | `template-schema.md` |
+| Brand colours or fonts; a template's `designSystem` / `format` | `design-system.md` |
 | Canvas or connectors | `diagrams.md`; add `diagram-cookbook.md` only for a matching recipe |
 | Chart or table | Matching section of `charts.md` |
 | Numbers or charts linked to a spreadsheet | `sheets-link.md` |

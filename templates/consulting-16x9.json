@@ -1,8 +1,10 @@
 {
   "name": "consulting-16x9",
   "displayName": "Consulting 16:9 (read-alone, navy monochrome)",
-  "__note": "Read-alone consulting format (references/consulting-format.md). Navy single-hue charts with one amber accent, a tracker above the title, a rule under it, notes and source bottom-left, page 'n / N'. Labels in Arial for English, Noto Sans JP for Japanese.",
+  "__note": "Read-alone consulting format (references/consulting-format.md). Navy single-hue charts with one amber accent, a tracker above the title, a rule under it, notes and source bottom-left, page 'n / N'. Labels in Arial for English, Noto Sans JP for Japanese. Colours and faces come from design-systems/consulting-navy; tracker, rule, density and the mono waterfall from formats/consulting.json.",
   "generationMode": "create",
+  "designSystem": "consulting-navy",
+  "format": "consulting",
   "pageSize": {
     "widthInches": 10.0,
     "heightInches": 5.625,
@@ -26,8 +28,7 @@
     "fontSize": 8,
     "color": "#6B7280",
     "align": "END",
-    "startAt": 1,
-    "format": "{n} / {total}"
+    "startAt": 1
   },
   "masterDecorations": [],
   "roles": {
@@ -310,47 +311,6 @@
       "elements": {},
       "textStyles": {},
       "decorations": []
-    }
-  },
-  "style": {
-    "palette": "sequential",
-    "waterfall": "mono",
-    "highlight": "#D08C3A",
-    "fonts": {
-      "en": "Arial",
-      "ja": "Noto Sans JP",
-      "default": "Arial"
-    },
-    "density": "print",
-    "scale": [
-      "#1F3A5F",
-      "#2F6DA3",
-      "#8FB3D9",
-      "#DCE6F0"
-    ]
-  },
-  "chrome": {
-    "roles": [
-      "CONTENT",
-      "TITLE_ONLY"
-    ],
-    "tracker": {
-      "x": 0.5,
-      "y": 0.12,
-      "w": 7.2,
-      "size": 9
-    },
-    "sticker": {
-      "x": 9.5,
-      "y": 0.12,
-      "size": 7.5
-    },
-    "rule": {
-      "x": 0.5,
-      "y": 1.24,
-      "w": 9.0,
-      "weight": 1.0,
-      "color": "primary"
     }
   }
 }

@@ -116,6 +116,15 @@ file**.
 }
 ```
 
+### Design system and format: `designSystem`, `format`
+
+`"designSystem": "<name>"` names `design-systems/<name>/design.tokens.json`;
+`"format": "<name>"` names `formats/<name>.json`. When a template loads,
+`design_system.compile_template()` writes them into the `style`, `chrome`,
+`pageNumber` and (create mode) `colors` / `textStyles` keys below. Keys the
+template writes itself win over the format. Rules and roles:
+`references/design-system.md`.
+
 ### Consulting keys: `style` and `chrome`
 
 A template for read-alone analysis decks sets its look here, so a spec does

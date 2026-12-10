@@ -18,7 +18,9 @@
    に出すかローカルの `.pptx` に出すか（[references/settings.md](settings.ja.md)）。
 3. **承認** — ページ数・レイアウト・すべてのアクションタイトルを提示する。利用者が
    既にそのアウトラインを提示・承認している場合を除き、承認前にデッキを書かない。
-4. **執筆** — 仕様またはデッキモジュールを作る。選んだ部品が必要とする参照だけを読み、
+4. **執筆** — 仕様またはデッキモジュールを作る。色と書体はテンプレートのデザインシステム
+   （`references/design-system.ja.md`）が決める。役割で表せる色や書体を、仕様に直接書かない。
+   選んだ部品が必要とする参照だけを読み、
    生成スキル内のルーティング表に従う。
    デッキの数値をスプレッドシートに追従させる場合（計画・シミュレーション）は、
    先にモデルを作る（`spreadsheets` スキル、`build_model.py`）。spec は
@@ -69,6 +71,7 @@
 |---|---|
 | インテイクの判断が欠けている | [interactive-intake.md](interactive-intake.ja.md) の該当節 |
 | 仕様スキーマ・プレースホルダ | [template-schema.md](template-schema.ja.md) |
+| ブランドの色・書体、テンプレートの `designSystem` / `format` | [design-system.md](design-system.ja.md) |
 | Canvas・コネクタ | [diagrams.md](diagrams.ja.md)。合致するレシピがあるときだけ [diagram-cookbook.md](diagram-cookbook.ja.md) を足す |
 | グラフ・表 | [charts.md](charts.ja.md) の該当節 |
 | スプレッドシートと連携する数値・グラフ | [sheets-link.md](sheets-link.ja.md) |

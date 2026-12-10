@@ -20,6 +20,10 @@ Claude Code を主ホストとする。Codex と Antigravity も同じ共有ス�
 - **スコープ**: 登録済みコーポレートマスターを使わずにデッキを構築する。パスは 2 つあり、どちらも本リポジトリの共有エンジン上で動く:
   - **仕様パス** — `templates/blank-16x9.json` + `scripts/build_deck.py --spec deck.json`。テキスト・図表中心の典型的なデッキ向け。読むための分析資料・配布資料は `templates/consulting-16x9.json` を使う（`references/consulting-format.md` 参照）
   - **コードファーストパス** — デッキを Python モジュール（`deckkit.py`）として書き、座標をオフラインで検証してから `scripts/render_deck.py` でレンダリングする。図の多い素材向け
+- **見た目**: 色と書体はテンプレートのデザインシステムから取る（`references/design-system.ja.md`）。
+  白紙や consulting のデッキに別のブランドの色を使うときは、`design-system` スキルで
+  テンプレートの複製にそのデザインシステムを結び付ける。役割（`primary`、`highlight`、
+  `muted` など）で表せる色を、図ごとに hex で書かない。
 - **ルーティング**:
   - ユーザーがテンプレート/マスターの URL を持っている、または既存のコーポレートレイアウトにテキストを流し込みたい → `google-slides-template` スキル
   - Scalar の会社・製品・ユースケースデッキ → `scalar-product-slides` スキル

@@ -116,7 +116,13 @@ TITLE_ONLY / BLANK / CLOSING（blank ベースでは、CLOSING は MAIN_POINT
   既存デッキなら `inspect_template.py <URL>` を実行してカラーレポートを
   取り込む。最も近いプリセットの骨格にマージする。
 - **プリセットの場合**: `templates/presets/<preset>.json` をコピーし、
-  `name` / `displayName` / `logo` / `footer.text` を埋める。
+  `name` / `displayName` / `logo` / `footer.text` を埋める。プリセットは
+  デザインシステムを名前で指し（`"designSystem"`）、そこから `brand.colors` と
+  `brand.fonts` が入る。仕様に書いた値はそちらより優先される。
+- **デザインシステムの場合**: ブランドのデザインシステムが既にあれば
+  （`design_system.py list`）、色を写す代わりに仕様へ `"designSystem": "<名前>"` を書く。
+  登録されたテンプレートにも名前が残り、その上に作るデッキも同じファイルに従う
+  （`references/design-system.ja.md`）。まだない場合は先に `design-system` スキルで作る。
 - `navy-consulting` はマスター・ブランドのプリセット。読み物（分析資料）向けのコンサルティング形式の全体（図表、装飾、1 色相の配色）は `templates/consulting-16x9.json` と `references/consulting-format.ja.md` にある。新しいマスターを作る代わりにそちらを使う。
 - パレット（hex + 役割）、フォント、スタイルの選択を 1 つのサマリー
   ブロックにまとめて提示し、ビルド前に承認を得る。

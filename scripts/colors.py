@@ -49,6 +49,18 @@ def readable_on(bg: str, dark: str = "#0F172A", light: str = "#FFFFFF") -> str:
     return dark if contrast_ratio(bg, dark) >= contrast_ratio(bg, light) else light
 
 
+# design-system role -> Palette attribute (positive/negative keep the old names)
+_ROLE_ATTR = {
+    "primary": "primary", "primaryDark": "primaryDark", "title": "title",
+    "text": "text", "muted": "muted", "page": "page", "surface": "surface",
+    "surfaceAlt": "surfaceAlt", "border": "border", "highlight": "highlight",
+    "label": "label", "positive": "success", "negative": "danger",
+    "info": "info", "warning": "warning", "onDark": "onDark",
+    "onDarkMuted": "onDarkMuted", "panel": "panel", "rowAlt": "rowAlt",
+    "mutedFill": "mutedFill",
+}
+
+
 class Palette:
     """Build the diagram color set from the template's colorScheme.
 
@@ -81,6 +93,34 @@ class Palette:
         # bubble). The consulting format uses a single accent against a
         # monochrome chart; other templates fall back to the warning hue.
         self.highlight = self.style.get("highlight") or c.get("accent4", "#D97706")
+        # The tracker (chapter label over a title). Teal in the consulting
+        # look; a template without a design system keeps the success slot,
+        # which is what drew it before roles existed.
+        self.label = self.success
+        self.title = self.text
+        # Text on a filled band, and the paler line under it
+        self.onDark = "#FFFFFF"
+        self.onDarkMuted = "#E8F1FA"
+        # Near-white fills: a panel behind a diagram, the alternate table row,
+        # a muted chip. Kept at their long-standing values unless a design
+        # system names them.
+        self.panel = "#FBFCFE"
+        self.rowAlt = "#F7F9FC"
+        self.mutedFill = "#F4F6F9"
+        # A design system names its colours by role (scripts/design_system.py).
+        # Each named role replaces the value guessed from the theme slots
+        # above; roles it leaves out keep that guess.
+        roles = self.style.get("roles") or {}
+        for role, attr in _ROLE_ATTR.items():
+            if roles.get(role):
+                setattr(self, attr, roles[role])
+        if roles.get("primary") and not roles.get("primaryDark"):
+            self.primaryDark = darken(self.primary, 0.35)
+        if roles.get("primary") and not roles.get("surface"):
+            self.surface = lighten(self.primary, 0.92)
+        if roles.get("primary") and not roles.get("border"):
+            self.border = lighten(self.primary, 0.65)
+        self._categorical = list(self.style.get("categorical") or [])
 
     def series(self, n: int) -> list[str]:
         """Return n series colors. Cycles through theme-derived colors in order,
@@ -99,7 +139,8 @@ class Palette:
         if self.style.get("palette") == "sequential":
             return self.sequential(n)
         chart_yellow = "#C7A500"
-        base = [self.primary, self.success, self.info, self.danger, chart_yellow]
+        base = self._categorical or \
+            [self.primary, self.success, self.info, self.danger, chart_yellow]
         out = []
         for i in range(n):
             c = base[i % len(base)]

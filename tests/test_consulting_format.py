@@ -18,8 +18,8 @@ import visual_density  # noqa: E402
 from colors import Palette  # noqa: E402
 from diagrams import Canvas  # noqa: E402
 
-TEMPLATE = json.loads((ROOT / "templates" / "consulting-16x9.json").read_text())
-BLANK = json.loads((ROOT / "templates" / "blank-16x9.json").read_text())
+TEMPLATE = bd.load_template(str(ROOT / "templates" / "consulting-16x9.json"))
+BLANK = bd.load_template(str(ROOT / "templates" / "blank-16x9.json"))
 
 
 def canvas(template=None, lang=None) -> Canvas:

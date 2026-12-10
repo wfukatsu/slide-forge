@@ -54,6 +54,7 @@ makes it different.
 | Skill | What it does |
 |---|---|
 | `template-forge` | Create and register a **new template (master)** from a design spec — brand colours, fonts, logo, footer. The Slides API cannot create masters, so a base is copied and restyled; the result lands in `templates/<id>.json`. Ships 3 design presets. |
+| `design-system` | Keep a brand's **colours, chart series and fonts** once, as a DTCG token file, and apply it to templates, spreadsheet charts and draw.io diagrams. Validates contrast and colour-vision distinctness; checks that a template has not drifted from it. |
 | `slide-template-creator` | Create and register reusable **single-slide content templates** with semantic input slots, examples, offline validation and catalog previews. These live under `slide-templates/` and are independent of Slides masters. |
 | `current-state-analysis` | Run **current-state and problem-identification frameworks** on supplied material: PEST, Five Forces, process pain-points, logic and KPI trees, why-why, fishbone, Pareto, As-Is/To-Be gap analysis, impact-effort matrix. Facts go in the figure, interpretation in the insight, and sources are mandatory. |
 | `pricing-strategy` | Recommend a price with the numbers behind it, following Nagle & Müller's value-based method: economic value by segment, breakeven of a price change, price structure across customer sizes, competitor response, and give–get discount policy. Bundled calculators (`scripts/pricing/`) also write slot data for the `pricing` template pack, including optional calculation-logic slides. |
@@ -617,6 +618,7 @@ editable source. Details: `references/settings.md`.
 | `settings` | — (reads/writes a local JSON file) | — | — | — | — |
 | `nexus-report-slides` | ✔ | — (blank-16x9 needs none) | — | mermaid (`mmdc`) for structure diagrams, Chrome for UI mocks | — |
 | `template-forge` | ✔ | base master, if copying one | — | — | — |
+| `design-system` | — (local files; OAuth only to generate a specimen deck) | — | — | — | — |
 | `slide-template-creator` | ✔ (to render catalog previews) | — | — | — | — |
 | `current-state-analysis` | ✔ | ✔ for the copy-mode templates | — | — | — |
 | `pricing-strategy` | venv always; OAuth only to generate slides | — | — | — | — |
@@ -690,8 +692,11 @@ scripts/      shared engine — one importable package
   build_sources.py verify_sources.py   source workbook (-sources.xlsx), re-checking web sources
   deckkit.py render_deck.py validate_layout.py      code-first path (offline checks)
   drawio_export.py drive_folder.py snapshot_version.py   draw.io export, Drive folders, version snapshots
+  design_system.py render_snapshot.py   design systems (create, validate, bind, drift, export); offline request snapshots
   scalar/         Scalar deck builders
 templates/    registered masters (scalar-fy27 = default for a new deck, scalar-2026*, aixdevops, corporate) + blank-16x9 + themes/ + presets/ (template-forge design presets)
+design-systems/  brand colours, chart series and fonts as DTCG tokens; a template names one with "designSystem" (references/design-system.md)
+formats/      kind of deck (consulting = read-alone, presentation = presented); a template names one with "format"
   masters/        drop a master .pptx here and import it (gitignored; see its README)
   sales/ nurture/ marketing/   Markdown forms: stage records and hearing sheet, nurture tracks and segments, content brief and event plan (each has its own README; these are forms, not slide templates)
 slide-templates/ reusable single-slide content templates + registry (116 in 15 packs; manifest.json)

@@ -27,6 +27,7 @@ Use the matching skill and read its complete `SKILL.md` before acting:
 | Deck without a corporate master | `google-slides` |
 | Read-alone analysis deck or handout (no master) | `google-slides` with `templates/consulting-16x9.json` and `references/consulting-format.md` |
 | Create/register a template | `template-forge` |
+| Create/check/apply a design system (brand colours, fonts, chart series) | `design-system` |
 | Create/register a reusable single-slide content template | `slide-template-creator` |
 | Current-state analysis / problem identification from supplied material | `current-state-analysis` |
 | Value-based pricing: what to charge, a price increase or cut, price structure, discounts, a competitor's price cut — with the numbers as slides | `pricing-strategy` |

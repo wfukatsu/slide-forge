@@ -53,6 +53,7 @@ intake → author (spec JSON or Python) → validate (offline, free) → generat
 | スキル | 何をするか |
 |---|---|
 | `template-forge` | デザイン仕様 — ブランドカラー、フォント、ロゴ、フッター — から**新しいテンプレート（マスター）**を作成・登録する。Slides API はマスターを作れないため、ベースをコピーして再スタイルし、結果を `templates/<id>.json` に登録する。デザインプリセットを 3 つ同梱。 |
+| `design-system` | ブランドの**色・グラフの配色・書体**を DTCG のトークンファイルで 1 か所に持ち、テンプレート・スプレッドシートのグラフ・draw.io の図に適用する。コントラストと色覚の多様性での見分けやすさを検証し、テンプレートとのずれも確認する。 |
 | `slide-template-creator` | 意味づけされた入力スロット・作例・オフライン検証・カタログプレビューを備えた、再利用可能な**1 枚ものコンテンツテンプレート**を作成・登録する。`slide-templates/` 配下に置かれ、Slides のマスターからは独立している。 |
 | `current-state-analysis` | 提供された材料に**現状分析・課題特定のフレームワーク**を適用する: PEST、Five Forces、業務プロセスのペインポイント、ロジックツリー、KPI ツリー、なぜなぜ、フィッシュボーン、パレート、As-Is/To-Be ギャップ、インパクト×工数マトリクス。事実は図に、解釈は示唆に置き、出典は必須。 |
 | `pricing-strategy` | Nagle & Müller の価値ベースの方法で、根拠の数字が付いた価格の推奨を出す: セグメント別の経済的価値、価格変更の損益分岐、顧客規模別の価格構造、競合への対応、ギブ・ゲットの値引きポリシー。同梱の計算スクリプト（`scripts/pricing/`）は `pricing` テンプレートパック用のスロットデータも書き出す（計算ロジックのスライドは任意）。 |
@@ -618,6 +619,7 @@ Docs-editors ファイルのエクスポートを拒否する（`exportSizeLimit
 | `settings` | —（ローカル JSON の読み書きのみ） | — | — | — | — |
 | `nexus-report-slides` | ✔ | —（blank-16x9 は不要） | — | 構造図は mermaid（`mmdc`）、UI モックは Chrome | — |
 | `template-forge` | ✔ | コピーする場合はベースのマスター | — | — | — |
+| `design-system` | —（ローカルのファイルだけ。見本デッキの生成にだけ OAuth が必要） | — | — | — | — |
 | `slide-template-creator` | ✔（カタログ画像の生成時） | — | — | — | — |
 | `current-state-analysis` | ✔ | ✔ copy モードのテンプレートで必要 | — | — | — |
 | `pricing-strategy` | venv は常に、OAuth はスライド生成時のみ | — | — | — | — |
@@ -691,8 +693,11 @@ scripts/      共有エンジン — 1 つのインポート可能なパッケ�
   build_sources.py verify_sources.py   出典ワークブック（-sources.xlsx）、Web の出典の再確認
   deckkit.py render_deck.py validate_layout.py      コードファーストパス (オフライン検証)
   drawio_export.py drive_folder.py snapshot_version.py   draw.io 書き出し、Drive フォルダ、バージョンスナップショット
+  design_system.py render_snapshot.py   デザインシステム（作成・検証・適用・ずれ検出・書き出し）、オフラインのリクエストスナップショット
   scalar/         Scalar デッキビルダー
 templates/    登録済みマスター (scalar-fy27 = 新規デッキの既定, scalar-2026*, aixdevops, corporate) + blank-16x9 + themes/ + presets/ (template-forge のデザインプリセット)
+design-systems/  ブランドの色・グラフの配色・書体を DTCG トークンで持つ。テンプレートは "designSystem" で 1 つを指す (references/design-system.ja.md)
+formats/      資料の型 (consulting = 読む資料、presentation = 投影用)。テンプレートは "format" で 1 つを指す
   masters/        マスター .pptx をここに置いてインポートする (gitignored。同ディレクトリの README 参照)
   sales/ nurture/ marketing/   Markdown 様式: 段階記録とヒアリングシート、ナーチャリングトラックとセグメント、コンテンツブリーフとイベント計画 (各ディレクトリに README あり。スライドテンプレートではなく記入様式)
 slide-templates/ 再利用可能な 1 枚ものコンテンツテンプレート + レジストリ (15 パック 116 種、manifest.json)

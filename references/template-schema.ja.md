@@ -108,6 +108,14 @@
 }
 ```
 
+### デザインシステムとフォーマット: `designSystem`、`format`
+
+`"designSystem": "<名前>"` は `design-systems/<名前>/design.tokens.json` を、
+`"format": "<名前>"` は `formats/<名前>.json` を指す。テンプレートを読み込むと、
+`design_system.compile_template()` がこれらを下の `style`・`chrome`・`pageNumber`
+（create 方式では `colors`・`textStyles` も）に書き込む。テンプレート自身に書いたキーは
+フォーマットより優先される。規則と役割の一覧は `references/design-system.ja.md`。
+
 ### コンサルティング形式のキー: `style` と `chrome`
 
 読むための分析資料向けのテンプレートは、見た目をここで設定する。spec で書かなくてよい。

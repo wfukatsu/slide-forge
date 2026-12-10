@@ -113,7 +113,15 @@ it in the outline, not as a separate question.
   for an existing deck, run `inspect_template.py <URL>` and lift its color
   report. Merge onto the closest preset skeleton.
 - **Preset**: copy `templates/presets/<preset>.json`, fill `name` /
-  `displayName` / `logo` / `footer.text`.
+  `displayName` / `logo` / `footer.text`. A preset names a design system
+  (`"designSystem"`), which fills `brand.colors` and `brand.fonts`; a value
+  written in the spec wins.
+- **Design system**: when the brand already has one
+  (`design_system.py list`), put `"designSystem": "<name>"` in the spec
+  instead of copying colours. The registered template keeps the name, so the
+  decks drawn on it follow the same file (`references/design-system.md`).
+  A brand with no design system yet: create one first with the
+  `design-system` skill.
 - `navy-consulting` is a master and brand preset. For a read-alone analysis deck, the full consulting format (charts, chrome, the single-hue palette) is `templates/consulting-16x9.json` with `references/consulting-format.md`: use that rather than building a new master for it.
 - Present the palette (hex + role), fonts, and style choices in one summary
   block and get approval before building.

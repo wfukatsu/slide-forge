@@ -1,0 +1,128 @@
+{
+  "$description": "template-forge preset: navy and teal, presented decks on a new master.",
+  "color": {
+    "$type": "color",
+    "role": {
+      "primary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1176,
+            0.2275,
+            0.3725
+          ],
+          "hex": "#1E3A5F"
+        }
+      },
+      "primaryDark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0706,
+            0.149,
+            0.2471
+          ],
+          "hex": "#12263F"
+        }
+      },
+      "highlight": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.051,
+            0.5804,
+            0.5333
+          ],
+          "hex": "#0D9488"
+        }
+      },
+      "page": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#FFFFFF"
+        }
+      },
+      "surfaceAlt": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.949,
+            0.9608,
+            0.9765
+          ],
+          "hex": "#F2F5F9"
+        }
+      },
+      "title": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0706,
+            0.149,
+            0.2471
+          ],
+          "hex": "#12263F"
+        }
+      },
+      "text": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.1608,
+            0.2157
+          ],
+          "hex": "#1F2937"
+        }
+      },
+      "muted": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4,
+            0.4,
+            0.4
+          ],
+          "hex": "#666666"
+        }
+      },
+      "onDark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#FFFFFF"
+        }
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "heading": {
+      "default": {
+        "$value": "Noto Sans JP"
+      }
+    },
+    "body": {
+      "default": {
+        "$value": "Noto Sans JP"
+      }
+    }
+  },
+  "$extensions": {
+    "dev.slide-forge": {
+      "name": "navy-consulting",
+      "slidesFontMenu": [
+        "Noto Sans JP"
+      ]
+    }
+  }
+}

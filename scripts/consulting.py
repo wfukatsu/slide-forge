@@ -108,7 +108,7 @@ class ConsultingMixin:
             raise ValueError(t("tracker: text is empty"))
         h = size * 1.5 / 72
         self.label(x, y, w, h, str(text).upper(), size=size, bold=True,
-                   color=color or self.P.success, valign="MIDDLE")
+                   color=color or self.P.label, valign="MIDDLE")
         return y + h
 
     def sticker(self, x, y, text, *, w=None, size=8, align="END",
@@ -577,11 +577,13 @@ class ConsultingMixin:
         return y + h
 
     def note_text(self, x, y, w, h, text, *, size=9, bold=False, color=None,
-             align="START", valign="TOP") -> float:
-        """Free text at a position. Returns the bottom y."""
+             align="START", valign="TOP", font=None) -> float:
+        """Free text at a position. Returns the bottom y. font names a face
+        (a design-system specimen shows each face in itself); default is the
+        deck's figure face."""
         self.label(x, y, w, h, str(text), size=size, bold=bold,
                    color=self._pal(color) or self.P.text, align=align,
-                   valign=valign)
+                   valign=valign, font=font)
         return y + h
 
     def note_rule(self, x1, y1, x2, y2, *, color=None, weight=1.0, dashed=False,
